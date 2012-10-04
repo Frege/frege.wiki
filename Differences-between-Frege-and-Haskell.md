@@ -49,29 +49,29 @@ later, for example by documentation tools.
 
 Here is the table of standard operators from the Prelude:
 ```
---       18 ! ?                -- unary operators
+--       18 `!` `?`                -- unary operators
 --       17                        -- function application
-infixr   16 <~  •              -- a <~ (b <~ c) == (c ~> b) ~> a
-infixl   16 !! ~>
-infixr   15 ** ?? 
-infix    15 =~ !~ ?~ /~  ~ ~~ ~~~
-infixl   14 * / % mod rem div quot
-infixl   13 +                    -- '-' is handled specially
-infixr   13 ++
-infixl   12 << bshl bshr
-infixl   11 band
-infixl   10 bor bxor
-infix     9 <= >= < > elem notElem
-infix     8 <=> compare
-infix     7 == != /= === !== 
-infixr    6 &&  and
-infixr    5 ||  or xor
-infix     4 ..
-infixr    4 :
-infixr    3 >> >>=          -- monad bind
-infixr    2 := =<< @ seq    -- so that in x@a:bs 
-                            -- x is bound to the list
-infixr    1 $ $!
+infixr   16 `<~`  `•`              -- a <~ (b <~ c) == (c ~> b) ~> a
+infixl   16 `!!` `~>`
+infixr   15 `**` `??` 
+infix    15 `=~` `!~` `?~` `/~` `~` `~~` `~~~`
+infixl   14 `*` `/` `%` `mod` `rem` `div` `quot`
+infixl   13 `+`                    -- - is handled specially
+infixr   13 `++`
+infixl   12 `<<` `bshl` `bshr`
+infixl   11 `band`
+infixl   10 `bor` `bxor`
+infix     9 `<=` `>=` `<` `>` `elem` `notElem`
+infix     8 `<=>` `compare`
+infix     7 `==` `!=` `/=` `===` `!==` 
+infixr    6 `&&` `and`
+infixr    5 `||` `or` `xor`
+infix     4 `..`
+infixr    4 `:`
+infixr    3 `>>` `>>=`              -- monad bind
+infixr    2 `:=` `=<<` `@` `seq`    -- so that in x@a:bs 
+                                    -- x is bound to the list
+infixr    1 `$` `$!`
 ```
 
 ##2.5 Numeric Literals
