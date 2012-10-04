@@ -48,7 +48,7 @@ later, for example by documentation tools.
   * Frege has 18 precedence levels, 16 can be assigned to user defined operators. The *`infix`* directives work on the lexical level only.
 
 Here is the table of standard operators from the Prelude:
-`
+```
 --       18 ! ?                -- unary operators
 --       17                        -- function application
 infixr   16 <~  •              -- a <~ (b <~ c) == (c ~> b) ~> a
@@ -72,7 +72,7 @@ infixr    3 >> >>=          -- monad bind
 infixr    2 := =<< @ seq    -- so that in x@a:bs 
                             -- x is bound to the list
 infixr    1 $ $!
-`
+```
 
 ##2.5 Numeric Literals
 
