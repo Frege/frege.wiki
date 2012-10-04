@@ -27,9 +27,9 @@ Packages names are used only in import clauses. In all other cases, they are ref
 There are no export clauses. Constructors, functions and data types that must not be accessible from other modules can be marked *`private`*. A data type declaration can be marked *`abstract`*, this is equivalent to making all constructors private.
 
 Every module, not just `Main`, can have a function
-{{{
-main :: [String] -> IO ()
-}}}
+
+`main :: [String] -> IO ()`
+
 Execution of the Java class file that results from compiling of such a package will apply this function to the list of command line arguments and then run the resulting IO action.
 
 ##2.3 Comments
@@ -48,7 +48,7 @@ later, for example by documentation tools.
   * Frege has 18 precedence levels, 16 can be assigned to user defined operators. The *`infix`* directives work on the lexical level only.
 
 Here is the table of standard operators from the Prelude:
-{{{
+`
 --       18 `!` `?`                -- unary operators
 --       17                        -- function application
 infixr   16 `<~`  `•`              -- a <~ (b <~ c) == (c ~> b) ~> a
@@ -72,7 +72,7 @@ infixr    3 `>>` `>>=`              -- monad bind
 infixr    2 `:=` `=<<` `@` `seq`    -- so that in x@a:bs 
                                     -- x is bound to the list
 infixr    1 `$` `$!`
-}}}
+`
 
 ##2.5 Numeric Literals
 
@@ -81,9 +81,9 @@ Frege accepts Java style numeric literals, except hexadecimal floating point lit
 A decimal integer literal followed by the letter `n` or `N` has type `Integer`, for other numeric literals one gets the Frege type by capitalizing the first letter of the name of the type that the literal would have in Java (i.e. `int` -> `Int`, `float` -> `Float`).
 
 Numeric literals are not overloaded. The `Num` class has a function
-{{{
-fromInt :: Num a => Int -> a
-}}}
+
+`fromInt :: Num a => Int -> a`
+
 that can be used to overload integer literals manually.
 
 ##2.6 Character and String Literals
@@ -107,18 +107,18 @@ Because `Bool` is not an algebraic data type in Frege but an abstract one that w
   * The token following a *`where`*, *`let`*, *`do`* or *`of`* keyword must be an opening brace or it must be more indented than the current level, otherwise the layout algorithm will insert a closing brace which will result in a syntax error. In other words, the token sequence { } will never be inserted.
   * The handling of layout is a pure lexical matter in Frege, hence, it is not possible to insert a closing brace “if an illegal lexeme is encountered at a point where a close brace would be legal”.
   * However, a closing brace is inserted before the keyword *`in`* regardless of the indentation unless it is already preceded by a closing brace. Therefore one can still write let expressions without braces on a single line like so: 
-{{{
-let a = 6; b=7 in a*b
-}}}
+
+`let a = 6; b=7 in a*b`
+
 
 ##3 Expressions, Patterns
 
   * The expression hierarchy is different from Haskell’s. *`if`*, *`case`* and *`let`* expressions as well as lambda abstractions bind less tightly than infix expressions, while *`do`* expressions are terms (aka _aexp_). In practice, this should seldom make a difference as to how expressions are parsed.
   * A lambda abstraction has exactly one pattern. However, `\a -> \b -> x` can be abbreviated as `\a \b -> x`
   * There are no arithmetic sequences yet. The `..` operator from the `Enum` class may serve as a poor substitute in some cases. The following holds 
-{{{
-a..b = takeWhile (<=b) (iterate succ a)
-}}}
+
+`a..b = takeWhile (<=b) (iterate succ a)`
+
 Note that `a..b` is an ordinary infix expression and is not written in brackets - no syntactic sugar here.
   * There is a whole range of syntactic sugar for field access, test for field existence, nondestructive update of data values with fields and nondestructive change of values through application of functions to fields. This applies to algebraic data types that have constructors with field labels.
   * If _e_ has type _T u1 ... uk_, the expression _e.f_ is transformed to _(T.f e)_, i.e. the function _f_ from namespace _T_ applied to _e_. Otherwise, if _f_ is a type class operation of type class C it means _(C.f e)_. This is so because every type (constructor) name and class name is associated with a separate name space.
@@ -127,17 +127,17 @@ Note that `a..b` is an ordinary infix expression and is not written in brackets 
   * The precedence rules for patterns are subtly different from Haskell's, but one easy rule is enough to understand them: In Frege, patterns are syntactically just expressions (in fact, there is not even a separate grammar rule for patterns), though of course only a subset of all possible expressions make valid patterns. 
 
 A consequence is that if the left hand side of a binding is syntactically an application of some function or operator, it will be interpreted as function binding for that function *_except_* if the operator is `@`, which is lexically a right associative operator that binds weaker than `:` and treated specially so as to allow traditional pattern bindings like in 
-{{{
-let qs@(q:_) = ....
-}}} 
+
+`let qs@(q:_) = ....`
+ 
 Note that the parentheses are not needed in Frege.
 
 Hence, `f y@(x:xs) = ...` is taken as pattern binding, even if `f y` is not a valid pattern (which causes this construct to fail, but only after it is parsed). If one meant to define a function f that takes a list y with head x and tail xs, one writes `f (y@x:xs) = ...`.
 
 Likewise, application of `!` is syntactically an unary expression, not an application, therefore a construct like `!p = ...` is interpreted as (strict) binding for pattern _p_ and 
-{{{
-f !x !y = ...
-}}}
+
+`f !x !y = ...`
+
 binds `f` to a function that takes 2 strict arguments.
 
 The rule of thumb is to put sub patterns and arguments of function bindings in parentheses when they are more complex than `!v`, because the syntax works _exactly_ like on the right hand side.
@@ -151,9 +151,8 @@ The rule of thumb is to put sub patterns and arguments of function bindings in p
   * In constructors with record field syntax, the record fields can 
 have polymorphicfunction types, even higher ranked ones. Note that type variables that did not appear as arguments to the type constructor must be protected by a *forall*, e.g.:
 
-{{{
-    data ListFunctions = LF { rev, tl :: forall a.[a]->[a] }
-}}}
+
+`data ListFunctions = LF { rev, tl :: forall a.[a]->[a] }`
 
   * There is no *`deriving`* clause. See below for *`derive`* declarations that serve the same purpose.
   * No strictness flags on individual fields are possible, instead the whole variant can be made strict by placing a `!` before the constructor in data type declaration. This causes the constructor to be strict in all arguments and all fields are kept in weak head normal form or in unboxed native form for fields with native types.
@@ -166,15 +165,15 @@ There is no *`newtype`* keyword. An algebraic data type with exactly one constru
 ##4.3.1 and 4.3.2 Constraints in Class and Instance Declarations
 
 The Frege syntax reflects the idea, that a constraint is part of a type. Therefore, instead of 
-{{{
+`
 class Eq a => Ord a
 instance (Ord a, Ord b) => Ord (a,b)
-}}}
+`
 we write 
-{{{
+`
 class Ord Eq a => a
 instance Ord (Ord a, Ord b) => (a, b)
-}}}
+`
 Hence, the class we are talking about comes next to the keyword, followed by the (possibly constrained) type we are talking about.
 
 ##4.3.2 Instance Declarations
@@ -189,11 +188,11 @@ an instance declaration can, even in a different module. Hence, class, data and 
 
 If the instantiated type is given without constraints, *`derive`* automatically assumes a simple one. For example, one can have
 
-{{{
+`
 data T a b c = .....
 derive Eq  T a b c
 -- short for derive Eq (Eq a, Eq b, Eq c) => T a b c
-}}}
+`
 
 Currently, instances for `Eq`, `Ord`, `Show`, `Enum` and `Bounded` can be derived.
 Derived `Show` instances currently do not show field labels/record syntax.
@@ -220,7 +219,7 @@ Likewise, values bound by a lambda or case alternative are doomed to be monomorp
 
 Here are three ways to achieve polymorphism for a lambda bound value:
 
-{{{
+`
 -- compiler knows that rev is polymorphic from data definition (see above)
 foo (LF{rev}) = (rev [1,2], rev['a', 'b'])
 
@@ -230,6 +229,6 @@ bar rev = (rev [1,2], rev['a', 'b'])
 
 -- compiler learns type of rev from pattern signature
 baz (rev :: forall a.[a]->[a]) = (rev [1,2], rev ['a', 'b'])
-}}}
+`
 
 This works similarly in case alternatives and with higher rank types.
