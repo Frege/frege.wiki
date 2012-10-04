@@ -1,6 +1,3 @@
-#summary Getting Started with Frege.
-#labels Featured
-
 This document gets you started with the command line version of the
 Frege compiler. If you prefer an IDE, you may want to read [HowToEclipseFregIDE].
 
