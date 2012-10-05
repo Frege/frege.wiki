@@ -35,7 +35,7 @@ Eclipse should have the following VM settings:
 
 `-Xmx512m -Xss4m -XX:MaxPermSize=128M`
 
-For more information on `MaxPermSize` see [http://wiki.eclipse.org/FAQ_How_do_I_increase_the_permgen_size_available_to_Eclipse? the Eclipse FAQ]
+For more information on `MaxPermSize` see [the Eclipse FAQ](http://wiki.eclipse.org/FAQ_How_do_I_increase_the_permgen_size_available_to_Eclipse?)
 
 The figure for `-Xss` is chosen so that source files with some ten thousand lines can be compiled. But the stack space allocated normally is not enough for serious work. Hence, the 4m are a safe bet.
 
