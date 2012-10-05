@@ -92,25 +92,6 @@
   </tbody>
 </table>
 
-||*Release Number*||*Compatibility*||*Short description*||
---||3.17.118||binary||get rid of JDK 6||
---||3.17.148||source||Issues #4 and #6||
---||3.17.152||binary||Support for fork/join aka `par`||
--- ||3.17.166||lang||switch to Haskell style comments, backwards incompatible||
---||3.17.175||usability||turn off irritating warning, fold/foldl/foldl' in Prelude||
---||3.17.178||binary||fixed issue 7 and issue 9||
---||3.17.202||lang||improved import||
---||3.17.232||source all||modularization of Prelude, Show is Haskell compatible||
---||3.18.0||source all||new code generation||
--- ||3.18.70||binary||fixed issue 19 and issue20||
---||3.18.110||lang||no more qualified operators||
---||3.18.120||source all||more persistent names for lambdas||
-|| || ||first fregIDE version||
---||3.19.9||source all||Data.List, Data.Maybe, Control.Monad||
-|| || ||2nd fregIDE version with outline view||
---||3.19.112a||source all||compiler, language, library||
-|| || ||3rd fregIDE version with mouse over||
-
 ##Compatibility
 
 In the table above the level of backward compatibility relative to the previous release is given.
