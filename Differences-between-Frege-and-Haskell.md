@@ -100,13 +100,13 @@ A sequence of characters included in grave accent marks `´` denotes a value of 
 
 ##Boolean literals
 
-Because `Bool` is not an algebraic data type in Frege but an abstract one that wraps the `boolean` type of Java there  are no constructors `True` and `False`. Rather, the keywords *`true`* and *`false`* act as literals for the two boolean values.
+Because `Bool` is not an algebraic data type in Frege but an abstract one that wraps the `boolean` type of Java there  are no constructors `True` and `False`. Rather, the keywords `true` and `false` act as literals for the two boolean values.
 
 ##2.7 Layout 
 
-  * The token following a *`where`*, *`let`*, *`do`* or *`of`* keyword must be an opening brace or it must be more indented than the current level, otherwise the layout algorithm will insert a closing brace which will result in a syntax error. In other words, the token sequence { } will never be inserted.
+  * The token following a `where`, `let`, `do` or `of` keyword must be an opening brace or it must be more indented than the current level, otherwise the layout algorithm will insert a closing brace which will result in a syntax error. In other words, the token sequence { } will never be inserted.
   * The handling of layout is a pure lexical matter in Frege, hence, it is not possible to insert a closing brace “if an illegal lexeme is encountered at a point where a close brace would be legal”.
-  * However, a closing brace is inserted before the keyword *`in`* regardless of the indentation unless it is already preceded by a closing brace. Therefore one can still write let expressions without braces on a single line like so: 
+  * However, a closing brace is inserted before the keyword `in` regardless of the indentation unless it is already preceded by a closing brace. Therefore one can still write let expressions without braces on a single line like so: 
 
 `let a = 6; b=7 in a*b`
 
