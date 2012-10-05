@@ -19,13 +19,6 @@ The following properties that affect Frege can be passed to the java command wit
       <td>Compiler</td>
     </tr>    
     <tr>
-      <td></td>
-      <td></td>
-      <td></td>
-      <td></td>
-      <td>Affected </td>
-    </tr>   
-    <tr>
       <td>frege.prelude</td>
       <td>String</td>
       <td>frege.Prelude</td>
