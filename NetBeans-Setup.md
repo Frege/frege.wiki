@@ -10,7 +10,7 @@ Download the current frege3xxx.jar, rename it to frege3.jar and put it in the li
 
 Put the main module in the correct place in the src directory, e.g. if the module is foo.bar.Test, put the Test.fr file in ./src/foo/bar.
 
-##Creating the NetBeans Project
+##Creating a NetBeans Project
  
 Select "File" -> "New Project" -> "Java Project with Existing Sources". Name the project as you like, and select the proper project directory. In the next page, set the source folder to the prepared src directory.
 
