@@ -71,7 +71,7 @@
       <td>more persistent names for lambdas</td>
    </tr>
     <tr>
-      <td colspan="3" align="center">First fregIDE version</td>
+      <td colspan="3" align="center">1st fregIDE version</td>
    </tr>
     <tr>
       <td>3.19.9</td>
@@ -79,19 +79,15 @@
       <td>Data.List, Data.Maybe, Control.Monad</td>
    </tr>
     <tr>
-      <td></td>
-      <td></td>
-      <td></td>
-   </tr>
+      <td colspan="3" align="center">2nd fregIDE version with outline view</td>
+    </tr>
     <tr>
       <td>3.19.112a</td>
       <td>source all</td>
       <td>compiler, language, library</td>
-   </tr>
+    </tr>
     <tr>
-      <td></td>
-      <td></td>
-      <td></td>
+      <td colspan="3" align="center">3rd fregIDE version with mouse over</td>
    </tr>
   </tbody>
 </table>
