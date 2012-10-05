@@ -1,7 +1,7 @@
-This document is intended for people who have a working knowledge of Haskell and want to write Frege code. The objective is not to describe each difference in every detail. For this, please consult the Frege Language Reference Manual, that can be obtained from the [http://code.google.com/p/frege/downloads/list download page]. It is rather just an overview with brief explanations. 
-However, if you feel some difference you stumble upon should be included here, please open an issue on the [http://code.google.com/p/frege/issues/list project page].
+This document is intended for people who have a working knowledge of Haskell and want to write Frege code. The objective is not to describe each difference in every detail. For this, please consult the Frege Language Reference Manual, that can be obtained from the [download page](http://code.google.com/p/frege/downloads/list). It is rather just an overview with brief explanations. 
+However, if you feel some difference you stumble upon should be included here, please open an issue on the [project page](http://code.google.com/p/frege/issues/list).
 
-I refer to the Haskell language as described in the [http://haskell.org/definition/haskell2010.pdf “Haskell 2010 Language Report”]. This document follows in structure the Haskell 2010 Language Report. I give the section numbers for easy reference. Most of the time I will not repeat how things are in Haskell, for example I will not write "_In Haskell, this is such and such, whereas in_
+I refer to the Haskell language as described in the [“Haskell 2010 Language Report”](http://haskell.org/definition/haskell2010.pdf). This document follows in structure the Haskell 2010 Language Report. I give the section numbers for easy reference. Most of the time I will not repeat how things are in Haskell, for example I will not write "_In Haskell, this is such and such, whereas in_
 _Frege, it is thus._" Rather, I just write "_thus_".
 Words and phrases like "_not yet_", "_currently_", "_at this time_" etc. indicate the possibility, that the incompatibility they refer to will be eliminated later.
 
