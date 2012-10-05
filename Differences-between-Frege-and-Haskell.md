@@ -44,7 +44,7 @@ later, for example by documentation tools.
   * Currently, no identifier may start with an underscore except the identifier `_`. The latter may only appear in patterns, where it signals an uninteresting value, as usual.
   * Identifiers, but not operators, can be qualified with name space identifiers.
   * The only operator allowed as data constructor is *`:`* 
-  * *`!`* and *`?`* are _unary_ operators. Unary operators bind yet stronger than function application, so that `f !a` is parsed as `f (!a)`
+  * `!` and `?` are _unary_ operators. Unary operators bind yet stronger than function application, so that `f !a` is parsed as `f (!a)`
   * Frege has 18 precedence levels, 16 can be assigned to user defined operators. The *`infix`* directives work on the lexical level only.
 
 Here is the table of standard operators from the Prelude:
