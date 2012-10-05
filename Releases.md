@@ -1,6 +1,3 @@
-#summary Overview of releases of downloadable content.
-#labels Phase-QA
-
 <table>
   <thead>
     <tr>
