@@ -113,7 +113,7 @@ Because `Bool` is not an algebraic data type in Frege but an abstract one that w
 
 ##3 Expressions, Patterns
 
-  * The expression hierarchy is different from Haskell’s. *`if`*, *`case`* and *`let`* expressions as well as lambda abstractions bind less tightly than infix expressions, while *`do`* expressions are terms (aka _aexp_). In practice, this should seldom make a difference as to how expressions are parsed.
+  * The expression hierarchy is different from Haskell’s. `if`, `case` and `let` expressions as well as lambda abstractions bind less tightly than infix expressions, while `do` expressions are terms (aka _aexp_). In practice, this should seldom make a difference as to how expressions are parsed.
   * A lambda abstraction has exactly one pattern. However, `\a -> \b -> x` can be abbreviated as `\a \b -> x`
   * There are no arithmetic sequences yet. The `..` operator from the `Enum` class may serve as a poor substitute in some cases. The following holds 
 
