@@ -1,5 +1,3 @@
-##Introduction
-
 Frege is not natively supported in !NetBeans, so features like syntax highlighting or auto completion won't work. Nevertheless you can use !NetBeans as IDE for Frege, if you don't mind some rough edges.
 
 ##Preperation
