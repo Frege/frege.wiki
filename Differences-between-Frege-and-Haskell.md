@@ -154,7 +154,7 @@ have polymorphicfunction types, even higher ranked ones. Note that type variable
 
 `data ListFunctions = LF { rev, tl :: forall a.[a]->[a] }`
 
-  * There is no *`deriving`* clause. See below for *`derive`* declarations that serve the same purpose.
+  * There is no `deriving` clause. See below for `derive` declarations that serve the same purpose.
   * No strictness flags on individual fields are possible, instead the whole variant can be made strict by placing a `!` before the constructor in data type declaration. This causes the constructor to be strict in all arguments and all fields are kept in weak head normal form or in unboxed native form for fields with native types.
   * Any Java class or interface can be declared as an abstract Frege types.
 
@@ -183,10 +183,10 @@ Hence, the class we are talking about comes next to the keyword, followed by the
 
 ##4.3.3 Derived Instances
 
-A variant of the instance declaration uses the keyword *`derive`* in place of *`instance`* and lacks a where clause. It serves the same purpose as the deriving keyword in Haskell, but because it is independent of the data declaration it can occur everywhere
+A variant of the instance declaration uses the keyword `derive` in place of `instance` and lacks a where clause. It serves the same purpose as the deriving keyword in Haskell, but because it is independent of the data declaration it can occur everywhere
 an instance declaration can, even in a different module. Hence, class, data and derive declarations could be in up to 3 different modules.
 
-If the instantiated type is given without constraints, *`derive`* automatically assumes a simple one. For example, one can have
+If the instantiated type is given without constraints, `derive` automatically assumes a simple one. For example, one can have
 
 ```
 data T a b c = .....
