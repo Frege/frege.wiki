@@ -1,9 +1,6 @@
-#summary How to install and use the Eclipse Frege plugin.
-#labels Phase-Deploy,Featured
-
 An alternative to this page is the [http://fregepl.blogspot.com/p/fregide-tutorial.html fregIDE Tutorial]. It takes you from the installation to execution of a Hello World program with a lots of screenshots.
 
-= Introduction =
+##Introduction
 
 The Eclipse plugin that supports Frege is called *fregIDE*. Don't ask how to pronounce that!
 
@@ -21,7 +18,7 @@ The fregIDE is hopefully already usable, but in an early stage of development. C
   * Compilation populates the problem view with errors, warnings and hints and the editor with persistent markers.
   * Run programs through JDT Run Configurations
 
-= Prerequisites =
+##Prerequisites
 
    * JRE 1.7 (no JDK required)
    * Eclipse 3.7
@@ -32,13 +29,11 @@ If you are bound to an environment that does not match the above and want to giv
 
 The Frege programs developed in Eclipse will not depend on any Eclipse libraries. To run them apart from Eclipse, you'll still need Frege runtime classes. You can either use the ones that come with the Eclipse plugin (they will be in a file named `frege.ide_3.`_xx_._vvv_`.jar` located somewhere below the eclipse plugin directory) or download a binary compatible `frege3.`_xx_._vvv_`.jar` from the download page.
 
-= Preparation =
+##Preparation
 
 Eclipse should have the following VM settings: 
 
-{{{
--Xmx512m -Xss4m -XX:MaxPermSize=128M
-}}}
+`-Xmx512m -Xss4m -XX:MaxPermSize=128M`
 
 For more information on `MaxPermSize` see [http://wiki.eclipse.org/FAQ_How_do_I_increase_the_permgen_size_available_to_Eclipse? the Eclipse FAQ]
 
@@ -46,7 +41,7 @@ The figure for `-Xss` is chosen so that source files with some ten thousand line
 
 The workspace should be configured to have all text files in UTF-8 encoding by default. The frege plugin currently does not support other encodings for frege source files. To compile frege files in different encodings, one needs to use the command line compiler with the `-encoding` option. However, as long as one restricts itself to ASCII, the encoding is of course immaterial.
 
-= Installation =
+##Installation
 
   * Download the latest version of `fregIDE3.`_xx_._vvv_`.zip` labelled _Featured_ from the download page.
   * Start up Eclipse.
@@ -59,7 +54,7 @@ The workspace should be configured to have all text files in UTF-8 encoding by d
   * Click `Next>` to start the installation and confirm a few dialogs, license agreements and warnings because of unsigned content to complete it.
   * When asked, restart Eclipse to activate the installed plugins.
 
-== Update ==
+##Update
 
 An update is performed like an installation. Eclipse will recognize automatically that the plugin is updated. After Eclipse has completed and is restarted, the following must be done for each Frege Project:
 
@@ -68,7 +63,7 @@ An update is performed like an installation. Eclipse will recognize automaticall
   * Do a _Clean Build_ to address compatibility issues.
 
 
-= Usage =
+##Usage
 
   * First create a Java project.
   * Review the `Preferences` -> `Frege` page. Choose colors and fonts.
@@ -78,7 +73,7 @@ An update is performed like an installation. Eclipse will recognize automaticall
   * Enjoy.
 
 
-= Known Issues =
+##Known Issues
 
 Not yet implemented, but planned:
 
