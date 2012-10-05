@@ -165,15 +165,15 @@ There is no *`newtype`* keyword. An algebraic data type with exactly one constru
 ##4.3.1 and 4.3.2 Constraints in Class and Instance Declarations
 
 The Frege syntax reflects the idea, that a constraint is part of a type. Therefore, instead of 
-`
+```
 class Eq a => Ord a
 instance (Ord a, Ord b) => Ord (a,b)
-`
+```
 we write 
-`
+```
 class Ord Eq a => a
 instance Ord (Ord a, Ord b) => (a, b)
-`
+```
 Hence, the class we are talking about comes next to the keyword, followed by the (possibly constrained) type we are talking about.
 
 ##4.3.2 Instance Declarations
@@ -188,11 +188,11 @@ an instance declaration can, even in a different module. Hence, class, data and 
 
 If the instantiated type is given without constraints, *`derive`* automatically assumes a simple one. For example, one can have
 
-`
+```
 data T a b c = .....
 derive Eq  T a b c
 -- short for derive Eq (Eq a, Eq b, Eq c) => T a b c
-`
+```
 
 Currently, instances for `Eq`, `Ord`, `Show`, `Enum` and `Bounded` can be derived.
 Derived `Show` instances currently do not show field labels/record syntax.
@@ -219,7 +219,7 @@ Likewise, values bound by a lambda or case alternative are doomed to be monomorp
 
 Here are three ways to achieve polymorphism for a lambda bound value:
 
-`
+```
 -- compiler knows that rev is polymorphic from data definition (see above)
 foo (LF{rev}) = (rev [1,2], rev['a', 'b'])
 
@@ -229,6 +229,6 @@ bar rev = (rev [1,2], rev['a', 'b'])
 
 -- compiler learns type of rev from pattern signature
 baz (rev :: forall a.[a]->[a]) = (rev [1,2], rev ['a', 'b'])
-`
+```
 
 This works similarly in case alternatives and with higher rank types.
