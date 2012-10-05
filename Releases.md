@@ -12,68 +12,63 @@
   <tbody>
     <tr>
       <td>3.17.118</td>
-      <td></td>
-      <td></td>
+      <td>binary</td>
+      <td>get rid of JDK 6</td>
    </tr>
     <tr>
       <td>3.17.148</td>
-      <td></td>
-      <td></td>
+      <td>source</td>
+      <td>Issues #4 and #6</td>
    </tr>
     <tr>
       <td>3.17.152</td>
-      <td></td>
-      <td></td>
+      <td>binary</td>
+      <td>Support for fork/join aka `par`</td>
    </tr>
     <tr>
       <td>3.17.166</td>
-      <td></td>
-      <td></td>
+      <td>lang</td>
+      <td>switch to Haskell style comments, backwards incompatible</td>
    </tr>
     <tr>
       <td>3.17.175</td>
-      <td></td>
-      <td></td>
+      <td>usability</td>
+      <td>turn off irritating warning, fold/foldl/foldl' in Prelude</td>
    </tr>
     <tr>
       <td>3.17.178</td>
-      <td></td>
-      <td></td>
+      <td>binary</td>
+      <td>fixed issue 7 and issue 9</td>
    </tr>
     <tr>
       <td>3.17.202</td>
-      <td></td>
-      <td></td>
-   </tr>
-    <tr>
-      <td>3.17.202</td>
-      <td></td>
-      <td></td>
+      <td>lang</td>
+      <td>improved import</td>
    </tr>
     <tr>
       <td>3.17.232</td>
-      <td></td>
-      <td></td>
+      <td>source all</td>
+      <td>modularization of Prelude, Show is Haskell compatible</td>
    </tr>
     <tr>
       <td>3.18.0</td>
-      <td></td>
-      <td></td>
+      <td>source all</td>
+      <td>new code generation</td>
    </tr>
     <tr>
       <td>3.18.70</td>
-      <td></td>
-      <td></td>
+      <td>binary</td>
+      <td>fixed issue 19 and issue20</td>
    </tr>
     <tr>
       <td>3.18.110</td>
-      <td></td>
-      <td></td>
+      <td>lang</td>
+      <td>no more qualified operators</td>
    </tr>
     <tr>
       <td>3.18.120</td>
-      <td></td>
-      <td></td>
+      <td>source all</td>
+      <td>more persistent names for lambdas</td>
    </tr>
     <tr>
       <td></td>
@@ -82,8 +77,8 @@
    </tr>
     <tr>
       <td>3.19.9</td>
-      <td></td>
-      <td></td>
+      <td>source all</td>
+      <td>Data.List, Data.Maybe, Control.Monad</td>
    </tr>
     <tr>
       <td></td>
@@ -92,8 +87,8 @@
    </tr>
     <tr>
       <td>3.19.112a</td>
-      <td></td>
-      <td></td>
+      <td>source all</td>
+      <td>compiler, language, library</td>
    </tr>
     <tr>
       <td></td>
@@ -102,25 +97,27 @@
    </tr>
   </tbody>
 </table>
+
 ||*Release Number*||*Compatibility*||*Short description*||
-||3.17.118||binary||get rid of JDK 6||
-||3.17.148||source||Issues #4 and #6||
-||3.17.152||binary||Support for fork/join aka `par`||
-||3.17.166||lang||switch to Haskell style comments, backwards incompatible||
-||3.17.175||usability||turn off irritating warning, fold/foldl/foldl' in Prelude||
-||3.17.178||binary||fixed issue 7 and issue 9||
-||3.17.202||lang||improved import||
-||3.17.232||source all||modularization of Prelude, Show is Haskell compatible||
-||3.18.0||source all||new code generation||
-||3.18.70||binary||fixed issue 19 and issue20||
-||3.18.110||lang||no more qualified operators||
-||3.18.120||source all||more persistent names for lambdas||
+--||3.17.118||binary||get rid of JDK 6||
+--||3.17.148||source||Issues #4 and #6||
+--||3.17.152||binary||Support for fork/join aka `par`||
+-- ||3.17.166||lang||switch to Haskell style comments, backwards incompatible||
+--||3.17.175||usability||turn off irritating warning, fold/foldl/foldl' in Prelude||
+--||3.17.178||binary||fixed issue 7 and issue 9||
+--||3.17.202||lang||improved import||
+--||3.17.232||source all||modularization of Prelude, Show is Haskell compatible||
+--||3.18.0||source all||new code generation||
+-- ||3.18.70||binary||fixed issue 19 and issue20||
+--||3.18.110||lang||no more qualified operators||
+--||3.18.120||source all||more persistent names for lambdas||
 || || ||first fregIDE version||
-||3.19.9||source all||Data.List, Data.Maybe, Control.Monad||
+--||3.19.9||source all||Data.List, Data.Maybe, Control.Monad||
 || || ||2nd fregIDE version with outline view||
-||3.19.112a||source all||compiler, language, library||
+--||3.19.112a||source all||compiler, language, library||
 || || ||3rd fregIDE version with mouse over||
-===Compatibility===
+
+##Compatibility
 
 In the table above the level of backward compatibility relative to the previous release is given.
 
