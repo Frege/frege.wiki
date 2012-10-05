@@ -71,9 +71,7 @@
       <td>more persistent names for lambdas</td>
    </tr>
     <tr>
-      <td></td>
-      <td></td>
-      <td></td>
+      <td colspan="3">first fregIDE version</td>
    </tr>
     <tr>
       <td>3.19.9</td>
