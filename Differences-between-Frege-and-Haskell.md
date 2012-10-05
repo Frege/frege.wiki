@@ -40,7 +40,7 @@ later, for example by documentation tools.
 ##2.4 Identifiers and Operators
 
   * `default`, `deriving`, `foreign` and `newtype` are not keywords.
-  * *`abstract`*, *`derive`*, *`false`*, *`native`*, *`package`*, *`private`*, *`protected`*, *`public`*, *`pure`* and *`true`* are keywords.
+  * `abstract`, `derive`, `false`, `native`, `package`, `private`, `protected`, `public`, `pure` and `true` are keywords.
   * Currently, no identifier may start with an underscore except the identifier `_`. The latter may only appear in patterns, where it signals an uninteresting value, as usual.
   * Identifiers, but not operators, can be qualified with name space identifiers.
   * The only operator allowed as data constructor is *`:`* 
