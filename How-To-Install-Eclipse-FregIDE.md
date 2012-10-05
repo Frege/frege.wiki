@@ -1,4 +1,4 @@
-An alternative to this page is the (fregIDE Tutorial)[http://fregepl.blogspot.com/p/fregide-tutorial.html]. It takes you from the installation to execution of a Hello World program with a lots of screenshots.
+An alternative to this page is the [fregIDE Tutorial](http://fregepl.blogspot.com/p/fregide-tutorial.html). It takes you from the installation to execution of a Hello World program with a lots of screenshots.
 
 ##Introduction
 
