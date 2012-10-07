@@ -1,5 +1,5 @@
 This document gets you started with the command line version of the
-Frege compiler. If you prefer an IDE, you may want to read [how to install Eclipse FregIDE](https://github.com/YoEight/frege/wiki/How-To-Install-Eclipse-FregIDE).
+Frege compiler. If you prefer an IDE, you may want to read [how to install Eclipse FregIDE](https://github.com/Frege/frege/wiki/How-To-Install-Eclipse-FregIDE).
 
 ##Prerequisites
 
