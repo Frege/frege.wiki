@@ -1,5 +1,5 @@
-This document is intended for people who have a working knowledge of Haskell and want to write Frege code. The objective is not to describe each difference in every detail. For this, please consult the Frege Language Reference Manual, that can be obtained from the [download page](http://code.google.com/p/frege/downloads/list). It is rather just an overview with brief explanations. 
-However, if you feel some difference you stumble upon should be included here, please open an issue on the [project page](http://code.google.com/p/frege/issues/list).
+This document is intended for people who have a working knowledge of Haskell and want to write Frege code. The objective is not to describe each difference in every detail. For this, please consult the Frege Language Reference Manual, that can be obtained from the [download page](https://github.com/Frege/frege/downloads). It is rather just an overview with brief explanations. 
+However, if you feel some difference you stumble upon should be included here, please open an issue on the [project page](https://github.com/Frege/frege/issues).
 
 I refer to the Haskell language as described in the [Haskell 2010 Language Report](http://haskell.org/definition/haskell2010.pdf). This document follows in structure the Haskell 2010 Language Report. I give the section numbers for easy reference. Most of the time I will not repeat how things are in Haskell, for example I will not write "_In Haskell, this is such and such, whereas in_
 _Frege, it is thus._" Rather, I just write "_thus_".
@@ -179,7 +179,7 @@ Hence, the class we are talking about comes next to the keyword, followed by the
 ##4.3.2 Instance Declarations
 
   * Type synonyms in instance declarations are allowed.
-  * The arguments to a type constructor need not be distinct type variables, they can also be type applications or the same type variable can be used more than once. However, since at most one instance per class and type constructor may be in place, this is not generally recommended. In addition, I am not sure if this will work with multi-parameter classes and instances (not yet implmented), so the best bet is to stick with the Haskell 2010 rules.
+  * The arguments to a type constructor need not be distinct type variables, they can also be type applications or the same type variable can be used more than once. However, since at most one instance per class and type constructor may be in place, this is not generally recommended. In addition, I am not sure if this will work with multi-parameter classes and instances (not yet implemented), so the best bet is to stick with the Haskell 2010 rules.
 
 ##4.3.3 Derived Instances
 
