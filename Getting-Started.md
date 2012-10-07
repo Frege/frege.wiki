@@ -10,7 +10,7 @@ Frege compiler. If you prefer an IDE, you may want to read [how to install Eclip
 
 ##Compile, run and document Frege programs
 
-* Download the latest `frege3`._xx_._vvv_.`jar` from the downloads tab, and rename it to `fregec.jar`
+* Download the latest `frege3`._xx_._vvv_.`jar` from the [downloads tab](https://github.com/Frege/frege/downloads), and rename it to `fregec.jar`
 * Use your preferred editor. There is some support for Frege in  UltraEdit and jEdit, see the `examples/` source directory.
 * In the `examples/` subdirectory of the source tree you also find some small programs to play with.
 * Customize your command-line window so that it can display unicode characters. (on Windows, try: `chcp 65001`)
@@ -36,7 +36,7 @@ Frege compiler. If you prefer an IDE, you may want to read [how to install Eclip
 
 * get the source distribution with
 
-`svn checkout http://frege.googlecode.com/svn/trunk frege-read-only`
+`git clone https://github.com/Frege/frege.git`
 
 * cd to the checked out directory and make subdirectories build and doc if not present already.
 * Download the current `frege3`._xx_._vvv_.`jar` from the Download tab and place it in the working directory under the name fregec.jar
