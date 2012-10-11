@@ -45,3 +45,5 @@ The type of any record field can now be polymorphic, i.e. it may introduce type 
 
     baz = bar foo [0,1] [true,false]          -- ([1,0], [false, true])
     drp = bar (F (drop 1)) [0,1] [true,false] -- ([1], [false])
+
+The example is a bit contrived insofar as `bar` could be made simpler by just taking a rank 2 function instead of a record that holds a rank 2 function.
