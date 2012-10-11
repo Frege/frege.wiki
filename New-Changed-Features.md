@@ -21,7 +21,10 @@ Here is an example:
     x = f . g      -- by rule 3        same as f • g
 
 Note that it is not possible to mention a single `.` in an infix declaration.
-This would be like saying: *We have 3 planets between sun and earth: merkur, the morning star and the evening star.* 
+This would be like saying: *We have 3 planets between sun and earth: merkur, the morning star and the evening star.*
+
+It is possible that this change breaks existing code. Yet, in the some 30.000 lines of the frege system there was only 1 instance where this happened. 
+Hence, it looks like the benefits outweigh the possible harm. 
 
 ### May 2012: Instances for function types fully supported
 
