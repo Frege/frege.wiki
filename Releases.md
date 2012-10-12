@@ -1,4 +1,3 @@
-
 <table>
   <thead>
     <tr>
@@ -87,6 +86,11 @@
     <tr>
       <td colspan="3" align="center">3rd fregIDE version with mouse over</td>
    </tr>
+    <tr>
+      <td>3.20.5</td>
+      <td>lang</td>
+      <td>polymorphic record fields, instances for functions, treatment of `.` token</td>
+    </tr>
   </tbody>
 </table>
 
