@@ -91,6 +91,11 @@
       <td>lang</td>
       <td>polymorphic record fields, instances for functions, treatment of `.` token</td>
     </tr>
+    <tr>
+      <td>3.20.42</td>
+      <td>lang</td>
+      <td>special native return type [_Referencetype_], type checker aware of subclass/superclass relationships</td>
+    </tr>
   </tbody>
 </table>
 
