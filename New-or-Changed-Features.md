@@ -2,6 +2,78 @@
 
 This page provides a quick overview of added or changed features and when they have been introduced.
 
+### October 31, 2012: Type checker aware of Java sub/superclass relationships, support for returned arrays and `Iterables`
+
+Up to now, the type checker checked native types just like any other frege type. Very much simplified this boils down to check whether type constructors match.
+
+From now on, if two native types are matched, the type checker considers it ok if the java type associated with the expected type is a super class or super interface of the one associated with the inferred type.
+
+In addition, if we have `x.m` and the type of `x` is some `T ...` and `T` is a native type, all known namespaces of types that are associated with the java type that is associated with `T`are searched for `m`.
+
+Here is a short example:
+
+    package frege.java.Net where
+
+    data URL s = native java.net.URL where
+        native new              :: String -> IO (Exception (URL Immutable))
+        native openStream       :: URL -> IO (Exception (InputStream RealWorld))
+        -- more methods ommitted
+
+    protected data InputStream a  = native java.io.InputStream
+
+This defines the `URL` type. The return type of `openStream` is `InputStream`.
+Another file contains this:
+
+    package frege.java.IO where
+    
+    --- The normal form of an InputStream -- 'RealWorld' (mutated by IO actions)
+    type InputStream = InputStreamT RealWorld
+    type Closeable   = CloseableT   RealWorld
+    
+    --- frege equivalent of @java.io.InputStream@
+    data InputStreamT s = native java.io.InputStream where
+        native read  :: InputStream -> IO (Exception Int)
+        -- more methods ommitted
+    
+    --- frege equivalent of @java.io.Closeable@    
+    data CloseableT s = native java.io.Closeable where    
+        native close :: Closeable -> IO (Exception ())
+
+Here, we have a more detailed definition of `InputStream`.
+Now we can use this like so:
+
+    import Java.Net
+    import Java.IO
+
+    main _ = do
+        url  <- URL.new "http://www.google.com" >>= either throw return
+        ios  <- url.openStream                  >>= either throw return
+        byte <- ios.read                        >>= either throw println
+        ios.close 
+        return ()
+
+The variable `ios` has type `Net.InputStream RealWorld`, but because the type constructor
+is associated with `java.io.InputStream` also `IO.InputStreamT` is searched for method `read`, which is
+found there. 
+
+This method expects a `IO.InputStreamT RealWorld` but the different type constructor is ok, because 
+it is also associated with `java.io.InputStream`.
+
+The same mechanism works with super-classes and super-interfaces. The expression `ios.close` looks for `close` in all types that are associated with any known super-class or super-interface of `java.io.InputStream`, and since the latter implements `java.io.Closable` it is found there.
+The rewritten expression `ClosableT.close ios` type checks, because the inferred type for `ios`, namely `Net.InputStream`denotes a java type that is a subtype of the java type that is associated with the expected type `ClosableT RealWorld`. 
+
+This sounds more difficult than it is. In reality, the Frege compiler does some reflection on all java types it learns from the program text or imported packages and tries to do what one expects anyway.
+
+This gives us the opportunity to more easily interface with Java. 
+We don't need to model the class hierarchy anymore with Frege type classes. 
+Rather, we just name the classes and methods we're interested in.
+In addition, we should never face the situation where we want to import package `java.A` from `java.B`, while at the same time we need to import `java.B` from `java.A`. We can just use simple "forward" declarations (like the one for `InputStream` in `frege.java.Net`) in `java.A` for all java types introduced in `java.B` and vice versa.
+
+Another change is that a native method whose declared return type is `[R]` where `R` is a type associated with a Java reference type `J`, will be good for corresponding java methods that return a `J[]` or an `Iterable<J>`. In both cases the result is converted to a list. If the method returns `null` this will result in an empty list. Any `null` values in the array or the `Iterable` are skipped.
+The conversion is strict in the case of arrays, but lazy with `Iterable`. The latter is because we can traverse the `Iterable` only once. Hence the list would come out in reverse order if we created it all at once.
+
+The changes will be available from version 3.20.42 on, this corresponds to commit [24d21431](https://github.com/Frege/frege/commit/b321c72e677edc6106110e91f1aff3eb5ebe153a).
+    
 ### October 11, 2012: Single `.` can act as function composition operator
 
 To further enhance Haskell compatibility, the token `.` will be regarded as if it was `•` if (at least) one of the following conditions holds:
