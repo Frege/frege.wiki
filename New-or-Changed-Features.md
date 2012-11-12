@@ -16,7 +16,7 @@ Here is a short example:
 
     data URL s = native java.net.URL where
         native new              :: String -> IO (Exception (URL Immutable))
-        native openStream       :: URL -> IO (Exception (InputStream RealWorld))
+        native openStream       :: URL Immutable -> IO (Exception (InputStream RealWorld))
         -- more methods ommitted
 
     protected data InputStream a  = native java.io.InputStream
