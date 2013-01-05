@@ -11,7 +11,7 @@ Frege compiler. If you prefer an IDE, you may want to read the wiki of the
 
 ##Compile, run and document Frege programs
 
-* Download the latest `frege3`._xx_._vvv_.`jar` from the [downloads tab](https://github.com/Frege/frege/downloads), and rename it to `fregec.jar`
+* Download the latest `frege3`._xx_._vvv_.`jar` from the [downloads tab](http://code.google.com/p/frege/downloads/list), and rename it to `fregec.jar`
 * Use your preferred editor. There is some support for Frege in  UltraEdit and jEdit, see the `examples/` source directory.
 * In the `examples/` subdirectory of the source tree you also find some small programs to play with.
 * Customize your command-line window so that it can display unicode characters. (on Windows, try: `chcp 65001`)
@@ -71,4 +71,3 @@ To make a new `fregec.jar` from the fresh compiler, run
 `make -f frege.mk fregec.jar`
 
 The 3 builds are necessary for the following reason: The first build uses the *old* compiler to build a compiler that incorporates your changes. The second build uses the changed compiler and tries to build another compiler. If this works, and the second compiler itself can successfully create the 3rd compiler and if that one produces the same code as the second one (for a test program, say, where you test the new features), then (and only then) it is reasonable to assume that you didn't break anything.
-
