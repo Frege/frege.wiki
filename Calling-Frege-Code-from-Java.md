@@ -4,10 +4,10 @@
 
 A Frege module is compiled to a Java class that acts as namespace for the items defined in the module.
 
-   module tutorial.Example where
+    module tutorial.Example where
     import frege.prelude.Floating
-
-    quatrt :: Double -> Double
+    
+    quadrt :: Double -> Double
     quadrt = sqrt . sqrt
 
 Here is an outline of the corresponding Java code (comments introduced manually):
