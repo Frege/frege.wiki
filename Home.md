@@ -1,1 +1,1 @@
-# Overview
+Please proceed to the [list of pages](https://github.com/Frege/frege/wiki/_pages).
