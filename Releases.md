@@ -94,7 +94,19 @@
     <tr>
       <td>3.20.42</td>
       <td>lang</td>
-      <td>special native return type [_Referencetype_], type checker aware of subclass/superclass relationships</td>
+      <td>special native return type [<i>Referencetype</i>], type checker aware of subclass/superclass relationships</td>
+    </tr>
+    <tr>
+       <td>3.21.8-geeec484</td>
+       <td>source</td>
+       <td>
+        <ul>
+         <li>Uses new runtime code.</li>
+         <li>Modules <tt>frege.j.</tt>... no longer supported, use <tt>frege.java.</tt>...</li>
+         <li>Individual fields can be marked strict, hence a data constructor can have strict
+             as well as non-strict fields.</li>
+        </ul>
+       </td>
     </tr>
   </tbody>
 </table>
