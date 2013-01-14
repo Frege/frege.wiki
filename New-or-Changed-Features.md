@@ -2,6 +2,28 @@
 
 This page provides a quick overview of added or changed features and when they have been introduced.
 
+### January 8, 2013: New runtime system, minor library changes, strict/non-strict fields in constructors
+
+The new runtime system is more othogonal than the previous one, and allows faster code generation.
+Unless you want to [call frege code from java](https://github.com/Frege/frege/wiki/Calling-Frege-Code-from-Java), it is of no concern. Except that now native methods that are declared to return lists are expected to return arrays or Iterables, and the result is converted to a frege list no matter what the element type of the list is. The data in the java array/Iterable must of course be assignment-compatible with the given element type.
+
+In the course of sweeping up, the package `frege.rt` is gone, and has been replaced by `frege.runtime`. Also, there are no more java classes `frege.RT` and `frege.MD`, the corresponging code is now in `frege.runtime.Runtime` and `frege.runtime.Meta`.
+
+Likewise, the frege modules `frege.j.` have moved to `frege.java.`. The module `frege.IO` is considered deprecated and will be removed in the near future. All Java SE stuff can be imported henceforth from `frege.java.`_Xyz_ where _Xyz_ is the capitalized last component of the Java package name.
+
+Until now it was possible to state that all fields of a data constructor should be strict, like in:
+
+    data Foo = !Bar {field1::X, field2::Y}
+
+From now on, this syntax is considered deprecated (yet it will continue to work for a while).
+Instead, individual fields can now be marked strict:
+
+    data Foo = Bar {!field1::X, !field2::Y}  -- new syntax for the above
+
+This makes it possible to have strict as well as non-strict fields in one constructor.
+
+Last but not least, the version number now contains the first 7 digits of the commit SHA, so that it may be easier to look up what changes went in a given version. For example, the version 3.21.8-geeec484 corresponds to eeec484d18724617e4baf0cab4206ac3a03fff21.
+
 ### October 31, 2012: Type checker aware of Java sub/superclass relationships, support for returned arrays and `Iterables`
 
 Up to now, the type checker checked native types just like any other frege type. Very much simplified this boils down to check whether type constructors match.
