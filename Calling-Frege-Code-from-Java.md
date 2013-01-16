@@ -29,15 +29,27 @@ This works no matter if the value is actually lazy or not. However, it's the fin
 
 It is never necessary to do the conversion in the other direction, because:
 
-    * every Frege value, including functions, implements interface `Lazy`
-    * every value, even primitive ones, is silently converted or casted to `Object`
+* every non-native Frege value, algebraic or functional, implements interface `Lazy`
+* every value, even a primitive one, is silently converted or casted to `Object` by Java
 
 ## Working with function values
 
-Every non lazy function value will have type `Lambda`. The only interesting thing one can do with a `Lambda` is to apply an argument:
+Every non lazy function value will have type `Lambda`. Again, further type information like argument and return types are lost in translation to Java.
+
+The only interesting thing one can do with a `Lambda` is to apply an argument:
 
     Lambda fun = ......
     Applicable inter = fun.apply(42);    
+
+All we know about the result of `apply` is that it could be another `Lambda` or, if all arguments have been supplied, that it is a `Lazy` value. This is encapsulated in interface `Applicable`, which offers only two methods: `apply(Object)`, which results in another `Applicable` and `result()`, which tells that we are done with applying arguments and want to have a `Lazy` value.
+
+The following code assumes that our original function was of type `Int -> Int -> (String, Int)` and shows how to get at the `String` value.
+
+    String s = Delayed.<String>forced(
+            inter.apply(43)   // supply second argument
+                 .result()    // get the `Lazy` value
+                 .<TTuple2>forced()  // evaluate result
+                 .mem1);             // get the first component
 
 # Mapping of Frege Items
 
