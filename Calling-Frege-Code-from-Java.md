@@ -47,7 +47,7 @@ Types appear as static classes or interfaces that are members of the module clas
 
 ### Enumeration Types
 
-An enumeration type is one thta has only nullary constructors:
+An enumeration type is one that has only nullary constructors:
 
     data Color = Red | Green | Blue 
         where
@@ -58,11 +58,11 @@ This compiles to:
 
     final public static class TColor  {
       private TColor() {}
-      final public static int Blue = 2;
-      final public static int Green = 1;
-      final public static int Red = 0;
+      final public static short Blue = 2;
+      final public static short Green = 1;
+      final public static short Red = 0;
 
-      final public static boolean favored(final int arg$1) {
+      final public static boolean favored(final short arg$1) {
         if (arg$1 == TColor.Blue) {
           return true;
         }
@@ -70,3 +70,4 @@ This compiles to:
       }
     }
     
+Here, the class `TColor` merely works as namespace for the methods that correspond to the Frege functions defined in the *`where`*-block of the *`data`* definition.
