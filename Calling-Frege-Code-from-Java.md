@@ -33,12 +33,15 @@ Here is an outline of the corresponding Java code (comments introduced manually)
        // ... and so on and on ....
     )
     final public class Example {            // the module namespace
-        final public static Ĳ ĳ = new Ĳ();  // see explanation below
         final public static double quadrt(final double arg$1) {
             return java.lang.Math.sqrt(java.lang.Math.sqrt(arg$1));
         }
-        public static class Ĳ  {
-            public Ĳ() {}
-        }
     }
+
+
+As one can see in the previous example, a top level function is translated to a public static method that is a member of the module namespace class. But it is, unfortunately, not always that easy, see below.
+
+## Types
+
+Types appear as static classes or interfaces that are members of the module class. Their names always starts with a capital `T` followed by the original name.
 
