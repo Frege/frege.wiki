@@ -45,3 +45,28 @@ As one can see in the previous example, a top level function is translated to a 
 
 Types appear as static classes or interfaces that are members of the module class. Their names always starts with a capital `T` followed by the original name.
 
+### Enumeration Types
+
+An enumeration type is one thta has only nullary constructors:
+
+    data Color = Red | Green | Blue 
+        where
+            favored Blue = true
+            favored _    = false
+
+This compiles to:
+
+    final public static class TColor  {
+      private TColor() {}
+      final public static int Blue = 2;
+      final public static int Green = 1;
+      final public static int Red = 0;
+
+      final public static boolean favored(final int arg$1) {
+        if (arg$1 == TColor.Blue) {
+          return true;
+        }
+        return false;
+      }
+    }
+    
