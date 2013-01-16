@@ -3,13 +3,41 @@ It is easy to use Java classes and methods from Frege, however, it is also possi
 # Basics of the Frege Run Time System
 
 The Frege Run Time System (see also 
-[this drawing](https://docs.google.com/drawings/d/1i4rglTYs3bo9Iurmh5pkXeiXhBROsrzcwMjylc7fRNQ/edit)) consists of a number of mostly abstract classes and interfaces, and a handful of static methods that implement some primitives needed in Frege code.
+[this drawing](https://docs.google.com/drawings/d/1i4rglTYs3bo9Iurmh5pkXeiXhBROsrzcwMjylc7fRNQ/edit)) consists of a number of mostly abstract classes and interfaces, and a handful of static methods that implement some primitives needed in Frege code. The Javadocs for package frege.runtime can be found
+[here](http://jamestastic.com/frege-doc/).
 
 The run time system is stateless, i.e. one does not need to initialize or setup anything. 
 
 The main concern of the run time system is to provide for lazy evaluation and partial function application.
 
 ## Lazy Evaluation
+
+Results from function calls as well as components of Frege values can be lazy.
+The Java type of such values will be `Lazy` or `Object`, where `Lazy` will evaluate to some algebraic data type or function type, while `Object` may be a lazy native (i.e. Java) value or a type represented by a type variable. 
+
+For example, while tuples of different types can be distinguished by the Frege compiler, the information about type arguments gets lost in Java, and there is only one class (`TTuple2`) that is used for all tuples. Hence, both members of a tuple have the Java type `Object`, and this is also the return type of functions `fst` and `snd`. The same is true for list elements: because in the most general case we do not know anything about them, their type is `Object`.
+
+To evaluate a lazy value `it` with Java type `Lazy` that will evaluate to `TMaybe`, write:
+
+    it.<TMaybe>forced()
+
+To evaluate a lazy value `it` with Java type `Object` that will evaluate to a string, write:
+
+    Delayed.<String>forced(it)
+
+This works no matter if the value is actually lazy or not. However, it's the final type that matters, and one gets a class cast exception if the evaluated value has an incompatible type.
+
+It is never necessary to do the conversion in the other direction, because:
+
+    * every Frege value, including functions, implements interface `Lazy`
+    * every value, even primitive ones, is silently converted or casted to `Object`
+
+## Working with function values
+
+Every non lazy function value will have type `Lambda`. The only interesting thing one can do with a `Lambda` is to apply an argument:
+
+    Lambda fun = ......
+    Applicable inter = fun.apply(42);    
 
 # Mapping of Frege Items
 
