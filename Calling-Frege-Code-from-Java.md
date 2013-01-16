@@ -1,3 +1,14 @@
+# Basics of the Frege Run Time System
+
+The Frege Run Time System (see also 
+[this drawing](https://docs.google.com/drawings/d/1i4rglTYs3bo9Iurmh5pkXeiXhBROsrzcwMjylc7fRNQ/edit)) consists of a number of mostly abstract classes and interfaces, and a handful of static methods that implement some primitives needed in Frege code.
+
+The run time system is stateless, i.e. one does not need to initialize or setup anything. 
+
+The main concern of the run time system is to provide for lazy evaluation and partial function application.
+
+## Lazy Evaluation
+
 # Mapping of Frege Items
 
 ## Packages/Modules
@@ -70,4 +81,6 @@ This compiles to:
       }
     }
     
-Here, the class `TColor` merely works as namespace for the methods that correspond to the Frege functions defined in the *`where`*-block of the *`data`* definition.
+Here, the class `TColor` merely works as namespace for the methods that correspond to the Frege functions defined in the `where` block of the `data` definition.
+
+All enumeration values are mapped to constants of type `short`, and hence values of different enumeration types cannot be distinguished any more on the Java level.
