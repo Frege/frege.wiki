@@ -1,3 +1,5 @@
+It is easy to use Java classes and methods from Frege, however, it is also possible the other way. This guide provides some documentation, tips and tricks.
+
 # Basics of the Frege Run Time System
 
 The Frege Run Time System (see also 
