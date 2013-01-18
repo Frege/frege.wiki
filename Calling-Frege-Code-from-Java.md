@@ -51,6 +51,19 @@ The following code assumes that our original function was of type `Int -> Int ->
                  .<TTuple2>forced()  // evaluate result
                  .mem1);             // get the first component
 
+# Tips and Tricks
+
+* Know the types of the Frege functions you are going to call.
+* Restrict yourself to a handful of functions.
+* If possible, specialize functions with polymorphic types as much as possible.
+* If unsure as of how to call a certain function, write a small Frege program that does just that, compile it and study the resulting java code.
+* It is safe to assume defensively that a function takes all arguments strict, but returns a lazy result. This way, as long as the type signature of the function remains the same, your function call will work regardless how strict or lazy the function is. 
+
+## Don'ts
+
+* Never pass `null` into Frege code. There are no exceptions to this rule.
+* Just because a function argument is of type `Object` doesn't mean you can pass anything.
+
 # Mapping of Frege Items
 
 ## Packages/Modules
