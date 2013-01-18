@@ -41,7 +41,7 @@ The only interesting thing one can do with a `Lambda` is to apply it to an argum
     Lambda fun = ......
     Applicable inter = fun.apply(42);    
 
-All we know about the result of `apply` is that it could be another `Lambda` or, if all arguments have been supplied, that it is a `Lazy` value. This is encapsulated in interface `Applicable`, which offers only two methods: `apply(Object)`, which results in yet another `Applicable` and `result()`, which tells that we are done with applying arguments and want to have a the `Lazy` result.
+All we know about the result of `apply` is that it could be another `Lambda` or, if all arguments have been supplied, that it is a `Lazy` value. This is encapsulated in interface `Applicable`, which offers only two methods: `apply(Object)`, which results in yet another `Applicable` and `result()`, which tells that we are done with applying arguments and want to have the `Lazy` result.
 
 The following code assumes that our original function was of type `Int -> Int -> (String, Int)` and shows how to get at the `String` value.
 
@@ -57,7 +57,7 @@ The following code assumes that our original function was of type `Int -> Int ->
 * Restrict yourself to a handful of functions.
 * If possible, specialize functions with polymorphic types as much as possible.
 * If unsure as of how to call a certain function, write a small Frege program that does just that, compile it and study the resulting java code.
-* It is safe to assume defensively that a function takes all arguments strict, but returns a lazy result. This way, as long as the type signature of the function remains the same, your function call will work regardless how strict or lazy the function is. 
+* It is safe to assume defensively that a function takes all arguments strict, but returns a lazy result. This way, as long as the Frege type signature of the function remains the same, your Java code that calls the function will work regardless of the implementation of the function. 
 
 ## Don'ts
 
