@@ -36,12 +36,12 @@ It is never necessary to do the conversion in the other direction, because:
 
 Every non lazy function value will have type `Lambda`. Again, further type information like argument and return types are lost in translation to Java.
 
-The only interesting thing one can do with a `Lambda` is to apply an argument:
+The only interesting thing one can do with a `Lambda` is to apply it to an argument:
 
     Lambda fun = ......
     Applicable inter = fun.apply(42);    
 
-All we know about the result of `apply` is that it could be another `Lambda` or, if all arguments have been supplied, that it is a `Lazy` value. This is encapsulated in interface `Applicable`, which offers only two methods: `apply(Object)`, which results in another `Applicable` and `result()`, which tells that we are done with applying arguments and want to have a `Lazy` value.
+All we know about the result of `apply` is that it could be another `Lambda` or, if all arguments have been supplied, that it is a `Lazy` value. This is encapsulated in interface `Applicable`, which offers only two methods: `apply(Object)`, which results in yet another `Applicable` and `result()`, which tells that we are done with applying arguments and want to have a the `Lazy` result.
 
 The following code assumes that our original function was of type `Int -> Int -> (String, Int)` and shows how to get at the `String` value.
 
