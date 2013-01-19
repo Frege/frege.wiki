@@ -8,12 +8,14 @@ Here are the steps to follow, based on the "Re-Compiling the Compiler" section o
 
 After clonig the frege repository, do the following adaptions:
 
-  1. In the `Makefile`, we let `JAVAC`  point to a java6 compiler and comment out the lines referring `ForkJoin.fr`, `ForkJoin.class`, `MH.class`, `FregeCompiler.class`
+  1. In the `Makefile`, we let `JAVAC`  point to a java6 compiler and comment out the lines referring `ForkJoin.fr`, `ForkJoin.class`
 
-  2. In `frege/compiler/JavaUtils.java`, we need to remove references to the `Files` class and re-implement the `slurp` method. The following one-liner could help:
+  2. In the `JAVA` macro, the property `-Dfrege.javac` must also point to the java6 compiler.
+
+  2. In `frege/runtime/CompilerSupport.java`, we need to remove references to the `Files` class and re-implement the `slurp` method. The following one-liner could help:
 `return new Scanner(new File(filename), encoding).useDelimiter("\\Z").next();`
 
-  3. In `frege/RT.java`, comment out the `fork` method and in the `fjMain` method, the use of fork/join needs to be removed and hence checking the 'parallel' option is unnecessary (can be removed).
+  3. In `frege/runtime/Runtime.java`, comment out the `fork` method and in the `runMain` method, the use of fork/join needs to be removed and hence checking the 'parallel' option is unnecessary (can be removed).
 
   4. In `frege/StandardLibrary.fr`, the `import Lib.ForkJoin` needs to be removed.
 
