@@ -1,3 +1,7 @@
+## Can Frege be used to ....
+
+If it cannot be done with Java, then it cannot be done with Frege either. Otherwise, the answer is "most likely". Remember, writing Frege code is just a more convenient way to write Java code.
+
 ## Why would I need Java 7? How can I use frege with Java 6?
 
 JDK7 is the official development platform, it is choosen because it has the fork/join packages which are used for parallelization.
