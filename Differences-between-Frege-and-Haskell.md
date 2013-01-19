@@ -24,7 +24,7 @@ Apart from that, everything else will be quite different, because Frege uses the
 The compilation unit is a _package_ or _module_, whose name is a dot-separated sequence of identifiers, where the last one must start with an uppercase letter. 
 Packages names are used only in import clauses. In all other cases, they are referenced by the simple name that was assigned in the import clause or, if there was none assigned, by the last component of the package name. This is known as _name space identifier_ .
 
-There are no export clauses. Constructors, functions and data types that must not be accessible from other modules can be marked *`private`*. A data type declaration can be marked *`abstract`*, this is equivalent to making all constructors private.
+There are no export clauses. Constructors, functions and data types that must not be accessible from other modules can be marked `private`. A data type declaration can be marked `abstract`, this is equivalent to making all constructors private.
 
 Every module, not just `Main`, can have a function
 
@@ -43,10 +43,10 @@ later, for example by documentation tools.
   * `abstract`, `derive`, `false`, `native`, `package`, `private`, `protected`, `public`, `pure` and `true` are keywords.
   * Currently, no identifier may start with an underscore except the identifier `_`. The latter may only appear in patterns, where it signals an uninteresting value, as usual.
   * Identifiers, but not operators, can be qualified with name space identifiers.
-  * The only operator allowed as data constructor is *`:`* 
+  * The only operator allowed as data constructor is `:` 
   * `!` and `?` are _unary_ operators. Unary operators bind yet stronger than function application, so that `f !a` is parsed as `f (!a)`
-  * Frege has 18 precedence levels, 16 can be assigned to user defined operators. The *`infix`* directives work on the lexical level only. 
-  * In *`infix`* directives, it is mandatory to enclose new operators composed of non word characters in accent marks.
+  * Frege has 18 precedence levels, 16 can be assigned to user defined operators. The `infix` directives work on the lexical level only. 
+  * In `infix` directives, it is mandatory to enclose new operators composed of non word characters in accent marks.
 
 Here is the table of standard operators from the Prelude:
 ```
@@ -146,16 +146,16 @@ The rule of thumb is to put sub patterns and arguments of function bindings in p
   * Field labels are not global, but live in the namespace associated with the type. Hence, if type _T_ has a (data constructor that has a) field _m_ and the type of _e_ is an application of _T_, then _e.m_ accesses the field and _T.m_ is a function that extracts the field from any value _v_ whose type is an application of _T_, provided _v_ was constructed with a data constructor in whose field list _m_ appears.
   * In constructors with record field syntax, the record fields can 
 have polymorphic function types, even higher ranked ones. Note that type variables that did not appear as arguments to the type constructor must be protected by a *forall*, e.g.:
-
-    data ListFunctions = LF { rev, tl :: forall a.[a]->[a] }
-
+    
+    `data ListFunctions = LF { rev, tl :: forall a.[a]->[a] }`
+    
   * There is no `deriving` clause. See below for `derive` declarations that serve the same purpose.
-  * Strictness flags on individual fields are possible, by writing a `!` before the field name. In traditional constructor definitions without field labels, hence such constructors are all lazy.
+  * Strictness flags on individual fields are possible, by writing a `!` before the field name. In traditional constructor definitions there are no field labels, hence such constructors are all lazy.
   * Any Java class or interface can be declared as an abstract Frege types.
 
 ##4.2.3 Datatype Renamimgs
 
-There is no *`newtype`* keyword. An algebraic data type with exactly one constructor with exactly one field serves the same purpose. It follows, that in Frege there is no equivalent for Haskell's
+There is no `newtype` keyword. An algebraic data type with exactly one constructor with exactly one field serves the same purpose. It follows, that in Frege there is no equivalent for Haskell's
 
     data Lifted a = L a
 
