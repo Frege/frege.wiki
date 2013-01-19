@@ -1,9 +1,9 @@
-This document is intended for people who have a working knowledge of Haskell and want to write Frege code. The objective is not to describe each difference in every detail. For this, please consult the Frege Language Reference Manual, that can be obtained from the [download page](https://github.com/Frege/frege/downloads). It is rather just an overview with brief explanations. 
+This document is intended for people who have a working knowledge of Haskell and want to write Frege code. The objective is not to describe each difference in every detail. For this, please consult the Frege Language Reference Manual, that can be obtained from the [download page](http://code.google.com/p/frege/downloads/list). It is rather just an overview with brief explanations. 
 However, if you feel some difference you stumble upon should be included here, please open an issue on the [project page](https://github.com/Frege/frege/issues).
 
-I refer to the Haskell language as described in the [Haskell 2010 Language Report](http://haskell.org/definition/haskell2010.pdf). This document follows in structure the Haskell 2010 Language Report. I give the section numbers for easy reference. Most of the time I will not repeat how things are in Haskell, for example I will not write "_In Haskell, this is such and such, whereas in_
-_Frege, it is thus._" Rather, I just write "_thus_".
-Words and phrases like "_not yet_", "_currently_", "_at this time_" etc. indicate the possibility, that the incompatibility they refer to will be eliminated later.
+I refer to the Haskell language as described in the [Haskell 2010 Language Report](http://haskell.org/definition/haskell2010.pdf). This document follows in structure the Haskell 2010 Language Report. I give the section numbers for easy reference. Most of the time I will not repeat how things are in Haskell, for example I will not write "In Haskell, this is such and such, whereas in
+Frege, it is thus." Rather, I just write "thus".
+Words and phrases like "not yet", "currently", "at this time" etc. indicate the possibility, that the incompatibility they refer to will be eliminated later.
 
 ##General differences
 
@@ -22,7 +22,7 @@ Apart from that, everything else will be quite different, because Frege uses the
 ##1.4 Namespaces / 5 Modules
 
 The compilation unit is a _package_ or _module_, whose name is a dot-separated sequence of identifiers, where the last one must start with an uppercase letter. 
-Packages names are used only in import clauses. In all other cases, they are referenced by the simple name that was assigned in the import clause or, if there was none assigned, by the last component of the package name. This is known as _name space identifier_.
+Packages names are used only in import clauses. In all other cases, they are referenced by the simple name that was assigned in the import clause or, if there was none assigned, by the last component of the package name. This is known as _name space identifier_ .
 
 There are no export clauses. Constructors, functions and data types that must not be accessible from other modules can be marked *`private`*. A data type declaration can be marked *`abstract`*, this is equivalent to making all constructors private.
 
@@ -67,7 +67,6 @@ infix     8 `<=>` `compare`
 infix     7 `==` `!=` `/=` `===` `!==` 
 infixr    6 `&&` `and`
 infixr    5 `||` `or` `xor`
-infix     4 `..`
 infixr    4 `:`
 infixr    3 `>>` `>>=`              -- monad bind
 infixr    2 `:=` `=<<` `@` `seq`    -- so that in x@a:bs 
@@ -97,7 +96,7 @@ Besides the more general and lazy `toList`, the Prelude functions `packed` and `
 
 ##Regular expression literals
 
-A sequence of characters included in grave accent marks `´` denotes a value of type `Regex`, which is the Frege incarnation of `java.util.regex.Pattern`.
+A sequence of characters included in grave accent marks `´` denotes a value of type `Regex`, which is the Frege incarnation of `java.util.regex.Pattern`. 
 
 ##Boolean literals
 
@@ -116,16 +115,11 @@ Because `Bool` is not an algebraic data type in Frege but an abstract one that w
 
   * The expression hierarchy is different from Haskell’s. `if`, `case` and `let` expressions as well as lambda abstractions bind less tightly than infix expressions, while `do` expressions are terms (aka _aexp_). In practice, this should seldom make a difference as to how expressions are parsed.
   * A lambda abstraction has exactly one pattern. However, `\a -> \b -> x` can be abbreviated as `\a \b -> x`
-  * There are no arithmetic sequences yet. The `..` operator from the `Enum` class may serve as a poor substitute in some cases. The following holds 
-
-`a..b = takeWhile (<=b) (iterate succ a)`
-
-Note that `a..b` is an ordinary infix expression and is not written in brackets - no syntactic sugar here.
   * There is a whole range of syntactic sugar for field access, test for field existence, nondestructive update of data values with fields and nondestructive change of values through application of functions to fields. This applies to algebraic data types that have constructors with field labels.
   * If _e_ has type _T u1 ... uk_, the expression _e.f_ is transformed to _(T.f e)_, i.e. the function _f_ from namespace _T_ applied to _e_. Otherwise, if _f_ is a type class operation of type class C it means _(C.f e)_. This is so because every type (constructor) name and class name is associated with a separate name space.
   * The function composition operator is `•`. The character can be produced by holding the ALT key and typing 0149 on the numeric keypad (in Windows). In Linux, holding the COMPOSE key and typing `.=` should work. There are also tools like AutoHotKey that make it possible to bind arbitrary key combinations to produce arbitrary characters. Last but not least, editors often provide the possibility to bind key combinations to macros that insert arvitrary text.
   * However, to minimize the incompatibility, a dot that is not part of another operator will be treated as if it were just `•` if: the previous token was a `(` **or** the next token is a `)` **or** the `.` is enclosed in whitespace on both sides.
-  * There is no notation to make a pattern irrefutable. However, patterns of product types like tuples are irrefutable unless they contain refutable sub-patterns. In general, all products are matched as lazily as possible.
+  * There is currently no notation to make a pattern irrefutable.
   * The precedence rules for patterns are subtly different from Haskell's, but one easy rule is enough to understand them: In Frege, patterns are syntactically just expressions (in fact, there is not even a separate grammar rule for patterns), though of course only a subset of all possible expressions make valid patterns. 
 
 A consequence is that if the left hand side of a binding is syntactically an application of some function or operator, it will be interpreted as function binding for that function *_except_* if the operator is `@`, which is lexically a right associative operator that binds weaker than `:` and treated specially so as to allow traditional pattern bindings like in 
@@ -151,18 +145,19 @@ The rule of thumb is to put sub patterns and arguments of function bindings in p
   * Every type declared with *`data`* owns a namespace. The data declaration can have a where clause, and value bindings in the scope of that where clause go in the type’s namespace. Qualified access of those bindings is possible, the qualifier is the type constructor name.
   * Field labels are not global, but live in the namespace associated with the type. Hence, if type _T_ has a (data constructor that has a) field _m_ and the type of _e_ is an application of _T_, then _e.m_ accesses the field and _T.m_ is a function that extracts the field from any value _v_ whose type is an application of _T_, provided _v_ was constructed with a data constructor in whose field list _m_ appears.
   * In constructors with record field syntax, the record fields can 
-have polymorphicfunction types, even higher ranked ones. Note that type variables that did not appear as arguments to the type constructor must be protected by a *forall*, e.g.:
+have polymorphic function types, even higher ranked ones. Note that type variables that did not appear as arguments to the type constructor must be protected by a *forall*, e.g.:
 
-
-`data ListFunctions = LF { rev, tl :: forall a.[a]->[a] }`
+    data ListFunctions = LF { rev, tl :: forall a.[a]->[a] }
 
   * There is no `deriving` clause. See below for `derive` declarations that serve the same purpose.
-  * No strictness flags on individual fields are possible, instead the whole variant can be made strict by placing a `!` before the constructor in data type declaration. This causes the constructor to be strict in all arguments and all fields are kept in weak head normal form or in unboxed native form for fields with native types.
+  * Strictness flags on individual fields are possible, by writing a `!` before the field name. In traditional constructor definitions without field labels, hence such constructors are all lazy.
   * Any Java class or interface can be declared as an abstract Frege types.
 
 ##4.2.3 Datatype Renamimgs
 
-There is no *`newtype`* keyword. An algebraic data type with exactly one constructor with exactly one field serves the same purpose.
+There is no *`newtype`* keyword. An algebraic data type with exactly one constructor with exactly one field serves the same purpose. It follows, that in Frege there is no equivalent for Haskell's
+
+    data Lifted a = L a
 
 ##4.3.1 and 4.3.2 Constraints in Class and Instance Declarations
 
@@ -203,7 +198,7 @@ Derived `Show` instances currently do not show field labels/record syntax.
 
 Frege has language constructs to
   * use any existing Java primitive, class or interface type as abstract data type. Actually, all basic types like Bool, Char, Int, Long, Integer, Float, Double, String, Regex are just abstract datatypes borrowed from Java.
-  * make existing java methods and even java operators available as Frege functions. These are known as _native functions_.
+  * make existing java methods and even java operators available as Frege functions. These are known as _native functions_ .
 
 While the interoperability with other languages is not strictly restricted to Java it certainly can't cross the border of the JVM.
 
