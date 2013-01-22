@@ -2,6 +2,18 @@
 
 This page provides a quick overview of added or changed features and when they have been introduced.
 
+### January 21, 2013: Arithmetic Sequences 
+
+We now have the functions `enumFrom`, `enumFromThen` , `enumFromTo` , `enumFromThenTo`
+in class `Enum` , and arithmetic sequences are syntactically supported.
+
+All forms of arithmetic sequences of trivial types like `()` produce a singleton list where the list element is the only possible value of that type.
+
+`Float` and `Double` do not have instances for `Enum` , hence there are no floating point arithmetic sequences. (Though there is nothing that prevents one from rolling one's own.)
+
+Available from 3.21.33-g5e7b72f
+
+
 ### January 8, 2013: New runtime system, minor library changes, strict/non-strict fields in constructors
 
 The new runtime system is more othogonal than the previous one, and allows faster code generation.
