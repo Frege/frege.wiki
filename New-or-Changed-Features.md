@@ -2,6 +2,33 @@
 
 This page provides a quick overview of added or changed features and when they have been introduced.
 
+### February 3, 2013: Small Enhancements
+
+Exception handling has been re-worked, as will be described in the upcoming overhauled language spec.
+In short:
+
+## Native functions can now catch different exceptions
+
+This enhances the catch-all approach taken up to now.
+The exceptions are encoded in an `Either` type as before, but if there is more than one exception, the
+left part of the `Either` type will be another `Either`, like 
+
+    Either (Either (Either Ex1 Ex2) Ex3) Result
+
+This either catches one of the exceptions `Ex1` , `Ex2` or `Ex3` , or returns a result of type `Result`
+A bit syntactic sugar helps with such complex types: Firstly, the notation
+
+    (Ex1|Ex2|Ex3|Result)
+
+is equivalent to the above type, in fact, every `Either` type can be written `(a|b)`
+The vertical bar acts like a left associative operator hence `(a|b|c) = ((a|b)|c)`
+Second, the function `either` is now itself left associative, and there is the nice property
+that one can deconstruct a nested `Either` value whose type is `(a|b|c)` with
+
+    (fa `either` fb `either` fc) value
+
+Take the type, replace each vertical bar with an infix `either` and each sub-type with a function that takes this type and apply this to the value to get deconstructed!
+
 ### January 21, 2013: Arithmetic Sequences 
 
 We now have the functions `enumFrom`, `enumFromThen` , `enumFromTo` , `enumFromThenTo`
