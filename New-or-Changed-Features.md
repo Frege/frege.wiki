@@ -7,7 +7,7 @@ This page provides a quick overview of added or changed features and when they h
 Exception handling has been re-worked, as will be described in the upcoming overhauled language spec.
 In short:
 
-## Native functions can now catch different exceptions
+1. Native functions can now catch different exceptions
 
 This enhances the catch-all approach taken up to now.
 The exceptions are encoded in an `Either` type as before, but if there is more than one exception, the
@@ -27,7 +27,9 @@ that one can deconstruct a nested `Either` value whose type is `(a|b|c)` with
 
     (fa `either` fb `either` fc) value
 
-Take the type, replace each vertical bar with an infix `either` and each sub-type with a function that takes this type and apply this to the value to get deconstructed!
+Take the type, replace each vertical bar with an infix `either` and each sub-type with a function that takes this type and apply this to the value to get deconstructed! This works for any nesting depth.
+
+(to be continued)
 
 ### January 21, 2013: Arithmetic Sequences 
 
