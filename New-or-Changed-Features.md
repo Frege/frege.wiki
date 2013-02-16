@@ -2,7 +2,20 @@
 
 This page provides a quick overview of added or changed features and when they have been introduced.
 
-### February 3, 2013: Small Enhancements
+### February 10, 2013: Overloaded native functions
+
+It is now possible to deal with overloaded java methods or constructors by simply declaring multiple types for their Frege counterparts:
+
+    data Writer = native java.io.Writer where
+        native write :: Writer -> Int -> IO () throws IOException
+                     |  Writer -> String -> IO () throws IOException
+                     |  Writer -> String -> Int -> Int -> IO () throws IOException
+
+In the type checker, the left-right bias for constructs like `x.m` has been removed. This used to 
+type check only if the type of `x` was known before the type checker hit the expression. Now, resolution
+will succeed if the type of `x` is known in the surrounding function at all.
+
+### February 3, 2013: Exception Handling
 
 Exception handling has been re-worked, as will be described in the upcoming overhauled language spec.
 In short:
