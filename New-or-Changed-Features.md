@@ -7,7 +7,7 @@ This page provides a quick overview of added or changed features and when they h
 Exception handling has been re-worked, as will be described in the upcoming overhauled language spec.
 In short:
 
-1. Native functions can now catch different exceptions
+* Native functions can now catch different exceptions
 
 This enhances the catch-all approach taken up to now.
 The exceptions are encoded in an `Either` type as before, but if there is more than one exception, the
@@ -29,7 +29,16 @@ that one can deconstruct a nested `Either` value whose type is `(a|b|c)` with
 
 Take the type, replace each vertical bar with an infix `either` and each sub-type with a function that takes this type and apply this to the value to get deconstructed! This works for any nesting depth.
 
-(to be continued)
+* Exception handling in the ST/IO Monad
+
+Native impure functions can now have `throws` clauses, where the thrown exception types can be listed. 
+An exception type is an immutable abstract type based on some java exception, like:
+
+    data IOException = pure native java.io.IOException
+    derive Exceptional IOException
+
+Support for exception handling is in module `frege.prelude.PreludeIO` with functions `catch` `finally` `try` and `throwST` (these functions are available by default).
+This works now like described in detail in the upcoming language spec.
 
 ### January 21, 2013: Arithmetic Sequences 
 
