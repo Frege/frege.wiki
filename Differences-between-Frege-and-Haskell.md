@@ -26,11 +26,25 @@ Packages names are used only in import clauses. In all other cases, they are ref
 
 There are no export clauses. Constructors, functions and data types that must not be accessible from other modules can be marked `private`. A data type declaration can be marked `abstract`, this is equivalent to making all constructors private.
 
+### Execution
+
 Every module, not just `Main`, can have a function
 
 `main :: [String] -> IO ()`
 
-Execution of the Java class file that results from compiling of such a package will apply this function to the list of command line arguments and then run the resulting IO action.
+Execution of the Java class file that results from compiling of such a package will apply this function to the list of command line arguments and then run the resulting IO action. 
+
+### Qualified Import
+
+The equivalent of a `qualified` Haskell import is:
+
+    import foo.bar.Module()
+
+or 
+
+    import foo.bar.Module as M()
+
+The empty import list prevents pollution of the namespace of the importing mmodule.
 
 ##2.3 Comments
 
