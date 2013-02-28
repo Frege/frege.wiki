@@ -4,11 +4,38 @@ This page provides a quick overview of added or changed features and when they h
 
 ### February 28, 2010: Reworked design for native data and functions.
 
-As of version 3.21.107, older code dealing with native data will probably cease to work.
+* Mutable native data/impure native functions:
 
-The new design is applied to all library stuff.
+As of version 3.21.107, older code dealing with mutable native data will probably cease to work. (Yet, the changes needed to get it working again are usually small, and should be confined to native declarations.)
 
+The new design has been applied to all library stuff.
 For explanations, please see the latest language reference, chapter 8.2.
+
+* Operators can now be qualified like everything else
+
+It used to be so that qualified operators lost their syntactic magic. This has been fixed.
+
+* Standard I/O
+
+There are now 3 predefined input/output channels available in each program: `stdin`, `stdout` and `stderr`
+These are really BufferedReader (for stdin) and PrintWriters (for stdout and stderr) wrapped around the streams in java.lang.System.in, .out and .err.
+
+The standard channels provide UTF-8 decoding/encoding, no matter what Java thinks the standard encoding should be. The print writers have the autoflush option set.
+
+The following functions are available that operate on `stdout`: print, println, putChar, putStr, putStrLn.
+
+The following functions are availabe that operate on `stdin`: getChar, getLine
+
+There are two functions for dealing with files:
+
+    openReader :: String -> IO BufferedReader
+    openWriter :: String -> IO PrintWriter
+
+Buffered readers support: read, readLine, getChar, getLine, getLines
+
+The `read` functions return special values like -1 or Nothing on end of file, while the getChar and getLine functions throw EOFException.
+
+Print writers support: print, println (unlike Prelude.print, they take strings, not instances of Show), putChar and write.
 
 ### February 10, 2013: Overloaded native functions
 
