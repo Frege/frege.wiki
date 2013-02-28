@@ -2,6 +2,14 @@
 
 This page provides a quick overview of added or changed features and when they have been introduced.
 
+### February 28, 2010: Reworked design for native data and functions.
+
+As of version 3.21.107, older code dealing with native data will probably cease to work.
+
+The new design is applied to all library stuff.
+
+For explanations, please see the latest language reference, chapter 8.2.
+
 ### February 10, 2013: Overloaded native functions
 
 It is now possible to deal with overloaded java methods or constructors by simply declaring multiple types for their Frege counterparts:
