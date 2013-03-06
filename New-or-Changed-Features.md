@@ -2,7 +2,7 @@
 
 This page provides a quick overview of added or changed features and when they have been introduced.
 
-### February 28, 2010: Reworked design for native data and functions.
+### February 28, 2013: Reworked design for native data and functions.
 
 * Mutable native data/impure native functions:
 
