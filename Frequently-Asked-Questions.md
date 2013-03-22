@@ -19,7 +19,7 @@ After clonig the frege repository, do the following adaptions:
   2. In `frege/runtime/CompilerSupport.java`, we need to remove references to the `Files` class and re-implement the `slurp` method. The following one-liner could help:
 `return new Scanner(new File(filename), encoding).useDelimiter("\\Z").next();`
 
-  3. In `frege/runtime/Runtime.java`, comment out the `fork` method and in the `runMain` method, the use of fork/join needs to be removed and hence checking the 'parallel' option is unnecessary (can be removed).
+  3. In `frege/runtime/Concurrent.java`, comment out the `fork` method and references to ForkJoinPool.
 
   4. In `frege/StandardLibrary.fr`, the `import Lib.ForkJoin` needs to be removed.
 
