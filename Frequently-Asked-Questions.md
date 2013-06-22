@@ -8,7 +8,7 @@ JDK7 is the official development platform, it is choosen because it has the fork
 
 However, apart from that, no Java 7 features are used. Hence, it is possible to compile and run frege programs that do not need paralellism with Java 6.
 
-Here are the steps to follow, based on the "Re-Compiling the Compiler" section of the [Getting Started]() page:
+Here are the steps to follow, based on the "Re-Compiling the Compiler" section of the [Getting Started](https://github.com/Frege/frege/wiki/Getting-Started) page:
 
 After clonig the frege repository, do the following adaptions:
 
