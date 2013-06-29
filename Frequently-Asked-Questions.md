@@ -28,4 +28,12 @@ replace the usage of `StandardCharsets.UTF_8` with `Charset.forName("UTF-8")`.
 
   7. `java.util.zip.ZipFile` implements `Closeable` only in Java 7 so we cannot call `close` through `Closeable`. In `frege/java/util/Zip.fr`, for `ZipFile`, add this function `native close :: ZipFile -> IO () throws IOException` and in `frege/frege/tools/Quick.fr`, replace `j.close` in `checkArch` function with `(ZipFile.close j)`.
 
+  8. Finally due to [this](http://stackoverflow.com/questions/5404750/javac-strange-syntax-error-illegal-start-of-expression) bug in Java 6 compiler, you may not be able to compile Frege compiler sources with Java 6 compiler. In this case, you can cross compile to Java 6 using Java 7 compiler with `source`, `target` and `bootclasspath` options in your `frege/Makefile` like:
+
+`JAVAC = javac -encoding UTF-8 -source 1.6 -target 1.6 -bootclasspath /your/path/to/jre-6/lib/rt.jar -extdirs "" -J-Xmx512m`
+
+```
+JAVA = java -XX:+TieredCompilation "-Dfrege.javac=javac -encoding UTF-8 -source 1.6 -target 1.6 -bootclasspath /your/path/to/jre-6/lib/rt.jar -extdirs \\"\\" -J-Xmx512m" 
+```
+
 Note that, in order to run the downloaded frege compiler, you still need at least JRE 7.
