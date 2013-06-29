@@ -10,17 +10,20 @@ However, apart from that, no Java 7 features are used. Hence, it is possible to 
 
 Here are the steps to follow, based on the "Re-Compiling the Compiler" section of the [Getting Started](https://github.com/Frege/frege/wiki/Getting-Started) page:
 
-After clonig the frege repository, do the following adaptions:
+After cloning the frege repository, do the following adaptions:
 
   1. In the `Makefile`, we let `JAVAC`  point to a java6 compiler and comment out the lines referring `ForkJoin.fr`, `ForkJoin.class`
 
   2. In the `JAVA` macro, the property `-Dfrege.javac` must also point to the java6 compiler.
 
-  2. In `frege/runtime/CompilerSupport.java`, we need to remove references to the `Files` class and re-implement the `slurp` method. The following one-liner could help:
+  3. In `frege/runtime/CompilerSupport.java`, we need to remove references to the `Files` class and re-implement the `slurp` method. The following one-liner could help:
 `return new Scanner(new File(filename), encoding).useDelimiter("\\Z").next();`
 
-  3. In `frege/runtime/Concurrent.java`, comment out the `fork` method and references to ForkJoinPool.
+  4. In `frege/runtime/Concurrent.java`, comment out the `fork` method and references to ForkJoinPool.
 
-  4. In `frege/StandardLibrary.fr`, the `import Lib.ForkJoin` needs to be removed.
+  5. In `frege/StandardLibrary.fr`, the `import Lib.ForkJoin` needs to be removed.
+
+  6. In `frege/runtime/Runtime.java`, replace `import java.nio.charset.StandardCharsets` with `java.nio.charset.Charset` and 
+replace the usage of `StandardCharsets.UTF_8` with `Charset.forName("UTF-8")`.
 
 Note that, in order to run the downloaded frege compiler, you still need at least JRE 7.
