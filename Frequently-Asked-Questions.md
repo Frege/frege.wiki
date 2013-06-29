@@ -16,7 +16,7 @@ After cloning the frege repository, do the following adaptions:
 
   2. In the `JAVA` macro, the property `-Dfrege.javac` must also point to the java6 compiler.
 
-  3. In `frege/runtime/CompilerSupport.java`, we need to remove references to the `Files` class and re-implement the `slurp` method. The following one-liner could help:
+  3. In `frege/runtime/CompilerSupport.java`, we need to remove references to the `Files` class and re-implement the `slurp` method. The following one-liner could help with the imports `import java.util.Scanner` and `import java.io.File`:
 `return new Scanner(new File(filename), encoding).useDelimiter("\\Z").next();`
 
   4. In `frege/runtime/Concurrent.java`, comment out the `fork` method and references to ForkJoinPool.
@@ -25,5 +25,7 @@ After cloning the frege repository, do the following adaptions:
 
   6. In `frege/runtime/Runtime.java`, replace `import java.nio.charset.StandardCharsets` with `java.nio.charset.Charset` and 
 replace the usage of `StandardCharsets.UTF_8` with `Charset.forName("UTF-8")`.
+
+  7. `java.util.zip.ZipFile` implements `Closeable` only in Java 7 so we cannot call `close` through `Closeable`. In `frege/java/util/Zip.fr`, for `ZipFile`, add this function `native close :: ZipFile -> IO () throws IOException` and in `frege/frege/tools/Quick.fr`, replace `j.close` in `checkArch` function with `(ZipFile.close j)`.
 
 Note that, in order to run the downloaded frege compiler, you still need at least JRE 7.
