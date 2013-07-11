@@ -7,7 +7,7 @@ Words and phrases like "not yet", "currently", "at this time" etc. indicate the 
 
 ##General differences
 
-  * The Foreign Function Interface is missing, instead of this there are language constructs to make Java types and methods usable. All primitive types are just Java types.
+  * The Foreign Function Interface is missing, instead of this there are language constructs to make Java types and methods usable. All primitive types are just Java types, and so is `String`.
 
   * Higher rank polymorphism is supported out of the box. (Other GHC extensions like multi paramter typeclasses and functional dependencies may be implemented sooner or later.)
 
@@ -44,7 +44,7 @@ or
 
     import foo.bar.Module as M()
 
-The empty import list prevents pollution of the namespace of the importing mmodule.
+The empty import list prevents pollution of the namespace of the importing module.
 
 ##2.3 Comments
 
@@ -54,15 +54,15 @@ later, for example by documentation tools.
 ##2.4 Identifiers and Operators
 
   * `default`, `deriving`, `foreign` and `newtype` are not keywords.
-  * `abstract`, `derive`, `false`, `native`, `package`, `private`, `protected`, `public`, `pure` and `true` are keywords.
+  * `abstract`, `derive`, `false`, `native`, `package`, `private`, `protected`, `public` and `true` are keywords.
+  * `pure` and `mutable` are keywords if and only if the next token is the keyword `native`.
   * Currently, no identifier may start with an underscore except the identifier `_`. The latter may only appear in patterns, where it signals an uninteresting value, as usual.
-  * Identifiers, but not operators, can be qualified with name space identifiers.
   * The only operator allowed as data constructor is `:` 
   * `!` and `?` are _unary_ operators. Unary operators bind yet stronger than function application, so that `f !a` is parsed as `f (!a)`
   * Frege has 18 precedence levels, 16 can be assigned to user defined operators. The `infix` directives work on the lexical level only. 
   * In `infix` directives, it is mandatory to enclose new operators composed of non word characters in accent marks.
 
-Here is the table of standard operators from the Prelude:
+Here is a (probably out of date) table of standard operators from the Prelude:
 ```
 --       18 `!` `?`                -- unary operators
 --       17                        -- function application
@@ -92,13 +92,32 @@ infixr    1 `$` `$!`
 
 Frege accepts Java style numeric literals, except hexadecimal floating point literals. In addition, integer literals can have trailing groups of 3 digits separated by underscores.
 
-A decimal integer literal followed by the letter `n` or `N` has type `Integer`, for other numeric literals one gets the Frege type by capitalizing the first letter of the name of the type that the literal would have in Java (i.e. `int` -> `Int`, `float` -> `Float`).
+A decimal integer literal followed by the suffix `n` or `N` has type `Integer`, for other numeric literals one gets the Frege type by capitalizing the first letter of the name of the type that the literal would have in Java (i.e. `int` -> `Int`, `float` -> `Float`). 
+
+### Flexibly typed numeric literals
 
 Numeric literals are not overloaded. The `Num` class has a function
 
 `fromInt :: Num a => Int -> a`
 
 that can be used to overload integer literals manually.
+
+However, there are easements in the typing of integer decimal literals:
+
+1. If the type checker can infer that the type must not be Int but some different type `t`, the literal simply gets converted to type `t`. It is an error if `t` is not an instance of `Num`. 
+2. If the type checker infers that the literal should have some unknown type `t` that is an instance of type class `Real` the literal is converted to `Double` and `t`is unified with `Double`. For example, the type of `1/2` is `Double`.
+3. If there is a type signature that forces the type to be polymorphic, the literal is replaced by an application of `fromInt` to the literal.
+4. If none of the above rules are applicable, the type is `Int`
+
+For double literals without the suffix 'd' or 'D', the following rules apply:
+
+1. If the type checker can infer that the type must not be Int but some different type `t`, the literal simply gets converted to type `t`. It is an error if `t` is not an instance of `Real`. 
+2. If there is a type signature that forces the type to be polymorphic, the literal is replaced by an application of `fromDouble :: Real n => Double -> n` to the literal.
+3. In all other cases, it is `Double`.
+
+Practical consequences are that flexibly typed numeric literals determine the type of an expression only if the type is not determined by other means, like a type signature or application of a function that demands a certain type, hence a "do what I mean" approach. Moreover, in the presence of type signatures, almost full compatibility with Haskell is achieved.
+
+Numeric literals with a suffix as well as octal or hexadecimal integer literals are not felxibly typed.
 
 ##2.6 Character and String Literals
 
@@ -110,7 +129,10 @@ Besides the more general and lazy `toList`, the Prelude functions `packed` and `
 
 ##Regular expression literals
 
-A sequence of characters included in grave accent marks `´` denotes a value of type `Regex`, which is the Frege incarnation of `java.util.regex.Pattern`. 
+A sequence of characters included in grave accent marks `´` denotes a value of type `Regex`, which is the Frege incarnation of `java.util.regex.Pattern`. When used as patterns, `Regex` literals will check `String` arguments, like in
+
+    foo ´^A´ = "string starts with an 'A'"
+    foo _    = "string does not start with an 'A'"
 
 ##Boolean literals
 
@@ -217,6 +239,8 @@ Frege has language constructs to
 While the interoperability with other languages is not strictly restricted to Java it certainly can't cross the border of the JVM.
 
 ##Miscellaneous
+
+The standard type class hierarchy deviates from the Haskell standard, especially for numeric classes and for monadic ones, where we follow the `Monad` is an `Applicative` is a `Functor` approach.
 
 Functions can have higher ranked types, provided an appropriate annotation was given. The compiler can check higher rank types, but cannot infer them. 
 
