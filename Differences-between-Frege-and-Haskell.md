@@ -104,14 +104,14 @@ that can be used to overload integer literals manually.
 
 However, there are easements in the typing of integer decimal literals:
 
-1. If the type checker can infer that the type must not be Int but some different type `t`, the literal simply gets converted to type `t`. It is an error if `t` is not an instance of `Num`. 
+1. If the type checker can infer that the type must not be `Int` but some different type `t`, the literal simply gets converted to type `t`. It is an error if `t` is not an instance of `Num`. 
 2. If the type checker infers that the literal should have some unknown type `t` that is an instance of type class `Real` the literal is converted to `Double` and `t`is unified with `Double`. For example, the type of `1/2` is `Double`.
 3. If there is a type signature that forces the type to be polymorphic, the literal is replaced by an application of `fromInt` to the literal.
 4. If none of the above rules are applicable, the type is `Int`
 
 For double literals without the suffix 'd' or 'D', the following rules apply:
 
-1. If the type checker can infer that the type must not be Int but some different type `t`, the literal simply gets converted to type `t`. It is an error if `t` is not an instance of `Real`. 
+1. If the type checker can infer that the type must not be `Double` but some different type `t`, the literal simply gets converted to type `t`. It is an error if `t` is not an instance of `Real`. 
 2. If there is a type signature that forces the type to be polymorphic, the literal is replaced by an application of `fromDouble :: Real n => Double -> n` to the literal.
 3. In all other cases, it is `Double`.
 
