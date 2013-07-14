@@ -2,6 +2,18 @@
 
 This page provides a quick overview of added or changed features and when they have been introduced.
 
+* flexibly typed numeric literals
+
+One can now write, for example
+
+    recip x = 1/x
+
+and it will be typed `Double -> Double`. See `examples/NumericLiterals.fr` for rules and examples.
+
+* Quick check command line tool to check properties of already compiled modules, try
+
+    `java -cp fregec.jar frege.tools.Quick`
+
 ### February 28, 2013: Reworked design for native data and functions.
 
 * Mutable native data/impure native functions:
