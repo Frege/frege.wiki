@@ -2,6 +2,8 @@
 
 This page provides a quick overview of added or changed features and when they have been introduced.
 
+### August 6, 2013: Summer release 3.21.186
+
 * flexibly typed numeric literals
 
 One can now write, for example
@@ -13,6 +15,13 @@ and it will be typed `Double -> Double`. See `examples/NumericLiterals.fr` for r
 * Quick check command line tool to check properties of already compiled modules, try
 
     `java -cp fregec.jar frege.tools.Quick`
+
+* bug fixes
+* slight performance enhancements
+
+local values are not inlined when marked strict
+inlining of the remaining ones works now better
+annotated local values get globalized, when they are constants
 
 ### February 28, 2013: Reworked design for native data and functions.
 
