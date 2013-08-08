@@ -2,7 +2,7 @@
 
 This page provides a quick overview of added or changed features and when they have been introduced.
 
-### August 6, 2013: Summer release 3.21.186
+### August 8, 2013: Summer release 3.21.190
 
 * flexibly typed numeric literals
 
