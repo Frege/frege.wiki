@@ -25,7 +25,7 @@ Implementation of type classes may be incomplete and or entierely missing. Curre
 
 ### Numerical Type Classes and Data Types
 
-We have type classes Num (which implies Ord and Eq), Integral and Real (which may be either Double or Float) and support for trigonometric functions etc, in Floating. Rational and irrational numbers don't exit yet. A long standing goal is to establish a sound type class hierarchy that will not necessarily match Haskell's.
+We have type classes Num (which implies Ord and Eq), Integral and Real (which may be either Double or Float) and support for trigonometric functions etc, in Floating. Rational and irrational numbers don't exist yet. A long standing goal is to establish a sound type class hierarchy that will not necessarily match Haskell's.
 
 ### Monadic type classes
 
@@ -225,6 +225,35 @@ Hence, the class we are talking about comes next to the keyword, followed by the
 
   * Type synonyms in instance declarations are allowed.
   * The arguments to a type constructor need not be distinct type variables, they can also be type applications or the same type variable can be used more than once. However, since at most one instance per class and type constructor may be in place, this is not generally recommended. In addition, I am not sure if this will work with multi-parameter classes and instances (not yet implemented), so the best bet is to stick with the Haskell 2010 rules.
+
+### "All in one" instance declarations.
+
+Say we have something like:
+
+    class A a where
+        foo :: a -> something
+    class B (A b => b) where
+        bar :: b -> something
+    class C (B c => c) where
+        baz :: c -> something
+
+Then if we want to write an instance of C for some type T, we can just:
+
+    instance C T where
+        foo = ...
+        bar = ...
+        baz = ...
+
+This is equivalent to
+
+    instance A T where
+        foo = ...
+    instance B T where
+        bar = ...
+    instance C T where
+        baz = ....
+
+The advantage being that the "all in one" form will compile as long as the "overall" interface of C (here foo, bar, baz) does not change. The library maintainer could alter the hierarchy behind C, for example by splitting B into B1 and B2 or adding another super class to A. OTOH, the library consumer does not even have to know that A and B exist.
 
 ##4.3.3 Derived Instances
 
