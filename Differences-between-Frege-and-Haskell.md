@@ -1,4 +1,4 @@
-This document is intended for people who have a working knowledge of Haskell and want to write Frege code. The objective is not to describe each difference in every detail. For this, please consult the Frege Language Reference Manual, that can be obtained from the [download page](http://code.google.com/p/frege/downloads/list). It is rather just an overview with brief explanations. 
+This document is intended for people who have a working knowledge of Haskell and want to write Frege code. The objective is not to describe each difference in every detail. For this, please consult the Frege Language Reference Manual, that can be obtained from the [download page](https://github.com/Frege/frege/releases). It is rather just an overview with brief explanations. 
 However, if you feel some difference you stumble upon should be included here, please open an issue on the [project page](https://github.com/Frege/frege/issues).
 
 I refer to the Haskell language as described in the [Haskell 2010 Language Report](http://haskell.org/definition/haskell2010.pdf). This document follows in structure the Haskell 2010 Language Report. I give the section numbers for easy reference. Most of the time I will not repeat how things are in Haskell, for example I will not write "In Haskell, this is such and such, whereas in
@@ -18,6 +18,18 @@ Words and phrases like "not yet", "currently", "at this time" etc. indicate the 
 The Frege-Prelude defines many functions, type classes and types known from Haskell in a similar way. The goal is to implement most of the Haskell 2010 standard library in a most compatible way as far as this makes sense. 
 
 Apart from that, everything else will be quite different, because Frege uses the Java APIs whenever possible. At the time being, there is not much library support yet beyond the standard libraries.
+
+### Type Classes
+
+Implementation of type classes may be incomplete and or entierely missing. Currently, multi parameter type classes are not supported.
+
+### Numerical Type Classes and Data Types
+
+We have type classes Num (which implies Ord and Eq), Integral and Real (which may be either Double or Float) and support for trigonometric functions etc, in Floating. Rational and irrational numbers don't exit yet. A long standing goal is to establish a sound type class hierarchy that will not necessarily match Haskell's.
+
+### Monadic type classes
+
+The type class hierarchy is different here. Monad implies Applicative and Bind, Bind and Applicative imply Apply, and Apply implies Functor.
 
 ##1.4 Namespaces / 5 Modules
 
