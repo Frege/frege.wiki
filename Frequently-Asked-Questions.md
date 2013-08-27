@@ -6,9 +6,9 @@ If it cannot be done with Java, then it cannot be done with Frege either. Otherw
 
 JDK7 is the official development platform, it is choosen because it has the fork/join packages which are used for parallelization and because [the compiler of JDK-6 has severe bugs](http://stackoverflow.com/questions/5404750/javac-strange-syntax-error-illegal-start-of-expression).
 
-If you absolutly need it, read on.
+If you absolutly need Java6, read on.
 
-## How can I still use frege with Java 6?
+## How can I still use Frege with Java 6?
 
 It is possible to make oneself a JAR that runs under JRE-6 and creates Java6 compatible class files. However, due to the bugs mentioned above, most programs will still only compile if you have a Java7 compiler! The compiled classes, can be run with JRE6 when the JAR is in the classpath.
 
@@ -36,7 +36,31 @@ From the `fregec6.jar` and any compiled code, you can also build a standalone ap
 
 ## Can I make a stand-alone Frege application JAR?
 
-Sure. Use the tool of your choice. Here is an example for ProGuard:
+Sure. Use the tool of your choice. Here is an example, using ProGuard:
+
+  * The configuration file for ProGuard `pg.conf`
+        
+        -injars       build(**/*.class)
+        -injars       ../frege/fregec.jar
+        -outjars      application.jar
+        -libraryjars  /usr/lib/jvm/java-7-openjdk-amd64/jre/lib/rt.jar
+         
+        -optimizationpasses 3
+        -dontobfuscate
+         
+        -keep public class examples.Mockingbird {
+              public protected *;
+        }
+
+      This assumes the classes of the application are below `build/`, the sibling `../frege/` directory holds the `fregec.jar` and the main class is `examples.Mockingbird`. The output will be in `application.jar`
+  
+  * Now run the following commands:
+        
+        java -jar $HOME/bin/proguard.jar @pg.conf       # adapt proguard.jar location!
+        jar -ufve application.jar examples.Mockingbird  # or whatever your main module is
+        java -jar application.jar                       # will run your program
+
+      The size of the `application.jar` was well below 1MB.
 
 ## Can I hack the compiler/library in Eclipse?
 
