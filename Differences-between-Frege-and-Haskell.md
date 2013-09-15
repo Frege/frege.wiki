@@ -27,6 +27,8 @@ Implementation of type classes may be incomplete and or entierely missing. Curre
 
 We have type classes Num (which implies Ord and Eq), Integral and Real (which may be either Double or Float) and support for trigonometric functions etc, in Floating. Rational and irrational numbers don't exist yet. A long standing goal is to establish a sound type class hierarchy that will not necessarily match Haskell's.
 
+There are no `Enum` instances for types `Double`  and `Float`. This implies that there are no arithmetic sequences with floating point numbers. All such sequences should be possible to produce with `iterate`.
+
 ### Monadic type classes
 
 The type class hierarchy is different here. Monad implies Applicative and Bind, Bind and Applicative imply Apply, and Apply implies Functor.
