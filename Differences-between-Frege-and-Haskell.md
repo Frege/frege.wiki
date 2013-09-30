@@ -203,7 +203,7 @@ have polymorphic function types, even higher ranked ones. Note that type variabl
   * Strictness flags on individual fields are possible, by writing a `!` before the field name. In traditional constructor definitions there are no field labels, hence such constructors are all lazy.
   * Any Java class or interface can be declared as an abstract Frege types.
 
-##4.2.3 Datatype Renamimgs
+##4.2.3 Datatype Renamings
 
 There is no `newtype` keyword. An algebraic data type with exactly one constructor with exactly one field serves the same purpose. It follows, that in Frege there is no equivalent for Haskell's
 
