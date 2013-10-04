@@ -273,6 +273,8 @@ derive Eq  T a b c
 Currently, instances for `Eq`, `Ord`, `Show`, `Enum` and `Bounded` can be derived.
 Derived `Show` instances currently do not show field labels/record syntax.
 
+For the special issue of using derive with recursive types (type kinds) please see this [stackoverflow question](http://stackoverflow.com/questions/19176632/frege-can-i-derive-show-for-a-recursive-type).
+
 ##8 Foreign Function Interface
 
 Frege has language constructs to
