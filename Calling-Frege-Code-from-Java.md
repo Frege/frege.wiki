@@ -149,7 +149,7 @@ with the type of the single component:
 
     --- type to hold a currency name like @"EUR"@ or @"NZD"@
     --- useful to avoid confusion with ordinary 'String's
-    --- Note: construction and destruction is a no op at runtime.  
+    --- Note: construction and deconstruction is a no op at runtime.  
     data Currency = Currency String where
         foo :: Currency -> String
         foo (Currency s) = "We pay in " ++ s
@@ -170,7 +170,7 @@ This compiles as follows:
 
 The `TCurrency` class is just a namespace to hold items declared in the `where` clause, 
 in our case the function `paying`. Note how the argument is just a `String`.
-Note also that the construction of the `euro` value has vanished and just the `String`is passed.
+Note also that the construction of the `euro` value has vanished and just the `String` is passed.
 
 Like with all functions, the method implementing the `paying` function is a **static** one. 
 You'll need a qualified name like `TCurrency.paying` to access it from java code.
