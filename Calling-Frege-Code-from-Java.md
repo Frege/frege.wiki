@@ -139,3 +139,39 @@ This compiles to:
 Here, the class `TColor` merely works as namespace for the methods that correspond to the Frege functions defined in the `where` block of the `data` definition.
 
 All enumeration values are mapped to constants of type `short`, and hence values of different enumeration types cannot be distinguished any more on the Java level.
+
+### Type renamings, aka "newtype"
+
+A type with exactly one constructor that has exactly one field is called a "newtype" 
+(named after the keyword used to create this in Haskell, in Frege we use an oridnary `data` declaration).
+It is special, because it exists only at compile time. At runtime, all values of such a type appear
+with the type of the single component:
+
+    --- type to hold a currency name like @"EUR"@ or @"NZD"@
+    --- useful to avoid confusion with ordinary 'String's
+    --- Note: construction and destruction is a no op at runtime.  
+    data Currency = Currency String where
+        foo :: Currency -> String
+        foo (Currency s) = "We pay in " ++ s
+    
+    main _ = println euro.paying
+        where euro = Currency "EUR"
+
+This compiles as follows:
+
+    public static abstract class TCurrency  {
+       final public static java.lang.String paying(final java.lang.String arg$1) {
+           return PreludeBase.TStringJ._plus_plus("We pay in ", arg$1);
+       }
+    }
+    final public static frege.runtime.Lambda _main(final frege.runtime.Lazy arg$1) {
+        return Prelude.println(PreludeText.IShow_String.it, TCurrency.paying("EUR"));
+    }
+
+The `TCurrency` class is just a namespace to hold items declared in the `where` clause, 
+in our case the function `paying`. Note how the argument is just a `String`.
+Note also that the construction of the `euro` value has vanished and just the `String`is passed.
+
+Like with all functions, the method implementing the `paying` function is a **static** one. 
+You'll need a qualified name like `TCurrency.paying` to access it from java code.
+
