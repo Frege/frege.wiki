@@ -151,8 +151,8 @@ with the type of the single component:
     --- useful to avoid confusion with ordinary 'String's
     --- Note: construction and deconstruction is a no op at runtime.  
     data Currency = Currency String where
-        foo :: Currency -> String
-        foo (Currency s) = "We pay in " ++ s
+        paying :: Currency -> String
+        paying (Currency s) = "We pay in " ++ s
     
     main _ = println euro.paying
         where euro = Currency "EUR"
