@@ -49,8 +49,21 @@ The following markup is supported by the documentation tool and the eclipse plug
 
     *bold*  _italic_ @monospaced@ 'reference'
 
-A reference is the (possibly qualified) name of a frege type, function, etc. 
-This should turn to a hyperlink when processed.
+A *reference* is the (possibly qualified) name of a frege type, function, etc. 
+This should turn to a hyperlink when processed. The *reference* will be resolved in the context of the package that contains the comment. What this means is that _reference_ must be a name that would be valid
+on the toplevel of the package. If the name resolution fails, the text enclosed in the apostrophes will be shown in red color.
+
+But sometimes one needs to reference something in a package that is not imported. For this, the following syntax is possible:
+
+    'some.other.Package#something'
+
+The validity of such a reference can not be checked, of course.
+
+Finally, if one needs a generic link, it can be written like thus:
+
+    'http://projecteuler.net/index.php?section=problems&id=12 Euler probelm 12'
+
+The part before the first space character is taken as URL, the rest is the text that will be shown.
 
 An empty line serves as paragraph break.
 Special paragraphs are
