@@ -2,6 +2,14 @@
 
 This page provides a quick overview of added or changed features and when they have been introduced.
 
+### November 8, 2013: 165th Birthday Release
+
+* Liberalized type synonyms
+
+We can now write:
+
+    type Discard a = forall b. Show b => a -> b -> (a, String)
+
 ### August 8, 2013: Summer release 3.21.190
 
 * flexibly typed numeric literals
