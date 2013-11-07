@@ -71,3 +71,15 @@ To make a new `fregec.jar` from the fresh compiler, run
 `make -f frege.mk fregec.jar`
 
 The 3 builds are necessary for the following reason: The first build uses the *old* compiler to build a compiler that incorporates your changes. The second build uses the changed compiler and tries to build another compiler. If this works, and the second compiler itself can successfully create the 3rd compiler and if that one produces the same code as the second one (for a test program, say, where you test the new features), then (and only then) it is reasonable to assume that you didn't break anything.
+
+## When recompiling doesn't work
+
+Because the Frege compiler is self hosting, it cannot be guaranteed that you can do the following:
+
+ - download fregec-3.x.y.jar
+ - checkout the latest sources
+ - compile the compiler
+
+Unfortunately. Sorry. (This is also the reason why the nightly build is often broken.)
+
+If that happens to you, please post a message in the news group and we will happy to get you a bleeding edge compiler.
