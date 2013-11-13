@@ -9,7 +9,7 @@ Words and phrases like "not yet", "currently", "at this time" etc. indicate the 
 
   * The Foreign Function Interface is missing, instead of this there are language constructs to make Java types and methods usable. All primitive types are just Java types, and so is `String`.
 
-  * Higher rank polymorphism is supported out of the box. (Other GHC extensions like multi paramter typeclasses and functional dependencies may be implemented sooner or later.)
+  * Higher rank polymorphism is supported out of the box. (Other GHC extensions like multi parameter typeclasses and functional dependencies may be implemented sooner or later.)
 
   * Data types act as namespaces within modules, this makes it possible to have record fields whose names do not pollute the top level namespace.
 
