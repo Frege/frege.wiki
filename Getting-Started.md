@@ -24,7 +24,7 @@ Frege compiler. If you prefer an IDE, you may want to read the wiki of the
 `java -Xss1m -jar fregec.jar -d build test.fr`
 
 * Neither the source code file nor the `fregec.jar` have to reside in the current directory. Of course, if they don't, the compile command above must be adapted accordingly.
-* Unlike in java, the source path does *not* have to match the module name. However, when the modul name is `x.y.Z`, the class file goes into `build/x/y/Z.class`, where `build` is the (already existing) directory specified with the `-d` option, which is the current directory by default. You'll also find the intermediate java file in `build/x/y/Z.java`, just in case you're interested to see really incomprehensible java code - please protect children and young programming adepts from looking at it.
+* Unlike in java, the source path does *not* have to match the module name. However, when the module name is `x.y.Z`, the class file goes into `build/x/y/Z.class`, where `build` is the (already existing) directory specified with the `-d` option, which is the current directory by default. You'll also find the intermediate java file in `build/x/y/Z.java`, just in case you're interested to see really incomprehensible java code - please protect children and young programming adepts from looking at it.
 * If your program contained a `main` function, you can now run it with the following command where `Test` is the package or module name. Under Linux, write `:` instead of `;` to separate class path components:
 
 `java -cp build;fregec.jar Test`
