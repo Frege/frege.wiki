@@ -13,6 +13,8 @@ Words and phrases like "not yet", "currently", "at this time" etc. indicate the 
 
   * Data types act as namespaces within modules, this makes it possible to have record fields whose names do not pollute the top level namespace.
 
+  * The inferred types of let bound functions are not generalised.
+
 ##Library/Prelude
 
 The Frege-Prelude defines many functions, type classes and types known from Haskell in a similar way. The goal is to implement most of the Haskell 2010 standard library in a most compatible way as far as this makes sense. 
@@ -291,9 +293,7 @@ Functions can have higher ranked types, provided an appropriate annotation was g
 
 There is no monomorphism restriction. Beware of polymorphic top level "values", they will turn into functions at runtime.
 
-Local function bindings that do not mention any local names from outer local scopes are silently made into private top level functions. They can be polymorphic.
-
-The types of the remaining un-annotated bindings will not be quantified. If one needs a polymorphic local function, an annotation is needed. Note that there are cases where it is not possible to write the type of such a function, the Haskell 2010 report has examples of this.
+The types of un-annotated let bindings will not be generalised. If one needs a polymorphic local function, an annotation is needed. Note that there are cases where it is not possible to write the type of such a function, the Haskell 2010 report has examples of this.
 
 Likewise, values bound by a lambda or case alternative are doomed to be monomorphic unless there is a type annotation that allows the compiler to infer a polymorphic type. 
 
