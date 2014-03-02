@@ -56,14 +56,20 @@ The following code assumes that our original function was of type `Int -> Int ->
 * Know the types of the Frege functions you are going to call.
 * Restrict yourself to a handful of functions.
 * If possible, specialize functions with polymorphic types as much as possible.
-* If unsure as of how to call a certain function, write a small Frege program that does just that, compile it and study the resulting java code. 
-Better yet, use Marimuthu's invaluable REPL or [online REPL](http://try.frege-lang.org) and use the `:java` command to show the code immediatly. (Tip: Move the scrollbar all top the bottom and scroll up until you find the line `public final class Repl {`, the garbage before that is not really interesting.)
 * It is safe to assume defensively that a function takes all arguments strict, but returns a lazy result. This way, as long as the Frege type signature of the function remains the same, your Java code that calls the function will work regardless of the implementation of the function. 
+
+## The REPL can show you the code, so use it
+
+If unsure as of how to call a certain function, write a small Frege program that does just that, compile it and study the resulting java code.
+ 
+**Better yet**, use Marimuthu's invaluable REPL or [online REPL](http://try.frege-lang.org) and use the `:java` command to show the code immediatly. 
+
+  * Tip: Move the scrollbar all to the bottom and scroll up until you find the line `public final class Repl {`, the garbage before that is not really interesting.
 
 ## Don'ts
 
-* Never pass `null` into Frege code. There are no exceptions to this rule.
-* Just because a function argument is of type `Object` doesn't mean you can pass anything.
+* **Never** pass `null` into Frege code. There are no exceptions to this rule.
+* Just because a function argument is of type `Object` doesn't mean you can pass anything. 
 
 # Mapping of Frege Items
 
@@ -176,3 +182,36 @@ Note also that the construction of the `euro` value has vanished and just the `S
 Like with all functions, the method implementing the `paying` function is a **static** one. 
 You'll need a qualified name like `TCurrency.paying` to access it from java code.
 
+### Product types
+
+Product types are algebraic data types with just one constructor. The classic example are tuples.
+In Frege, there are quite some variants: you can have anonymous fields or you can use record syntax. In the latter case, you can make certain fields strict. Here is an example:
+
+    data Person = P {!born :: Int, name :: String} where 
+        --- tell if the person is born in this century
+        thisCentury P{born} = born > 2000  
+
+This compiles to a class named `TPerson`, that has a static constructor `mk` and several functions to manipulate the fields. Finally, the `thisCentury` function lives as static method in this class:
+
+    final public static class TPerson extends frege.runtime.Algebraic  {
+      private TPerson(final int arg$1, final java.lang.Object arg$2) { ... }
+      final public int _constructor() { return 0; }
+      final public static TPerson mk(final int arg$1, final java.lang.Object arg$2) { ... }
+      final public int mem$born ;
+      final public java.lang.Object mem$name ;
+      final public static int born(final TPerson arg$1) { ...}
+      final public static TPerson chg$born(final TPerson arg$1, 
+                                           final frege.runtime.Lambda arg$2) { ... }
+      final public static TPerson chg$name(final TPerson arg$1, 
+                                           final frege.runtime.Lazy arg$2) { ... }
+      final public static boolean has$born(final java.lang.Object arg$1) { ... }
+      final public static boolean has$name(final java.lang.Object arg$1) { ... }
+      final public static java.lang.String name(final TPerson arg$1) { ... }
+      final public static boolean thisCentury(final TPerson arg$1) { 
+       return arg$1.mem$born > 2000;
+      }
+      final public static TPerson upd$born(final TPerson arg$1, final int arg$2) { ... }
+      final public static TPerson upd$name(final TPerson arg$1, final java.lang.Object arg$2) { ... }
+    }
+
+Note how the strict field `born` is represented as an unboxed primitive `int`, whereas the `name` is `Object`. It can't be `String`, because it is a lazy field and could thus hold either a `String` or a reference to a computation that eventually yields a `String` (i.e. `Lazy`). Hence, looking for the most specific superclass, we have `Object`.
