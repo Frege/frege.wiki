@@ -56,7 +56,8 @@ The following code assumes that our original function was of type `Int -> Int ->
 * Know the types of the Frege functions you are going to call.
 * Restrict yourself to a handful of functions.
 * If possible, specialize functions with polymorphic types as much as possible.
-* If unsure as of how to call a certain function, write a small Frege program that does just that, compile it and study the resulting java code.
+* If unsure as of how to call a certain function, write a small Frege program that does just that, compile it and study the resulting java code. 
+Better yet, use Marimuthu's invaluable REPL or [online REPL](http://try.frege-lang.org) and use the `:java` command to show the code immediatly. (Tip: Move the scrollbar all top the bottom and scroll up until you find the line `public final class Repl {`, the garbage before that is not really interesting.)
 * It is safe to assume defensively that a function takes all arguments strict, but returns a lazy result. This way, as long as the Frege type signature of the function remains the same, your Java code that calls the function will work regardless of the implementation of the function. 
 
 ## Don'ts
