@@ -215,3 +215,15 @@ This compiles to a class named `TPerson`, that has a static constructor `mk` and
     }
 
 Note how the strict field `born` is represented as an unboxed primitive `int`, whereas the `name` is `Object`. It can't be `String`, because it is a lazy field and could thus hold either a `String` or a reference to a computation that eventually yields a `String` (i.e. `Lazy`). Hence, looking for the most specific superclass, we have `Object`.
+
+You might ask: Why are all the methods 
+(except `_constructor` which is due to inheritance of `Algebraic`) static? 
+Certainly this is no good Java style?!
+
+The answer is that a Frege function is supposed to be more than a plain Java method. For example, you may want to compare a list of `Person`s by name:
+
+    sortBy (comparing Person.name) [ .... ]
+
+But instance methods simply do not exist unless we do have an object.
+Hence all Frege functions are static methods, and there is a canonical way to make function objects out of static methods. 
+This may be bad Java style, but remember, from Frege's point of view, Java is just "machine code".
