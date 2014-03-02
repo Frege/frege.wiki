@@ -4,7 +4,7 @@ It is easy to use Java classes and methods from Frege, however, it is also possi
 
 The Frege Run Time System (see also 
 [this drawing](https://docs.google.com/drawings/d/1i4rglTYs3bo9Iurmh5pkXeiXhBROsrzcwMjylc7fRNQ/edit)) consists of a number of mostly abstract classes and interfaces, and a handful of static methods that implement some primitives needed in Frege code. The Javadocs for package frege.runtime can be found
-[here](http://jamestastic.com/frege-doc/).
+[here](http://www.frege-lang.org/doc/index.html).
 
 The run time system is stateless, i.e. one does not need to initialize or setup anything. 
 
@@ -227,3 +227,60 @@ The answer is that a Frege function is supposed to be more than a plain Java met
 But instance methods simply do not exist unless we do have an object.
 Hence all Frege functions are static methods, and there is a canonical way to make function objects out of static methods. 
 This may be bad Java style, but remember, from Frege's point of view, Java is just "machine code".
+
+### Sum types
+
+Sum types are algebraic data types with at least 2 constructors, where at least one of them has at least one field. Prominent examples are `Maybe a`, `Either a b` and of course the list type, who has 2 constructors `:` and `[]`.
+
+For an example, we use this re-implementation of Maybe:
+
+    data Option a = Some a | None where
+        --- function to check if this is something
+        isSome (Some _) = true
+        isSome _        = false
+
+and get:
+
+    public interface TOption extends frege.runtime.Value, frege.runtime.Lazy {
+      public TOption.DNone _None() ;
+      public TOption.DSome _Some() ;
+      final public static class DNone extends frege.runtime.Algebraic implements TOption {
+        private DNone() {}
+        final public int _constructor() { return 1; }
+        final public static TOption mk() { return it; }
+        final public static DNone it = new DNone();
+        final public DNone _None() { return this; }
+        final public TOption.DSome _Some() { return null; }
+      }
+      final public static class DSome extends frege.runtime.Algebraic implements TOption {
+        private DSome(final java.lang.Object arg$1) { mem1 = arg$1; }
+        final public int _constructor() { return 0; }
+        final public static TOption mk(final java.lang.Object arg$1) {
+          return new DSome(arg$1);
+        }
+        final public DSome _Some() { return this; }
+        final public TOption.DNone _None() { return null; }
+        final public java.lang.Object mem1 ;
+      }
+      final public static class M  {
+        final public static boolean isSome(final TOption arg$1) {
+          final TOption.DSome $100000 = arg$1._Some();
+          if ($100000 != null) { return true; }
+          return false;
+        }
+      }
+    }
+
+Our Option type appears as an interface `TOption` with two classes `DSome` and `DNone` that implement it.
+It takes no genius to guess that the latter are encodings of the alternatives `Some` and `None`.
+
+Note how `DNone`, having no data, implements the singleton pattern.
+
+The classes for the alternatives implement interface `Algebraic`, just like the classes generated for product types. The layout is the also the same. To create instances, use the `mk` method. Anonymous fields have names like `mem1`, numbered from one from left to right.
+
+The interesting thing when one works with sum types is to find out which alternative it is. There are actually  two ways to do this:
+
+  * switch on the return value of `_constructor()` and cast the value to the appropriate type.
+  * (the preferred one) Use the disambiguation methods (here `_Some()`, `_None()`) that give you either `null` or a properly typed instance of the corresponding subclass.
+
+The latter approach is also used by the code for our function `isSome`. All member functions of a sum type `X` are in class `TX.M` (m like member).
