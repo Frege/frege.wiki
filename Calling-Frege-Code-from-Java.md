@@ -64,8 +64,6 @@ If unsure as of how to call a certain function, write a small Frege program that
  
 **Better yet**, use Marimuthu's invaluable REPL or [online REPL](http://try.frege-lang.org) and use the `:java` command to show the code immediatly. 
 
-  * Tip: Move the scrollbar all to the bottom and scroll up until you find the line `public final class Repl {`, the garbage before that is not really interesting.
-
 ## Don'ts
 
 * **Never** pass `null` into Frege code. There are no exceptions to this rule.
