@@ -1,8 +1,9 @@
-This document is intended for people who have a working knowledge of Haskell and want to write Frege code. The objective is not to describe each difference in every detail. For this, please consult the Frege Language Reference Manual, that can be obtained from the [download page](https://github.com/Frege/frege/releases). It is rather just an overview with brief explanations. 
+This document is intended for people who have a working knowledge of Haskell and want to write Frege code. The objective is not to describe each difference in every detail. For this, please consult the Frege Language Reference Manual, that can be obtained from the [documentation site](http://www.frege-lang.org/doc/Language.pdf). It is rather just an overview with brief explanations. 
 However, if you feel some difference you stumble upon should be included here, please open an issue on the [project page](https://github.com/Frege/frege/issues).
 
 I refer to the Haskell language as described in the [Haskell 2010 Language Report](http://haskell.org/definition/haskell2010.pdf). This document follows in structure the Haskell 2010 Language Report. I give the section numbers for easy reference. Most of the time I will not repeat how things are in Haskell, for example I will not write "In Haskell, this is such and such, whereas in
 Frege, it is thus." Rather, I just write "thus".
+
 Words and phrases like "not yet", "currently", "at this time" etc. indicate the possibility, that the incompatibility they refer to will be eliminated later.
 
 ##General differences
@@ -46,9 +47,13 @@ There are no export clauses. Constructors, functions and data types that must no
 
 Every module, not just `Main`, can have a function
 
-`main :: [String] -> IO ()`
+    main :: [String] -> IO a
 
-Execution of the Java class file that results from compiling of such a package will apply this function to the list of command line arguments and then run the resulting IO action. 
+or 
+
+    main :: IO a
+
+Execution of the Java class file that results from compiling of such a package will apply this function to the list of command line arguments if it is a function to obtain an IO action, otherwise, it is already an IO action. The runtime then performs this action. 
 
 ### Qualified Import
 
@@ -112,16 +117,17 @@ A decimal integer literal followed by the suffix `n` or `N` has type `Integer`, 
 
 ### Flexibly typed numeric literals
 
-Numeric literals are not overloaded. The `Num` class has a function
+Numeric literals are not overloaded. The `Num` class has functions
 
-`fromInt :: Num a => Int -> a`
+    fromInt :: Num a => Int -> a
+    fromIntergal :: (Integral i, Num r) => i -> r
 
 that can be used to overload integer literals manually.
 
 However, there are easements in the typing of integer decimal literals:
 
 1. If the type checker can infer that the type must not be `Int` but some different type `t`, the literal simply gets converted to type `t`. It is an error if `t` is not an instance of `Num`. 
-2. If the type checker infers that the literal should have some unknown type `t` that is an instance of type class `Real` the literal is converted to `Double` and `t`is unified with `Double`. For example, the type of `1/2` is `Double`.
+2. If the type checker infers that the literal should have some unknown type `t` that is an instance of type class `Real` the literal is converted to `Double` and `t` is unified with `Double`. For example, the type of `1/2` is `Double`.
 3. If there is a type signature that forces the type to be polymorphic, the literal is replaced by an application of `fromInt` to the literal.
 4. If none of the above rules are applicable, the type is `Int`
 
@@ -274,8 +280,6 @@ derive Eq  T a b c
 
 Currently, instances for `Eq`, `Ord`, `Show`, `Enum` and `Bounded` can be derived.
 Derived `Show` instances currently do not show field labels/record syntax.
-
-For the special issue of using derive with types that are built from non-trivial type expressions (*), you have to declare the full expression (unlike Haskell). Please see this [stackoverflow question](http://stackoverflow.com/questions/19176632/frege-can-i-derive-show-for-a-recursive-type).
 
 ##8 Foreign Function Interface
 
