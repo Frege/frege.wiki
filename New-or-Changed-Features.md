@@ -2,6 +2,10 @@
 
 This page provides a quick overview of added or changed features and when they have been introduced.
 
+### Upcoming Release
+
+  * Access to characters in strings doesn't work anymore with syntax `str.[index]`. Use [charAt](http://www.frege-lang.org/doc/frege/prelude/PreludeBase.html#StringJ.charAt). The syntactic sugar is only valid for arrays.
+
 ### March 1, 2014: Spring '14 Release
 
   * Quickcheck 2.6 ported from Haskell
