@@ -2,6 +2,36 @@
 
 This page provides a quick overview of added or changed features and when they have been introduced.
 
+### March 1, 2014: Spring '14 Release
+
+  * Quickcheck 2.6 ported from Haskell
+
+  * [Quick](http://www.frege-lang.org/doc/frege/tools/Quick.html), a tool to run Quickcheck properties of a module, or several modules. (If you try this on the fregec.jar, there will be 2 failing tests. No worries!)
+
+  * better documentation, especially for overloaded native functions
+
+  * native array support via [JArray](http://www.frege-lang.org/doc/frege/prelude/PreludeArrays.html#JArray)
+
+  * better Unicode support in the scanner, who used to ignore surrogate pairs. Also, everything that is not explicitly uppercase is treated as lowercase, as far as Frege is concerned. This means, you can now write variable names in scripts that do not have case (like Devanagari). Caveat: the scanner still does not recognize glyphs, that is, if I have a german keyboard, I can enter `ä` and it will be `U+00E4 LATIN SMALL LETTER A WITH DIAERESIS`, which is a letter and hence acceptable in identifiers, but if one enters the canonical decomposition `ä` `U+0061 LATIN SMALL LETTER A + U+0308 COMBINING DIAERESIS` it won't be recognized as identifier part, becasue the scanner still operates on single unicode points, and  the diaresis is not a letter, but a non-spacing mark. Arguably, improvements are possible here.
+  
+  * Regex literals also are more Unicode-ish, they are being compiled with UNICODE_CASE; CANON_EQ and UNICODE_CHARACTER_CLASS flags.
+
+  * fixed a bunch of issues
+
+  * made the compiled code faster (and, unfortunately, at the same time bigger)
+
+  * added a head-strict cons operator [`(!:)`](http://www.frege-lang.org/doc/frege/prelude/PreludeBase.html#_excl_colon). This means that in `x+3 !: ys`, for example, `x+3` is evaluated right away, while `ys` is still lazy. List comprehension uses this, which often results in better code with less laziness overhead. If one needs to allow for undefined elements in the list, one must use map or the list monad.
+
+  * the type unsafe special native return type `[a]` is no longer recognized. Use JArray to tell Frege that a Java method returns an array.
+
+  * cleaned up the handling of let bound functions. Until now, local functions that did not reference any local name from their outer scope were silently moved to the top level. This often resulted in more general types, though this is seldom necessary. From now on, if you want your local function to have a polymorphic type, you need to annotate it or write it as top level function right away. Unannotated let bound functions are thus never generalised by the type checker, which brings more consistency and often better code. Still, if the function doesn't use local variables from the enclosing scope, it might get moved to the top level so as to avoid inner classes. This is now also documented in the language reference and the "Differences to Haskell".
+
+  * `main` can now have type `IO a`  or `[String] -> IO a` for some type `a`. If `a` is not (), you need to annotate it, though. If the frege `main` function returns `IO Int` or `IO Bool` and if it is run through the supplied `static void main(String args)` java method (i.e. as command line application), the returned value will be used to determine the exit status, where `0` or `true` signal success. If main is not annotated and doesn't look like a function, it is assumed to be `IO ()`. Otherwise, if it has arguments, `[String] -> IO ()` is assumed, as before.
+
+  * implemented several convenience functions of Haskell heritage: [`on`](http://www.frege-lang.org/doc/frege/prelude/PreludeBase.html#on), [`interact`](http://www.frege-lang.org/doc/frege/Prelude.html#interact), [`readFile`](http://www.frege-lang.org/doc/frege/Prelude.html#readFile), [`writeFile`](http://www.frege-lang.org/doc/frege/Prelude.html#writeFile), [`appendFile`](http://www.frege-lang.org/doc/frege/Prelude.html#appendFile), [`getContents`](http://www.frege-lang.org/doc/frege/Prelude.html#getContents) and, as substitute for Haskell's `hGetContent` we have [`getContentsOf`](http://www.frege-lang.org/doc/frege/Prelude.html#getContentsOf) which operates on a Reader.
+
+  * improved type directed name resolution (TDNR). This means, that expressions of the form `x.m` where `x` is an expression and `m` is an identifier, will always (I hope!) be typeable, whenever the type of `x` can be determined at all. The non-globalised lets contribute here because there is more code where the type of `x` may get disclosed, but the algorithm I used up to now also had a flaw that prevented proper typing in some cases. The better TDNR also applies to the other syntactic forms that trigger it: `x.{m?}` `x.{m=v}` and `x.{m<-f}`
+
 ### November 8, 2013: 165th Birthday Release
 
 * Liberalized type synonyms
