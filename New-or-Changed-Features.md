@@ -4,6 +4,13 @@ This page provides a quick overview of added or changed features and when they h
 
 ### Upcoming Release
 
+  * Syntactic sugar: `_.foobar` desugars to `(\it -> it.fooBar)`. This will typecheck if and only if: the argument type of the lambda is not a type variable *and* the type of the argument has a `foobar` function *or* `foobar` is a class operation. A successful type check will rewrite the lambda like `(\it -> T.fooBar it)`, where `T` is the type constructor of the type of `it`. Later, a simplifying compiler pass will un-eta-expand the lambda, and the result is just `T.fooBar`. This way, we can TDNR a function even if we have no actual syntactic argument it is applied to! This comes in handy in point free or monadic context:
+  
+        letters = packed . filter _.isLetter . unpacked
+        foolines sss = openReader sss >>= _.getLines >>= return .  any (flip _.startsWith "foo")
+ 
+  The first example filters the letters of a string. The second one tells if a named file contains lines that start with `"foo`". Apart form saving a few keystrokes, the `_.foobar` notation is immune against changes of the type name. Also, you do not even have to be able to name the type taht contains `foobar`.
+        
   * Access to characters in strings doesn't work anymore with syntax `str.[index]`. Use [charAt](http://www.frege-lang.org/doc/frege/prelude/PreludeBase.html#StringJ.charAt). The syntactic sugar is only valid for arrays.
 
 ### March 1, 2014: Spring '14 Release
