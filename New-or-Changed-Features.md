@@ -2,8 +2,10 @@
 
 This page provides a quick overview of added or changed features and when they have been introduced.
 
-### Upcoming Release
+### March 26, Rel. 500
 
+  * a [Char] is now printed as string, like in Haskell.
+  * `forkIO` and `forkOS` are different now. The former submits a task in a fixed size thread pool executor which is provided by the runtime. The latter, as before, creates an OS thread.
   * In IDE mode, compiler will replace unresolved variables with `undefined`, and will continue working, up to and including type check. This makes it probable that unrelated code (and in many cases also code near the error, as `undefined` shouldn't introduce type errors) can still get typechecked, and IDE features like content assist will be able to do better work.
   * Syntactic sugar: `_.foobar` desugars to `(\it -> it.fooBar)`. This will typecheck if and only if: the argument type of the lambda is not a type variable *and* the type of the argument has a `foobar` function *or* `foobar` is a class operation. A successful type check will rewrite the lambda like `(\it -> T.fooBar it)`, where `T` is the type constructor of the type of `it`. Later, a simplifying compiler pass will un-eta-expand the lambda, and the result is just `T.fooBar`. This way, we can TDNR a function even if we have no actual syntactic argument it is applied to! This comes in handy in point free or monadic context:
   
