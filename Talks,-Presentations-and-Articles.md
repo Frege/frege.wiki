@@ -1,6 +1,7 @@
 ## Upcoming
 * Oct 8, 2013 Mark Derricut at ???: ???
-* Mar 2014, [javaland](http://javaland.eu) (submitted)
+* Sep 2014, Dierk König at [JavaOne 2014](https://oracleus.activeevents.com/2014/connect/search.ww?eventRef=javaone#loadSearch-event=null&searchPhrase=Frege&searchType=session&tc=0&sortBy=&p=&i(10009)=10111) Frege: Purely Functional Programming on the JVM [CON2271]
+* Sep 2014 Dierk König at [JavaOne 2014](https://oracleus.activeevents.com/2014/connect/search.ww?eventRef=javaone#loadSearch-event=null&searchPhrase=emerging&searchType=session&tc=0&sortBy=&p=&i(10009)=10111) : The emerging languages bowl.
 
 ## Historic
 
