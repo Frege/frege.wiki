@@ -120,7 +120,7 @@ A decimal integer literal followed by the suffix `n` or `N` has type `Integer`, 
 Numeric literals are not overloaded. The `Num` class has functions
 
     fromInt :: Num a => Int -> a
-    fromIntergal :: (Integral i, Num r) => i -> r
+    fromIntegral :: (Integral i, Num r) => i -> r
 
 that can be used to overload integer literals manually.
 
