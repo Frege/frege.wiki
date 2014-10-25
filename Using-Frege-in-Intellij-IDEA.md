@@ -81,5 +81,6 @@ All the typical text-editing goodies are available. I've since recently come the
 It is helpful to have the Frege project itself opened in a separate IDEA window - just for being able to search via Ctrl-Shift-F for module and function names in the prelude or in the examples.
 
 It goes without saying that you can add additional Java modules to that project and let them call into the Frege code (i.e. the generated Java classes in the target module). 
+
 ----
 Have a lot of fun using Frege in IntelljIDEA!
