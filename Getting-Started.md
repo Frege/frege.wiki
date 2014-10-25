@@ -1,6 +1,7 @@
 This document gets you started with the command line version of the
 Frege compiler. If you prefer an IDE, you may want to read the wiki of the 
 [Eclipse plugin](https://github.com/Frege/eclipse-plugin/wiki).
+Limited support is also available for [IntellijIDEA](https://github.com/Frege/frege/wiki/Using-Frege-in-Intellij-IDEA).
 
 ##Prerequisites
 
