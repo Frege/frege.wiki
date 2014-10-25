@@ -18,3 +18,9 @@ Make sure you have a Java 1.7 SDK installed.
 Install the following plugins from the JetBrains plugin site if you don't have them yet:
 * the Haskell plugin
 * the File Watcher plugin
+
+### First steps
+
+Register Frege files as having the Haskell file type such that the Haskell plugin will do the syntax highlighting.
+Go to Preferences -> Editor -> File Types and add *.fr to the list of Haskell file extensions.
+![FrAsHaskellFileType](http://people.canoo.com/mittie/frege/FrAsHaskellFileType.png)
