@@ -72,11 +72,14 @@ The file watcher sometimes needs some extra motivation to pick up a change and s
 
 Some code suggestions by the Haskell plugin do not apply to Frege, e.g. True vs true.
 
+The Haskell support for commenting lines or blocks also works fine for Frege (Cmd-/).
+
 You can use "Hippi-Completion"! This feature is much more useful than one might think. After having started to write an identifier, hit Ctrl-Space and IDEA will try to find a token with the same beginning in the file and offer completions.
 
 All the typical text-editing goodies are available. I've since recently come the love the Ctrl-G to select many occurrences of the same word and change all occurrences at once. 
 
 It is helpful to have the Frege project itself opened in a separate IDEA window - just for being able to search via Ctrl-Shift-F for module and function names in the prelude or in the examples.
 
+It goes without saying that you can add additional Java modules to that project and let them call into the Frege code (i.e. the generated Java classes in the target module). 
 ----
 Have a lot of fun using Frege in IntelljIDEA!
