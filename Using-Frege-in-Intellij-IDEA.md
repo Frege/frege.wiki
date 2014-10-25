@@ -1,5 +1,3 @@
-__under construction__
-
 For those who prefer working in an IDE, there is special [Frege support for eclipse](https://github.com/Frege/eclipse-plugin/wiki). However, Intellij IDEA can also be set up to compile and run Frege code smoothly even though the support is much less advanced. If you would like to see better Frege support in IDEA, please [upvote the Frege issue](https://youtrack.jetbrains.com/issue/IDEABKL-6890).
 
 This page describes how you can
@@ -63,6 +61,22 @@ Very useful commands in the REPL are "browse <modulename>" to see the types insi
 I usually find myself in one the following modes:
 * I have a startable module. In this case I have a Run Configuration for that I can start after any successful recompile with a keyboard shortcut.
 * I work through tests only. In that case my shortcut starts the QuickCheck Run Configuration.
+
+### Tips & Tricks
+
+Make sure you have UTF-8 as your encoding!
+
+Make sure you have Tabs-to-spaces set for your editor!
+
+The file watcher sometimes needs some extra motivation to pick up a change and start the the compiler. Just add a space after some line and wait for half a second or so.
+
+Some code suggestions by the Haskell plugin do not apply to Frege, e.g. True vs true.
+
+You can use "Hippi-Completion"! This feature is much more useful than one might think. After having started to write an identifier, hit Ctrl-Space and IDEA will try to find a token with the same beginning in the file and offer completions.
+
+All the typical text-editing goodies are available. I've since recently come the love the Ctrl-G to select many occurrences of the same word and change all occurrences at once. 
+
+It is helpful to have the Frege project itself opened in a separate IDEA window - just for being able to search via Ctrl-Shift-F for module and function names in the prelude or in the examples.
 
 ----
 Have a lot of fun using Frege in IntelljIDEA!
