@@ -3,8 +3,8 @@
 
 ## Historic
 * Sep 2014, Dierk König at [JavaOne 2014](https://oracleus.activeevents.com/2014/connect/search.ww?eventRef=javaone#loadSearch-event=null&searchPhrase=Frege&searchType=session&tc=0&sortBy=&p=&i(10009)=10111) Frege: Purely Functional Programming on the JVM [CON2271]
-** [slides](http://de.slideshare.net/Mittie/frege-purely-functional-programming-on-the-jvm)
-** [video](https://www.parleys.com/speaker/543ba19ce4b0b7aa2228f109)
+  *  [slides](http://de.slideshare.net/Mittie/frege-purely-functional-programming-on-the-jvm)
+  *  [video](https://www.parleys.com/speaker/543ba19ce4b0b7aa2228f109)
 * Sep 2014 Dierk König at [JavaOne 2014](https://oracleus.activeevents.com/2014/connect/search.ww?eventRef=javaone#loadSearch-event=null&searchPhrase=emerging&searchType=session&tc=0&sortBy=&p=&i(10009)=10111) : The emerging languages bowl.
 * Oct 10, 2013 Ingo Wechsung: [Rein funktionale Programmierung in der JVM](http://funktionale-programmierung.de/2013/10/10/frege.html) (german)
 * Oct 8, 2013 Mark Derricut at ???: ???
