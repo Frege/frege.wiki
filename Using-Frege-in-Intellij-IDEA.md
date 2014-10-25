@@ -9,7 +9,7 @@ This page describes how you can
 
 ### Prerequites
 
-Make sure you have recent version of IntellijIDEA. Any 13.x version or higher should be fine. The free community edition is totally sufficient. Some basic knowledge of this IDE is assumed below.
+Make sure you have a recent version of IntellijIDEA. Any 13.x version or higher should be fine. The free community edition is totally sufficient. Some basic knowledge of this IDE is assumed below.
 
 Make sure you have a Java 1.7 SDK installed.
 
