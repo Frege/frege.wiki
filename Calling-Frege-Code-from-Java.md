@@ -1,4 +1,4 @@
-It is easy to use Java classes and methods from Frege, however, it is also possible the other way. This guide provides some documentation, tips and tricks.
+It is easy to [use Java classes and methods from Frege](http://mmhelloworld.github.io/blog/2013/07/10/frege-hello-java/), however, it is also possible the other way. This guide provides some documentation, tips and tricks.
 
 # Basics of the Frege Run Time System
 
