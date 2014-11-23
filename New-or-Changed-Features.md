@@ -2,6 +2,18 @@
 
 This page provides a quick overview of added or changed features and when they have been introduced.
 
+### ???, Rel. 3.22.xxx
+
+The lions share of the changes concern modularization and purification of the compiler and are not immediatly visible to the user.
+
+  * Complete overhaul of the ´-make´ compiler option.
+  * Expression syntax aligned with Haskell. `if`, `case`, `let` and lambda expressions now have a higher
+    precedence than infix expressions. `do { ... }` remains a term, though, as this is even better 
+    than Haskell and should not hurt during porting.
+  * Data.Bits ported from Haskell
+  * `String.format` and `PrintWriter.printf` with up to 9 arguments to format (not type safe, though)
+  * support for `java.lang.ProcessBuilder` and related types through module `frege.java.lang.Processes`
+
 ### March 26, Rel. 500
 
   * a [Char] is now printed as string, like in Haskell.
