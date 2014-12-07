@@ -2,6 +2,18 @@ This document discusses
 [GHC language options](https://downloads.haskell.org/~ghc/latest/docs/html/users_guide/ghc-language-features.html#options-language)
 that correspond to Frege features.
 
+## Summary
+
+Overall, Frege behaves like GHC with the following language options: 
+`-XRebindableSyntax` `-XPostfixOperators` `-XNamedFieldPuns` 
+`-XLiberalTypeSynonyms` (restricted) `-XStandaloneDeriving` (different keyword)
+`-XTypeSynonymInstances` `-XFlexibleInstances` (restricted)  `-XInstanceSigs`
+`-XRankNTypes` `-XNoMonomorphismRestriction`
+`-XRelaxedPolyRec` `-XMonoLocalBindings`
+`-XBangPatterns`
+
+## Details
+
 ### [Hierarchical Modules](https://downloads.haskell.org/~ghc/latest/docs/html/users_guide/syntax-extns.html#hierarchical-modules)
 
 Frege module names map to class names of the underlying platform (i.e. JVM). Thus, they are hierarchical by nature. 
@@ -36,7 +48,7 @@ Record puns are supported in patterns, record constructor applications and recor
 
 The right hand side of a type definition can be a `forall` type:
 
-   type Discard a = forall b. Show b => a -> b -> (a, String)
+    type Discard a = forall b. Show b => a -> b -> (a, String)
 
 Currently, a type synonym may not be applied to a `forall`  type. 
 A type synonym must not occur partially applied.
@@ -49,8 +61,8 @@ This is actually the only way to derive an instance in Frege. The keyword is `de
 
 Instance heads may use type synonyms. So the following is legal.
 
-   type Point a = (a,a)
-   instance C (Point a) where ...
+    type Point a = (a,a)
+    instance C (Point a) where ...
 
 In addition, concrete types may be given instead of type variables. For example:
 
@@ -67,10 +79,35 @@ This is allowed in Frege, and the supplied signatures get checked for correctnes
 ### [Explicit universal quantification](https://downloads.haskell.org/~ghc/latest/docs/html/users_guide/other-type-extensions.html#explicit-foralls) and [Arbitrary-rank polymorphism](https://downloads.haskell.org/~ghc/latest/docs/html/users_guide/other-type-extensions.html#universal-quantification)
 
 Explicit `forall` types can occur on the right hand side of a type definition or in type signatures, that is, in the context of a `::`. The consequence is that the following is a syntax error:
+
     data T = T (forall x.x->x)   -- syntax error
+
 but the equivalent in record notation is ok
+
     data F = F  {fun :: forall x.x->x} -- ok
+
 as well as
+
     type I = forall x. x->x
     data T = T I
+
+### [No Monomorphism Restriction](https://downloads.haskell.org/~ghc/latest/docs/html/users_guide/other-type-extensions.html#monomorphism)
+
+In Frege, we don't have the monomorphism restriction.
+
+### [Generalised typing of mutual recursive bindings](https://downloads.haskell.org/~ghc/latest/docs/html/users_guide/other-type-extensions.html#typing-binds)
+
+For top level bindings, this seems to work exactly like described in the GHC manual. For let bindings, see below.
+
+### [Let generalisation](https://downloads.haskell.org/~ghc/latest/docs/html/users_guide/other-type-extensions.html#typing-binds)
+
+The Frege compiler actually moves closed let bindings to the top level, so they're type checked separatly and most likely before the definition that contains the let bindings. The remaining bindings either do have a type signature, in which case they're left alone, or they don't, and the types of those latter ones are not generalised, but remain monomorphic.
+
+###  [Bang Patterns](https://downloads.haskell.org/~ghc/latest/docs/html/users_guide/bang-patterns.html)
+
+Unlike in GHC, a pattern with a bang at the outermost level **is** allowed at the top level of a module.
+At runtime, this has the effect that the value is computed (to WHNF) as soon as the class that results from compilation of the module is initialized. The rationale is that especially for numeric constants, one does not want to have an indirection introduced through a thunk.
+
+
+
 
