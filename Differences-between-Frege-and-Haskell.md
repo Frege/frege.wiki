@@ -299,7 +299,9 @@ There is no monomorphism restriction. Beware of polymorphic top level "values", 
 
 The types of un-annotated let bindings will not be generalised. If one needs a polymorphic local function, an annotation is needed. Note that there are cases where it is not possible to write the type of such a function, the Haskell 2010 report has examples of this.
 
-Likewise, values bound by a lambda or case alternative are doomed to be monomorphic unless there is a type annotation that allows the compiler to infer a polymorphic type. 
+Likewise, values bound by a lambda or case alternative are doomed to be monomorphic unless there is a type annotation that allows the compiler to infer a polymorphic type.
+
+Several GHC language options correspond to features in Frege, please consult [the detailed list](https://github.com/Frege/frege/wiki/GHC-Language-Options-vs.-Frege).
 
 Here are three ways to achieve polymorphism for a lambda bound value:
 
