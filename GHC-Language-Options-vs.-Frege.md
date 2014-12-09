@@ -36,6 +36,7 @@ Right operator sections, e.g. `(`\``op`\`` v)` are translated to `flip (op) (v)`
 
 Left operator sections, e.g.  `(v` \``op`\``)` are translated to `(op) (v)`. Unlike with GHC, this is also allowed on the left hand side of function definitions:
 
+    infix 1 `³`  -- make ³ an operator (associativity and precedence immaterial)
     (x³) =  x^3  -- legal
 
 Remember that applications of such a postfix operator must always occur in the form of a section or in prefix form, as the operator is syntactically still treated as a binary one.
