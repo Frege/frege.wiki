@@ -4,9 +4,11 @@ This page provides a quick overview of added or changed features and when they h
 
 ### ???, Rel. 3.22.xxx
 
-The lions share of the changes concern modularization and purification of the compiler and are not immediatly visible to the user.
+The lions share of the changes concern modularization and purification of the compiler and are not immediatly visible to the user. The compiler is now 100% pure, using a `StateT`/`IO` monad transformer. 
 
-  * Complete overhaul of the ´-make´ compiler option.
+  * Unicode support for arrows (← U+2190 LEFTWARDS ARROW, → U+2192 RIGHTWARDS ARROW, ⇒ U+21D2 RIGHTWARDS DOUBLE ARROW), forall (∀ U+2200 FOR ALL), double colon (∷ U+2237 PROPORTION) and the arithmetic sequence operator (… U+2026 HORIZONTAL ELLIPSIS). Also, unless forbidden by the user, compiler and tools will use that notation on output. Type variable names can be generated in greek, fraktur or latin letters.
+  * Regular expressions must be written in `´acute accent marks´` (U+00B4 ACUTE ACCENT), the older form `#in number signs#` is not supported anymore. In addition, and in order to make things easier on keyboards that don't have acute accent marks, one can write regular expressions in `'apostrophes'` as long as this couldn't be interpreted as a character literal. In other words, a string in apostrophes that is not a valid character literal will be interpreted as regular expresion literal. Note that a regular expression that looks for a single character X can be written as `(?:X)` instead of just `X`, so it should always be possible to disambiguate between character and regular expression literals.
+  * Complete overhaul of the `-make` compiler option. See the ???build wiki page???.
   * Expression syntax aligned with Haskell. `if`, `case`, `let` and lambda expressions now have a higher
     precedence than infix expressions. `do { ... }` remains a term, though, as this is even better 
     than Haskell and should not hurt during porting.
