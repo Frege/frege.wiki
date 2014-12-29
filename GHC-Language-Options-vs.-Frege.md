@@ -4,7 +4,8 @@ that correspond to Frege features.
 
 ## Summary
 
-Overall, Frege behaves like GHC with the following language options: 
+Frege has features that correspond more or less roughly to the following GHC language options: 
+`-XUnicodeSyntax` 
 `-XRebindableSyntax` `-XPostfixOperators` `-XNamedFieldPuns` 
 `-XLiberalTypeSynonyms` (restricted) `-XStandaloneDeriving` (different keyword)
 `-XTypeSynonymInstances` `-XFlexibleInstances` (restricted)  `-XInstanceSigs`
@@ -12,7 +13,28 @@ Overall, Frege behaves like GHC with the following language options:
 `-XRelaxedPolyRec` `-XMonoLocalBindings`
 `-XBangPatterns`
 
+Read on to learn more details.
+
 ## Details
+
+### [Unicode Syntax](https://downloads.haskell.org/~ghc/latest/docs/html/users_guide/syntax-extns.html#unicode-syntax)
+
+The following unicode symbols are recognized and interpreted:
+
+* ← U+2190 LEFTWARDS ARROW is interpreted as `<-`
+* → U+2192 RIGHTWARDS ARROW is interpreted as `->`
+* ⇒ U+21D2 RIGHTWARDS DOUBLE ARROW is interpreted as `=>`
+* ∀ U+2200 FOR ALL is interpreted as keyword *`forall`*
+* ∷ U+2237 PROPORTION is interpreted as `::`
+* … U+2026 HORIZONTAL ELLIPSIS is interpreted as `..`
+
+The interpretation takes place only if the symbol stands alone and is not part of some operator, i.e.
+
+    a ←| b
+
+is not the same as
+
+    a <-| b
 
 ### [Hierarchical Modules](https://downloads.haskell.org/~ghc/latest/docs/html/users_guide/syntax-extns.html#hierarchical-modules)
 
@@ -108,7 +130,4 @@ The Frege compiler actually moves closed let bindings to the top level, so they'
 
 Unlike in GHC, a pattern with a bang at the outermost level **is** allowed at the top level of a module.
 At runtime, this has the effect that the value is computed (to WHNF) as soon as the class that results from compilation of the module is initialized. The rationale is that especially for numeric constants, one does not want to have an indirection introduced through a thunk.
-
-
-
 
