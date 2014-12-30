@@ -101,13 +101,13 @@ This is allowed in Frege, and the supplied signatures get checked for correctnes
 
 ### [Explicit universal quantification](https://downloads.haskell.org/~ghc/latest/docs/html/users_guide/other-type-extensions.html#explicit-foralls) and [Arbitrary-rank polymorphism](https://downloads.haskell.org/~ghc/latest/docs/html/users_guide/other-type-extensions.html#universal-quantification)
 
-Explicit `forall` types can occur on the right hand side of a type definition or in type signatures, that is, in the context of a `::`. The consequence is that the following is a syntax error:
+Explicit `forall` types can occur on the right hand side of a type definition, in type signatures (that is, following a `::`) or as arguments of constructor definitions. For example:
 
-    data T = T (forall x.x->x)   -- syntax error
+    data T = T (forall x.x->x)   
 
-but the equivalent in record notation is ok
+which is equivalent to the record notation:
 
-    data F = F  {fun :: forall x.x->x} -- ok
+    data F = F  {fun :: forall x.x->x} 
 
 as well as
 
