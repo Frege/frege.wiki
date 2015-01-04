@@ -10,7 +10,7 @@ Words and phrases like "not yet", "currently", "at this time" etc. indicate the 
 
   * The Foreign Function Interface is missing, instead of this there are language constructs to make Java types and methods usable. All primitive types are just Java types, and so is `String`.
 
-  * Higher rank polymorphism is supported out of the box. (Other GHC extensions like multi parameter typeclasses and functional dependencies may be implemented sooner or later.)
+  * Higher rank polymorphism is supported out of the box. For a detailed explanation of Frege features that correspond to GHC language extensions [see this wiki page](https://github.com/Frege/frege/wiki/GHC-Language-Options-vs.-Frege).
 
   * Data types act as namespaces within modules, this makes it possible to have record fields whose names do not pollute the top level namespace.
 
@@ -24,7 +24,7 @@ Apart from that, everything else will be quite different, because Frege uses the
 
 ### Type Classes
 
-Implementation of type classes may be incomplete and or entierely missing. Currently, multi parameter type classes are not supported.
+Implementation of type classes may be incomplete and or entirely missing. Currently, multi parameter type classes are not supported.
 
 ### Numerical Type Classes and Data Types
 
@@ -80,34 +80,7 @@ later, for example by documentation tools.
   * Currently, no identifier may start with an underscore except the identifier `_`. The latter may only appear in patterns, where it signals an uninteresting value, as usual.
   * The only operator allowed as data constructor is `:` 
   * `!` and `?` are _unary_ operators. Unary operators bind yet stronger than function application, so that `f !a` is parsed as `f (!a)`
-  * Frege has 18 precedence levels, 16 can be assigned to user defined operators. The `infix` directives work on the lexical level only. 
-  * In `infix` directives, it is mandatory to enclose new operators composed of non word characters in accent marks.
-
-Here is a (probably out of date) table of standard operators from the Prelude:
-```
---       18 `!` `?`                -- unary operators
---       17                        -- function application
-infixr   16 `<~`  `•`              -- a <~ (b <~ c) == (c ~> b) ~> a
-infixl   16 `!!` `~>`
-infixr   15 `**` `??` 
-infix    15 `=~` `!~` `?~` `/~` `~` `~~` `~~~`
-infixl   14 `*` `/` `%` `mod` `rem` `div` `quot`
-infixl   13 `+`                    -- - is handled specially
-infixr   13 `++`
-infixl   12 `<<` `bshl` `bshr`
-infixl   11 `band`
-infixl   10 `bor` `bxor`
-infix     9 `<=` `>=` `<` `>` `elem` `notElem`
-infix     8 `<=>` `compare`
-infix     7 `==` `!=` `/=` `===` `!==` 
-infixr    6 `&&` `and`
-infixr    5 `||` `or` `xor`
-infixr    4 `:`
-infixr    3 `>>` `>>=`              -- monad bind
-infixr    2 `:=` `=<<` `@` `seq`    -- so that in x@a:bs 
-                                    -- x is bound to the list
-infixr    1 `$` `$!`
-```
+  * Frege has 18 precedence levels, 16 can be assigned to user defined operators.  
 
 ##2.5 Numeric Literals
 
@@ -171,12 +144,11 @@ Because `Bool` is not an algebraic data type in Frege but an abstract one that w
 
 ##3 Expressions, Patterns
 
-  * The expression hierarchy is different from Haskell’s. `if`, `case` and `let` expressions as well as lambda abstractions bind less tightly than infix expressions, while `do` expressions are terms (aka _aexp_). In practice, this should seldom make a difference as to how expressions are parsed.
+  * `do` expressions are terms (known as _aexp_ in the Haskell 2010 Report). This often allows us to write monadic expressions that appear as function arguments without using the dollar operator.
   * A lambda abstraction has exactly one pattern. However, `\a -> \b -> x` can be abbreviated as `\a \b -> x`
   * There is a whole range of syntactic sugar for field access, test for field existence, nondestructive update of data values with fields and nondestructive change of values through application of functions to fields. This applies to algebraic data types that have constructors with field labels.
   * If _e_ has type _T u1 ... uk_, the expression _e.f_ is transformed to _(T.f e)_, i.e. the function _f_ from namespace _T_ applied to _e_. Otherwise, if _f_ is a type class operation of type class C it means _(C.f e)_. This is so because every type (constructor) name and class name is associated with a separate name space.
-  * The function composition operator is `•`. The character can be produced by holding the ALT key and typing 0149 on the numeric keypad (in Windows). In Linux, holding the COMPOSE key and typing `.=` should work. There are also tools like AutoHotKey that make it possible to bind arbitrary key combinations to produce arbitrary characters. Last but not least, editors often provide the possibility to bind key combinations to macros that insert arvitrary text.
-  * However, to minimize the incompatibility, a dot that is not part of another operator will be treated as if it were just `•` if: the previous token was a `(` **or** the next token is a `)` **or** the `.` is enclosed in whitespace on both sides.
+  * The function composition operator is `•` (U+2022 BULLET). However, to minimize the incompatibility, a dot that is not part of another operator will be treated as if it were just `•` if: the previous token was a `(` **or** the next token is a `)` **or** the `.` is enclosed in whitespace on both sides.
   * There is currently no notation to make a pattern irrefutable.
   * The precedence rules for patterns are subtly different from Haskell's, but one easy rule is enough to understand them: In Frege, patterns are syntactically just expressions (in fact, there is not even a separate grammar rule for patterns), though of course only a subset of all possible expressions make valid patterns. 
 
@@ -209,7 +181,7 @@ have polymorphic function types, even higher ranked ones. Note that type variabl
     
   * There is no `deriving` clause. See below for `derive` declarations that serve the same purpose.
   * Strictness flags on individual fields are possible, by writing a `!` before the field name. In traditional constructor definitions there are no field labels, hence such constructors are all lazy.
-  * Any Java class or interface can be declared as an abstract Frege types.
+  * Any Java class or interface can be declared as an abstract Frege types. A value of such a type can only be constructed and inspected by native functions.
 
 ##4.2.3 Datatype Renamings
 
@@ -247,7 +219,7 @@ Say we have something like:
     class C (B c => c) where
         baz :: c -> something
 
-Then if we want to write an instance of C for some type T, we can just:
+Then if we want to write an instance of C for some type T, we can just write:
 
     instance C T where
         foo = ...
