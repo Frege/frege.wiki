@@ -2,17 +2,17 @@
 
 This page provides a quick overview of added or changed features and when they have been introduced.
 
-### ???, Rel. 3.22.xxx
+### January 10 2015, Release 3.22.324
 
 The lions share of the changes concern modularization and purification of the compiler and are not immediatly visible to the user. The compiler is now 100% pure, using a `StateT`/`IO` monad transformer. 
 
   * Lexical recognition of operators has been overhauled, and is now more Haskellish. A character for which the predicates `Char.isWhitespace` and `Char.isLetter` are both `false` and that is not an ASCII digit and not one of ``´'",;{}[]()` is taken as an operator character. A non-empty sequence of operator characters, then, is either an operator name, or one of the reserved symbols `<-`, `->`, `=>`, `::` or `..`. Infix expressions are reordered only in later passes, when the associativity and precedence of the functions that have an operator name is known.
 
-  The adavantage is, that source files can be parsed without knowing the precdence and associativity of imported operators. Operationally this means that the lexical analysis pass does not need to load classes.
+  The adavantage is that source files can be parsed without knowing the precdence and associativity of imported operators. Operationally this means that the lexical analysis pass does not need to load classes.
 
   Also, it is not necessary anymore to write operators in accent marks in `infix` definitions.
 
-  Note that Operators bound in `let` or `where` blocks cannot be assigned individual precedences and associativity, that is, `infix` definitions work only for non-local items. 
+  Note that operators bound in `let` or `where` blocks cannot be assigned individual precedences and associativity, that is, `infix` definitions work only for non-local items. Local operators are therefore doomed to be non-associative with highest precedence.
   
   * Unicode support for arrows (← U+2190 LEFTWARDS ARROW, → U+2192 RIGHTWARDS ARROW, ⇒ U+21D2 RIGHTWARDS DOUBLE ARROW), double colon (∷ U+2237 PROPORTION), the arithmetic sequence operator (… U+2026 HORIZONTAL ELLIPSIS) and forall (∀ U+2200 FOR ALL). If those characters appear on their own and are not part of an operator name, they are taken as the special symbols `<-`, `->`, `=>`, `::`, `..` or the keyword `forall`, respectivly.
 
@@ -29,6 +29,7 @@ The lions share of the changes concern modularization and purification of the co
   * Data.Bits ported from Haskell
   * `String.format` and `PrintWriter.printf` with up to 9 arguments to format (not type safe, though)
   * support for `java.lang.ProcessBuilder` and related types through module `frege.java.lang.Processes`
+  * Java package `java.util` fully frege-ized in module `frege.java.Util`
 
 ### March 26, Rel. 500
 
