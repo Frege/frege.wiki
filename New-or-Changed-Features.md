@@ -12,8 +12,7 @@ The lions share of the changes concern modularization and purification of the co
 
   Also, it is not necessary anymore to write operators in accent marks in `infix` definitions.
 
-  Currently, the following is not yet supported: 1.) Unicode characters in the higher Unicode plane (i.e. those that would need surrogate charcters in UTF-16) are not allowed. 2.) Operators bound in `let` or `where` blocks cannot be assigned individual precedences and associativity, that is, `infix` definitions work only for non-local items. 
-
+  Note that Operators bound in `let` or `where` blocks cannot be assigned individual precedences and associativity, that is, `infix` definitions work only for non-local items. 
   
   * Unicode support for arrows (← U+2190 LEFTWARDS ARROW, → U+2192 RIGHTWARDS ARROW, ⇒ U+21D2 RIGHTWARDS DOUBLE ARROW), double colon (∷ U+2237 PROPORTION), the arithmetic sequence operator (… U+2026 HORIZONTAL ELLIPSIS) and forall (∀ U+2200 FOR ALL). If those characters appear on their own and are not part of an operator name, they are taken as the special symbols `<-`, `->`, `=>`, `::`, `..` or the keyword `forall`, respectivly.
 
