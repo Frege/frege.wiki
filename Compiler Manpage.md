@@ -4,13 +4,19 @@ fregec - command line compiler for the Frege language
 
 # SYNOPSIS
 
-    java -Xss2m fregec.jar [ FLAGS ] ITEM ...
+    java -Xss2m  [-Dfrege.javac=javac-command] -jar fregec.jar [ FLAGS ] ITEM ...
 
 # DESCRIPTION
 
-The compiler operates either in normal mode or in make mode. Make mode can be selected with the `-make` option.
+The compiler operates either in normal mode or in make mode. Make mode can be selected with the `-make` option. See following subsections for a description.
 
-Unless java compilation is disabled, the compiler needs a way .... tbc
+The compiler reads Frege source files and produces Java source files that are normally subsequently compiled to class files. A class file produced this way contains meta-information about the compiled module in the form of Java annotations. These annotations are read by the compiler when the corresponding module is imported by another module.
+
+Unless Java compilation is disabled (see `-j` option below), the Frege compiler needs a way to run a Java compiler. If the JVM the Frege compiler is running in belongs to a JDK installation, the internal compiler provided by the JDK is being used. Otherwise, the program `javac` is tried. This behavior can be overwritten by specifying the initial portion of the command to use (just the command name in the most simple case) in the property `frege.javac`. When the command name is `internal`, again the JDK compiler will be used; in this case the property serves only to provide additional options the user might want.
+
+For example, when running under JDK 8, to get class files usable with JRE/JDK 7 one could use the following command:
+
+    java -Xss2m  -Dfrege.javac="internal -source 1.7 -target 1.7" -jar fregec.jar ...
 
 ## Normal Mode
 
@@ -102,4 +108,3 @@ Here is the type of `return` with `-ascii -latin` and `-symbols -fraktur` for co
   - `-prefix` *name*
 
   Prefix for package names. Used in compiler development to avoid interference between running and compiled classes.
-
