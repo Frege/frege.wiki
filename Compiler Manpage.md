@@ -10,6 +10,8 @@ fregec - command line compiler for the Frege language
 
 The compiler operates either in normal mode or in make mode. Make mode can be selected with the `-make` option.
 
+Unless java compilation is disabled, the compiler needs a way .... tbc
+
 ## Normal Mode
 
 The given _ITEMs_ are processed in the order given in the following way:
@@ -101,31 +103,3 @@ Here is the type of `return` with `-ascii -latin` and `-symbols -fraktur` for co
 
   Prefix for package names. Used in compiler development to avoid interference between running and compiled classes.
 
-copied from frege.compiler.Main:
-<pre><code>
-    "       -d directory    target directory for *.java and *.class files",
-    "       -fp classpath   where to find imported frege packages",
-    "       -enc charset    charset for source code files, standard is UTF-8",
-    "       -enc DEFAULT    platform default charset for source code files",
-    "       -nocp           exclude java classpath from -fp",
-    "       -hints          print more detailed error messages and warnings",
-    "       -inline         inline functions where possible",
-    "       -comments       generate commented code",
-    "       -strict         enable strict(er) semantics (eperimental)",
-    "       -explain i[-j]  print some debugging output from type checker",
-    "                       regarding line(s) i (to j). May help to understand",
-    "                       inexplicable type errors better.",
-    "       -nowarn         don't print warnings (not recommended)",
-    "       -v              verbose mode on",
-    "       -make           build outdated or missing imports",
-    "       -sp srcpath     look for source files in srcpath, default is .",
-    "       -j              do not run the java compiler",
-    "       -prefix stage   prefix for package names, used in compiler development",
-    "       -xN             debugging output from pass N, where N elem [1..9]",
-    "       -xt             debugging output from type checker",
-    "       -xo             debugging output from optimizer",
-    "       -xs             debugging output from strictness analysis",
-    "       -xg             debugging output from code generation",
-    "       -xr i[-j]       confine tracing to range of line numbers or just a line",
-    "                       multiple ranges can be specified",
-</code></pre>
