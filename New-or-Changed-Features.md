@@ -6,9 +6,24 @@ This page provides a quick overview of added or changed features and when they h
 
 The lions share of the changes concern modularization and purification of the compiler and are not immediatly visible to the user. The compiler is now 100% pure, using a `StateT`/`IO` monad transformer. 
 
-  * Unicode support for arrows (← U+2190 LEFTWARDS ARROW, → U+2192 RIGHTWARDS ARROW, ⇒ U+21D2 RIGHTWARDS DOUBLE ARROW), forall (∀ U+2200 FOR ALL), double colon (∷ U+2237 PROPORTION) and the arithmetic sequence operator (… U+2026 HORIZONTAL ELLIPSIS). Also, unless forbidden by the user, compiler and tools will use that notation on output. Type variable names can be generated in greek, fraktur or latin letters.
+  * Lexical recognition of operators has been overhauled, and is now more Haskellish. A character for which the predicates `Char.isWhitespace` and `Char.isLetter` are both `false` and that is not an ASCII digit and not one of ``´'",;{}[]()` is taken as an operator character. A non-empty sequence of operator characters, then, is either an operator name, or one of the reserved symbols `<-`, `->`, `=>`, `::` or `..`. Infix expressions are reordered only in later passes, when the associativity and precedence of the functions that have an operator name is known.
+
+  The adavantage is, that source files can be parsed without knowing the precdence and associativity of imported operators. Operationally this means that the lexical analysis pass does not need to load classes.
+
+  Also, it is not necessary anymore to write operators in accent marks in `infix` definitions.
+
+  Currently, the following is not yet supported: 1.) Unicode characters in the higher Unicode plane (i.e. those that would need surrogate charcters in UTF-16) are not allowed. 2.) Operators bound in `let` or `where` blocks cannot be assigned individual precedences and associativity, that is, `infix` definitions work only for non-local items. 
+
+  
+  * Unicode support for arrows (← U+2190 LEFTWARDS ARROW, → U+2192 RIGHTWARDS ARROW, ⇒ U+21D2 RIGHTWARDS DOUBLE ARROW), double colon (∷ U+2237 PROPORTION), the arithmetic sequence operator (… U+2026 HORIZONTAL ELLIPSIS) and forall (∀ U+2200 FOR ALL). If those characters appear on their own and are not part of an operator name, they are taken as the special symbols `<-`, `->`, `=>`, `::`, `..` or the keyword `forall`, respectivly.
+
+  Unless forbidden by the user through the `-ascii` flag, compiler, IDE and tools will use that notation to present types. Type variable names can be generated in greek, fraktur or latin letters.
+
   * Regular expressions must be written in `´acute accent marks´` (U+00B4 ACUTE ACCENT), the older form `#in number signs#` is not supported anymore. In addition, and in order to make things easier on keyboards that don't have acute accent marks, one can write regular expressions in `'apostrophes'` as long as this couldn't be interpreted as a character literal. In other words, a string in apostrophes that is not a valid character literal will be interpreted as regular expresion literal. Note that a regular expression that looks for a single character X can be written as `(?:X)` instead of just `X`, so it should always be possible to disambiguate between character and regular expression literals.
-  * Complete overhaul of the `-make` compiler option. See the ???build wiki page???.
+
+  * `'\uxxxx'` is a valid character literal if the _x_ are hexadecimal digits.
+
+  * Complete overhaul of the `-make` compiler option. See the [compiler manpage](https://github.com/Frege/frege/wiki/Compiler-Manpage).
   * Expression syntax aligned with Haskell. `if`, `case`, `let` and lambda expressions now have a higher
     precedence than infix expressions. `do { ... }` remains a term, though, as this is even better 
     than Haskell and should not hurt during porting.
