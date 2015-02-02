@@ -2,6 +2,38 @@
 
 This page provides a quick overview of added or changed features and when they have been introduced.
 
+### February 2 2015, Release 3.22.365
+
+  * Several issues fixed
+  * New functionality for the Eclipse Plugin: "annotate definition" content proposal, documentation of fixity and precedence of operators in scope.
+  * Generalisation of the underscore construct `_.foo`. For example, when we write
+
+    `s.startsWith "foo"`
+
+  we assume that this means
+
+    `String.startsWith s "foo"`
+
+  and this now also holds for
+
+    `_.startsWith "foo"`
+
+  which means
+
+    `\it -> it.startsWith "foo"`
+
+  and not, as it used to be
+
+    `(\it -> it.startsWith) "foo"`
+
+  which is the same as
+
+    `"foo".startsWith`
+
+  and thus shifted the argument unexpectedly to the front.
+
+  * fixed handling of infix expressions and implemented fixity resolution according to the *Haskell 2010 Report*, as outlined in section  10.6. In short: When resolving an expression `a ⊗ b ⊠ c`, then either the operators must have different precedences or they must have the same associativity. In addition, it must not be two non-associative operators of the same precedence, hence `a == b == c`  is invalid.
+
 ### January 10 2015, Release 3.22.324
 
 The lions share of the changes concern modularization and purification of the compiler and are not immediatly visible to the user. The compiler is now 100% pure, using a `StateT`/`IO` monad transformer. 
