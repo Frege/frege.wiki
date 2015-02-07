@@ -2,6 +2,10 @@
 
 This page provides a quick overview of added or changed features and when they have been introduced.
 
+### February 7 2015, Release 3.22.367
+
+  * Fixed [Issue#102](https://github.com/Frege/frege/issues/102), where the compiler didn't check the types of constructor fields rigidly enough.
+
 ### February 2 2015, Release 3.22.365
 
   * Several issues fixed
