@@ -8,7 +8,7 @@ Limited support is also available for [IntellijIDEA](https://github.com/Frege/fr
 * computer with 256MB memory available to user processes. For compiling very large programs (like the yacc generated parser of the frege compiler, approx. 1800 functions on 40000 lines), 3 to 4 times more memory will be needed.
 * 50MB disk space for the unpacked downloads.
 * a *Java 7 compatible* JDK
-* Compiler developers will need perl, make and berkeley yacc - look for byacc, pbyacc or byaccj.
+* Compiler developers will need perl, make and berkeley yacc - look for byacc, pbyacc or byaccj. 
 
 ##Compile, run and document Frege programs
 
@@ -40,7 +40,9 @@ Limited support is also available for [IntellijIDEA](https://github.com/Frege/fr
 
 ## Recompile the Compiler (Unix)
 
-This is only necessary if you are about to contribute to the compiler itself or the standard library. In this case, you are expected to make sure that you are able to re-compile the compiler and that a clean build will be possible after you changed something.
+> The compiler build environment, scripts, tools and the `Makefile` were originally running on Windows 7, but development shifted more and more to a more developer friendly OS, and at some point no effort was put anymore in keeping up Windows compatibility. However, if you manage to get the tools (nmake, perl, pbyacc, find, grep) it should be not too hard to adapt the Makefile - it is then mostly a matter of getting the path separator right.
+
+Recompiling the compiler is only necessary if you are about to contribute to the compiler itself or the standard library. In this case, you are expected to make sure that you are able to re-compile the compiler and that a clean build will be possible after you changed something.
 
 * get the source distribution with
 
@@ -89,12 +91,12 @@ The 3 builds are necessary for the following reason: The first build uses the *o
 
 ## When recompiling doesn't work
 
-Because the Frege compiler is self hosting, it cannot be guaranteed that you can do the following:
+Because the Frege compiler is self hosting, it cannot be guaranteed at all times that you can do the following:
 
  - download fregec-3.x.y.jar
  - checkout the latest sources
  - compile the compiler
 
-Unfortunately. Sorry. This is also the reason why the nightly build is often broken. 
+Unfortunately. (Sometimes even when the HEAD is just 1 commit ahead.) Sorry. This is also the reason why the nightly build is often broken. 
 
 If that happens to you, please post a message in the news group and we will happy to get you a bleeding edge compiler.
