@@ -53,7 +53,7 @@ Finally, to check your installation make sure everything is in place and `java`,
 
 Use your preferred editor to create some frege code in a text file with the extension `.fr`. Or simply use one of the small example programs that can be found in the Frege project:
 
-    curl https://raw.githubusercontent.com/Frege/frege/master/examples/SimpleIO.fr >SimpleIO.fr
+    curl https://raw.githubusercontent.com/Frege/frege/release22/examples/SimpleIO.fr >SimpleIO.fr
 
 ### Compilation
 
@@ -64,7 +64,7 @@ Let's compile this:
 Some explanations are in order here:
 
   * The `-Xss1m` protects us from stack overflows by telling the JVM to use more stack space than usual. The amount of 1 megabytes should be sufficient even for large source files.
-  * The target directory must be specified with the `-d` option. (It defaults to the current working directory.) Note that when you set up every work directory like explained above, you can make the following a shell alias that works everywhere:
+  * The target directory must be specified with the `-d` option. (It defaults to the current working directory.) Note that when you set up every project directory like explained above, you can make the following a shell alias that works in every project:
 
       `alias fregec='java -Xss1m -jar fregec.jar -d build'`
 
@@ -136,7 +136,7 @@ This alias will work like
 
     frege my.mod.Name
 
-in all working directories set up in the way explained, and it will run the named class/module.
+in all project directories set up in the way explained, and it will run the named class/module.
 
 ### What else can we do?
 
@@ -144,11 +144,11 @@ in all working directories set up in the way explained, and it will run the name
 
 Frege, like Haskell, has a property based test system known as `QuickCheck`. A property is some law or invariant you think should always hold, and you simply write it in the source code. Later, you can ask QuickCheck to test those properties with random input values.
 
-To test the properties in a module, compile the module and then run the QuickCheck tool. Our example program contains a property that says that all integer numbers are either even or odd:
+To test the properties contained in a module, compile the module and then run the QuickCheck tool. Our example program contains a property that says that all integer numbers are either even or odd:
 
     p_test = property $ \(n::Integer) -> odd n ^^ even n
 
-We can test all properties in the module `examples.SimpleIO` at once with
+We can test all properties defined in module `examples.SimpleIO` at once with
 
     $ java -cp build:fregec.jar frege.tools.Quick -v examples.SimpleIO
     examples.SimpleIO.p_test: +++ OK, passed 100 tests.
@@ -164,6 +164,7 @@ We can generate a documentation from any module, which will also include the tex
     $ java -cp build:fregec.jar frege.tools.Doc -d doc examples.SimpleIO
     $ google-chrome doc/examples/SimpleIO.html 
 
+Writing documentation comments is rewarding: not only do you make your machine generated documentation really useful. The documentation comments are also used by other tools, like the [eclipse-plugin](https://github.com/Frege/eclipse-plugin) that shows the documentation for an item when you hover over its name. This works even in a source file that imported the module containing the documented item, and even if the source code isn't available, without any extra effort. All you have to do is to provide a bit of  documentation along with your code.
 
 ## Where to go from here?
 
@@ -172,4 +173,3 @@ It depends a bit. If you are familiar with the JVM but don't know any language f
 As a suggestion, you could go through [LYAH](http://learnyouahaskell.com/chapters), but use the [Frege command line](https://github.com/Frege/frege-repl) or [online](http://try.frege-lang.org) interpreter for the exercises. (There should be a document here in the wiki that helps you overcome basic differences ...)
 
 If, OTOH, you are fluent in Haskell, be sure to make yourself familiar with the "JVM ecosystem" as far as you need it and check out the [differences](https://github.com/Frege/frege/wiki/Differences-between-Frege-and-Haskell) between Frege and Haskell.
-
