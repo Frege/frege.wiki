@@ -11,12 +11,11 @@ There is also special support for build systems like maven, leinigen, and gradle
   * 50MB disk space for the unpacked downloads.
   * a Java 7 or Java 8 JDK.
 
-### You should know ...
+### You should already know ...
 
-  * how to run the `java` command
-  * in particular, what the significance of the classpath is.
+  * how to run the `java` command in a command line window
 
-##Compile, run and document Frege programs
+## Working with Frege at the command line
 
 ### Preparations
 
@@ -26,13 +25,13 @@ Next, you may want to customize your command-line window so that it can deal wit
 
     echo $LANG
 
-outputs something that cantains the string `UTF-8`. (If you don't understand this paragraph, carry on, but be prepared to see some funny glyphs in your terminal from time to time.)
+outputs something that contains the string `UTF-8`. (If you don't understand this paragraph, carry on, but be prepared to see some funny glyphs in your terminal from time to time.)
 
 We will need some directory where we store the compilation results. It is customary in the java world to name this `build`, `classes` or `bin`. We will refer to this directory as the _target directory_ and call it `build`:
 
     mkdir build
 
-Finally, to check your installation make sure everything is in place and `java`, `javac` and the Frege compiler can be started. Here is a sample session:
+Finally, to check your installation make sure everything is in place and `java`, `javac` and the Frege compiler can be started. Here is a sample session (it is ok if the version numbers you see are greater than the ones shown here):
 
     $ tree
     .
@@ -50,36 +49,127 @@ Finally, to check your installation make sure everything is in place and `java`,
     $ echo $LANG
     en_US.UTF-8
 
+### Source Code
 
+Use your preferred editor to create some frege code in a text file with the extension `.fr`. Or simply use one of the small example programs that can be found in the Frege project:
 
-  * Use your preferred editor to create some frege code.
-  * In the `examples/` subdirectory of the source tree you also find some small programs to play with. In the follwoing, we will assume you choose to compile and run the `examples/SimpleIO.fr` program.
-  * 
-  * Make sure the JDK7 or JDK8 java compiler is in the path: `javac -version`
-  * Make sure the JDK7 or JDK8 java launcher is in the path: `java -version`
-  * Display usage page of the Frege compiler: `java -jar fregec.jar -help`
-  * Make a subdirectory to hold Frege generated classes: `mkdir build`
-  * Compile your program (the `-Xss1m` protects us from getting stack overflow exceptions and should be sufficient even for large source programs): 
+    curl https://raw.githubusercontent.com/Frege/frege/master/examples/SimpleIO.fr >SimpleIO.fr
 
-    java -Xss1m -jar fregec.jar -d build examples/SimpleIO.fr
+### Compilation
 
-  Neither the source code file nor the `fregec.jar` have to reside in the current directory. Of course, if they don't, the compile command above must be adapted accordingly.
-  * Unlike in java, the source path may or may *not* have to match the module name. However, irrespective of the source file name, when the module name is `x.y.Z`, the class file will go into `build/x/y/Z.class`, where `build` is the (already existing) directory specified with the `-d` option, which is the current directory by default. 
+Let's compile this:
+
+    java -Xss1m -jar fregec.jar -d build SimpleIO.fr
+
+Some explanations are in order here:
+
+  * The `-Xss1m` protects us from stack overflows by telling the JVM to use more stack space than usual. The amount of 1 megabytes should be sufficient even for large source files.
+  * The target directory must be specified with the `-d` option. (It defaults to the current working directory.) Note that when you set up every work directory like explained above, you can make the following a shell alias that works everywhere:
+
+      `alias fregec='java -Xss1m -jar fregec.jar -d build'`
+
+  * Neither the source code file nor the `fregec.jar` have to reside in the current directory. Of course, if they don't, the compile command above must be adapted accordingly.
+  * Unlike in java, the path of the source file may or may not match the module name. However, irrespective of the source file name, when the module name is `x.y.Z`, the class file will go into `build/x/y/Z.class`, where `build` is the target directory. 
 
   You'll also find the intermediate java file in `build/x/y/Z.java`, just in case you're interested to see really incomprehensible java code - please protect children and young programming adepts from looking at it. This is a temporary file never used or looked at again by Frege, and will get  overwritten on the next compiler run.
-  * The name of the class you want to run is the module name from your frege source. Check out the `examples/SimpleIO.fr` file and notice the line
-    module examples.SimpleIO where
-  near the top. So, what we need to run in this case is `examples.SimpleIO`:
-    java -cp build:fregec.jar examples.SimpleIO
-* This works the same way for any compiled frege module that has a `main` function.
-* Windows users take care: upper/lowercase **is** significant in class names. And also, the separator for class-path elements is `;` instead of `:`
-* If your program contains QuickCheck properties, you can now check them:
-    java -cp build:fregec.jar frege.tools.Quick Test
-* Generate a documentation for your module or for any other module from the `fregec.jar`: 
-    java -cp build:fregec.jar frege.tools.Doc Test
+
+### Run
+
+Let us see what we have after compilation:
+
+    $ tree    ### windows users fire up explorer instead
+    .
+    ├── build
+    │   └── examples
+    │       ├── SimpleIO$1$1.class
+    │       ├── SimpleIO$1.class
+    │       ├── SimpleIO$1Fprompt_17336$1.class
+    │       ├── SimpleIO$1Fprompt_17336.class
+    │       ├── SimpleIO.class
+    │       ├── SimpleIO$Ĳ.class
+    │       ├── SimpleIO$Ĳ$eofƒ5207be3f.class
+    │       ├── SimpleIO$Ĳ$_mainƒ52393afc.class
+    │       └── SimpleIO.java
+    ├── fregec.jar -> /home/ingo/Downloads/frege3.22.367-g2737683.jar
+    └── SimpleIO.fr
+
+As explained above, the output of the compiler depends on the *module name*, not on the file name. So, what is the module name then and where does it come from? 
+
+To see this, display the `SimpleIO.fr` file and notice the line
+
+**`module`** `examples.SimpleIO` **`where`**
+
+near the top. So, the module name is apparently `examples.SimpleIO` in this case.
+
+Here is another way to find this out. We got a file named
+
+    build/examples/SimpleIO.java
+
+(Mentally) remove the `.java` and the target directory `build/`, it remains:
+
+    examples/SimpleIO
+
+Now replace all slashes (or backslashes) with `.`, and you're done!
+
+#### Why should one even care about module names?
+
+Because the name of the java class the Frege compiler produces will be the same as the module name. And we need to tell java which class to run. Hence, to run some Frege program, we need to know its module name.
+
+Here we go: 
+
+    $ java -Xss1m -cp build:fregec.jar examples.SimpleIO
+    Enter a number: 35
+    35 is odd.
+    Enter a number: 9999999999999999999999999999999999999998
+    9999999999999999999999999999999999999998 is even.
+    Enter a number: ^D Good bye. See you again.
+
+This will work the same way for any compiled frege module that has a `main` function.
+
+Windows users take care: upper/lowercase **is** significant in class names. And also, the separator for class-path elements is `;` instead of `:`
+
+Again, experienced LINUX users will notice that the following is a candidate for a shell alias:
+
+    alias frege='java -Xss1m -cp build:fregec.jar'
+
+This alias will work like
+
+    frege my.mod.Name
+
+in all working directories set up in the way explained, and it will run the named class/module.
+
+### What else can we do?
+
+#### QuickCheck
+
+Frege, like Haskell, has a property based test system known as `QuickCheck`. A property is some law or invariant you think should always hold, and you simply write it in the source code. Later, you can ask QuickCheck to test those properties with random input values.
+
+To test the properties in a module, compile the module and then run the QuickCheck tool. Our example program contains a property that says that all integer numbers are either even or odd:
+
+    p_test = property $ \(n::Integer) -> odd n ^^ even n
+
+We can test all properties in the module `examples.SimpleIO` at once with
+
+    $ java -cp build:fregec.jar frege.tools.Quick -v examples.SimpleIO
+    examples.SimpleIO.p_test: +++ OK, passed 100 tests.
+    Properties passed: 1, failed: 0
+
+This tells us that there was a property `p_test` that passed 100 tests.
+
+#### Documentation
+
+We can generate a documentation from any module, which will also include the texts you wrote in your *documentation comments*. Try it out with:
+
+    $ mkdir doc
+    $ java -cp build:fregec.jar frege.tools.Doc -d doc examples.SimpleIO
+    $ google-chrome doc/examples/SimpleIO.html 
+
 
 ## Where to go from here?
 
-It depends a bit. If you are familiar with the JVM but don't know any language from the Haskell family you'll probably want to learn a bit Haskell. Yes, indeed! I promise that most of what you learn will work in Frege also and the rest with little modifications (we speak of the language, mind you, not of tools like cabal, hackage, and so on). Try it out, for example by going through [LYAH](http://learnyouahaskell.com/chapters), but using the Frege command line or online repl.
+It depends a bit. If you are familiar with the JVM but don't know any language from the Haskell family yet you'll probably want to learn a bit Haskell. Yes, indeed! I promise that most of what you learn will work in Frege also and the rest with little modifications (we speak of the language, mind you, not of tools like cabal, hackage, and so on). 
 
-... to be continued ...
+As a suggestion, you could go through [LYAH](http://learnyouahaskell.com/chapters), but use the [Frege command line](https://github.com/Frege/frege-repl) or [online](http://try.frege-lang.org) interpreter for the exercises. (There should be a document here in the wiki that helps you overcome basic differences ...)
+
+If, OTOH, you are fluent in Haskell, be sure to make yourself familiar with the "JVM ecosystem" as far as you need it and check out the [differences](https://github.com/Frege/frege/wiki/Differences-between-Frege-and-Haskell) between Frege and Haskell.
+
