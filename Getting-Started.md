@@ -170,6 +170,8 @@ Writing documentation comments is rewarding: not only do you make your machine g
 
 It depends a bit. If you are familiar with the JVM but don't know any language from the Haskell family yet you'll probably want to learn a bit Haskell. Yes, indeed! I promise that most of what you learn will work in Frege also and the rest with little modifications (we speak of the language, mind you, not of tools like cabal, hackage, and so on). 
 
-As a suggestion, you could go through [LYAH](http://learnyouahaskell.com/chapters), but use the [Frege command line](https://github.com/Frege/frege-repl) or [online](http://try.frege-lang.org) interpreter for the exercises. (There should be a document here in the wiki that helps you overcome basic differences ...)
+As a suggestion, you could go through [LYAH](http://learnyouahaskell.com/chapters), but use the [Frege command line](https://github.com/Frege/frege-repl) or [online](http://try.frege-lang.org) interpreter for the exercises. Please see the [wiki page](https://github.com/Frege/frege/wiki/LYAH-adaptions-for-Frege)  that is dedicated to this topic.
 
 If, OTOH, you are fluent in Haskell, be sure to make yourself familiar with the "JVM ecosystem" as far as you need it and check out the [differences](https://github.com/Frege/frege/wiki/Differences-between-Frege-and-Haskell) between Frege and Haskell.
+
+In any case, feel welcome and we hope to hear from you in the chat room or the newsgroup, whose links you can find on the main page. Please don't hesitate to ask any questions!
