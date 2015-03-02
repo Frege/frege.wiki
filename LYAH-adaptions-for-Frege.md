@@ -9,26 +9,26 @@ Nobody is perfect, and so are the authors of this wiki page. If you miss somethi
 This wiki page is done in admiration of the LYAH author, Miran Lipovača, who licensed his work with the [Creative Commons Attribution-Noncommercial-Share Alike 3.0 Unported License]( http://creativecommons.org/licenses/by-nc-sa/3.0/). 
 This allows us to build upon his material, provided that the same license applies to the derived work, which we herewith declare to be the case.
  
-# Why are there differences anyway?
+### Why are there differences anyway?
  
-Frege is intended to be a practical language on the JVM platform. This means, among other things, that interoperability with Java and other JVM languages should be seamless. As important as Haskell compatibility is, it is simply not fully achievable for various reasons, at least not without making the language impractical in this respect. 
+The objective in the devlopment of Frege was that it should be a practical language on the JVM platform while being as close to Haskell as possible. This means, among other things, that interoperability with Java and other JVM languages should be seamless. As important as Haskell compatibility is, it is simply not fully achievable for various reasons, at least not without making the language impractical in this respect. 
 
-Adaption to the JVM platform is the key reason for various differences concerning basic types (Bool, String), low-level system functions or the module system.
+Adaption to the JVM platform is the key reason for various differences concerning basic types (Bool, String), low-level system functions, the module system and the foreign function interface, which is specialised on JVM languages.
  
-Another thing is that one can do only so much. Look how many (and ingenious) people work on GHC! You simply can’t match this with a handful of hobbyists who develop Frege in their spare time. This is why Frege is on par with Haskell 2010, but doesn't have most of the advanced features of GHC Haskell.
+Another reason is that one can do only so much. Look how many (and ingenious) people work on GHC! You simply can’t match this with a handful of hobbyists who develop Frege in their spare time. This is why Frege is more or less on par with Haskell 2010, but doesn't have many of the advanced features of GHC Haskell.
  
 But now let’s jump right into LYAH!
  
 # Chapter 1. Introduction
 ## What you need to dive in
  
-Instead of `ghci` we use a similar tool which is known as “Frege REPL”.
+Instead of `ghci` we use a similar tool which is known as *Frege REPL*.
 The only prerequisite for this is a Java7 (or higher) installation.
 You can check your java version like this:
 
     $ java -version
     
-Here is how you install and run it:
+Here is how you install and run the Frege REPL:
  
 * Download the latest distribution from [the REPL download page]( https://github.com/Frege/frege-repl/releases).
 
@@ -62,8 +62,8 @@ It is recommended to make this a shell alias, like
     $ alias frepl='java -Xss4m -Xmx1g -jar /home/ingo/repl/frege-repl-1.1.1-SNAPSHOT.jar -terminal jline'
 
 This way you just type `frepl` and that's it.
-The `-terminal jline` adds command history and command editing capabilities. This may not work on Windows. OTOH, the Windows cmd.exe can be configured to do this.
+The `-terminal jline` adds command history and command editing capabilities. This may not work on Windows. OTOH, the Windows `cmd.exe` can be configured to do the same, so you can remove the `-terminal jline`.
 
-**The Fast Way: the online repl**
+**The Fast Way: The Online REPL**
 
-An even faster way to dive in may be the [online version of the REPL](https://try.frege-lang.org).
+An even faster way to dive in may be the [online version of the REPL](https://try.frege-lang.org). It's just one click away, and will be fine for the first exercises!
