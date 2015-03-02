@@ -19,12 +19,51 @@ Another thing is that one can do only so much. Look how many (and ingenious) peo
  
 But now let’s jump right into LYAH!
  
-# Introduction
+# Chapter 1. Introduction
 ## What you need to dive in
  
 Instead of `ghci` we use a similar tool which is known as “Frege REPL”.
+The only prerequisite for this is a Java7 (or higher) installation.
+You can check your java version like this:
+
+    $ java -version
+    
 Here is how you install and run it:
  
 * Download the latest distribution from [the REPL download page]( https://github.com/Frege/frege-repl/releases).
 
 * Unzip the archive. This is done best in some directory dedicated solely to the REPL. After unzipping, it should look like this (apart from differences in the version numbers):
+
+```
+    $ cd repl
+    $ unzip ~/Downloads/frege-repl-1.1.1-SNAPSHOT.zip 
+    Archive:  /home/ingo/Downloads/frege-repl-1.1.1-SNAPSHOT.zip
+    [ ... snipped ... ]
+    $ tree
+    .
+    ├── frege-repl-1.1.1-SNAPSHOT.jar
+    └── lib
+        ├── ecj-4.2.2.jar
+        ├── frege-3.22.367-g2737683.jar
+        ├── frege-interpreter-core-1.0.3-SNAPSHOT.jar
+        ├── frege-interpreter-java-support-1.0.3-SNAPSHOT.jar
+        ├── frege-repl-nativedeps-1.1.1-SNAPSHOT.jar
+        └── jline-2.12.jar
+    $ pwd
+    /home/ingo/repl
+```
+
+The command to run this no matter what your current working directory is, would be:
+
+    $ java -Xss4m -Xmx1g -jar /home/ingo/repl/frege-repl-1.1.1-SNAPSHOT.jar -terminal jline
+
+It is recommended to make this a shell alias, like
+
+    $ alias frepl='java -Xss4m -Xmx1g -jar /home/ingo/repl/frege-repl-1.1.1-SNAPSHOT.jar -terminal jline'
+
+This way you just type `frepl` and that's it.
+The `-terminal jline` adds command history and command editing capabilities. This may not work on Windows. OTOH, the Windows cmd.exe can be configured to do this.
+
+**The Fast Way: the online repl**
+
+An even faster way to dive in may be the [online version of the REPL](https://try.frege-lang.org).
