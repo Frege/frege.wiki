@@ -2,7 +2,9 @@ This document is for those who want to learn Frege by going through
 [Learn you a Haskell]( http://learnyouahaskell.com/chapters) while doing the exercises in Frege.
 It will help you to overcome obstacles that stem from differences between both languages and the tools used. As small as those differences are, they’re probably sufficient to confuse and discourage someone who is just starting.
  
-Hence, for every example, explanation or exercise that doesn’t work the same way in Frege as described in LYAH, there will be a remark here. Chapter and Section titles will be included for better orientation. This is so that if you stumble upon some difficulty, say, in Chapter 2 “Starting out” and Section “Texas ranges”, you would easily find whether there is something here under those headings. However, if the difference is recurring often (like, for example, that you must write `true`  in Frege instead of `True` like in Haskell), it won’t be mentioned again after some time.
+Hence, for every example, explanation or exercise that doesn’t work the same way in Frege as described in LYAH, there will be a remark here. Chapter and Section titles will be included for better orientation, as well as a short quote to establich the context for our comments. This is so that if you stumble upon some difficulty, say, in Chapter 2 “Starting out” and Section “Texas ranges”, you would easily find whether there is something here under those headings. 
+
+However, if the difference is recurring often (like, for example, that you must write `true`  in Frege instead of `True` like in Haskell), it won’t be mentioned again after some time.
  
 Nobody is perfect, and so are the authors of this wiki page. If you miss something, find something inaccurate or not detailed enough, please let us know by [opening an issue in the Frege project](https://github.com/Frege/frege/issues).
  
@@ -67,3 +69,70 @@ The `-terminal jline` adds command history and command editing capabilities. Thi
 **The Fast Way: The Online REPL**
 
 An even faster way to dive in may be the [online version of the REPL](https://try.frege-lang.org). It's just one click away, and will be fine for the first exercises!
+
+# Chapter 2: Starting Out
+## Ready, set, go!
+
+> Congratulations, you're in GHCI! 
+
+Not surprisingly, the greeting of the *Frege REPL* is a bit different:
+
+    $ frepl   # you did make that alias, didn't you?
+    Welcome to Frege 3.22.367-g2737683 (Oracle Corporation OpenJDK Server VM, 1.8.0_40-internal)
+    frege> 2+2
+    4
+
+The prompt is `frege>` for the time being, and cannot be changed. To get help, enter `:help`.
+Note that after starting the program, it will need a few seconds to answer even simple questions as `2+2`. The reason is that the JVM needs to warm up a bit. Later on, the delays will get shorter.
+
+
+***
+
+>  If we want to have a negative number, it's always best to surround it with parentheses.
+
+Indeed. Though, Frege doesn't have problems with
+
+    frege> 5 * -3
+    -15
+    frege> -5 * 3
+    -15
+    frege> -5 * -3
+    15
+
+but this will only work in *infix* expressions. So, when in doubt, surround negative numbers with parentheses. 
+
+One more thing: you must set apart operators by at least one space character, lest the following happens:
+
+    frege> 5*-3
+    [ERROR: 4]: E <console>.fr:4: can't resolve `*-`, did you mean `*` perhaps?
+
+***
+
+> Boolean algebra is also pretty straightforward.
+
+    frege> True || False
+    [ERROR: 4]: E <console>.fr:4: can't resolve `True`, did you mean `Byte` perhaps?
+    [ERROR: 4]: E <console>.fr:4: can't resolve `False`, did you mean `File` perhaps?
+
+In Frege, we must always write `true` and `false` instead of `True` and `False`. This is because we use the primitive `boolean` type of the JVM, which appears as an abstract type `Bool` in Frege. Consequently, we also have the boolean literals `true` and `false`. 
+
+Confusing? Don't panic! A deeper explanation follows later, when we learn about _algebraic data types_. Please just mark this for now: write `true` and `false`, not `True` and `False`.
+
+    frege> true || false
+    true
+
+
+***
+
+>  `5 /= 5`
+
+We can as well write `!=` in Frege, but `/=` still works for Haskell compatibility. (To my knowledge, no other language uses `/=` for _not equal_.)
+
+
+***
+
+> `"hello" == "hello"`
+
+Remark for Java programmers: this actually compares the values, not the references, as Java would do. That is, this is equivalent to the Java expression:
+
+    "hello".equals("hello")
