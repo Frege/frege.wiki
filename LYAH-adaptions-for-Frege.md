@@ -136,3 +136,23 @@ We can as well write `!=` in Frege, but `/=` still works for Haskell compatibili
 Remark for Java programmers: this actually compares the values, not the references, as Java would do. That is, this is equivalent to the Java expression:
 
     "hello".equals("hello")
+
+
+***
+
+> `No instance for (Num [Char])`
+
+Frege will instead tell you:
+
+    frege> 5 + "llama"
+    [ERROR: 4]: E <console>.fr:4: String is not an instance of Num
+
+In general, the error message will always come out different. No wonder, we have two different compilers, written by different people at different times. 
+
+## Baby's first functions
+
+> Once inside GHCI, do `:l baby`. 
+
+In Frege, you must give the file name with extension. So, if you saved as `baby.hs`, type `:l baby.hs`. However, Frege source code files should have file extension `.fr`.
+
+Later on, when you load again the same file, you must give the `:reset` command before to avoid strange warnings, or even errors.
