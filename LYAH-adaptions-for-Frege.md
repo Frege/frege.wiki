@@ -2,7 +2,7 @@ This document is for those who want to learn Frege by going through
 [Learn you a Haskell]( http://learnyouahaskell.com/chapters) while doing the exercises in Frege.
 It will help you to overcome obstacles that stem from differences between both languages and the tools used. As small as those differences are, they’re probably sufficient to confuse and discourage someone who is just starting.
  
-Hence, for every example, explanation or exercise that doesn’t work the same way in Frege as described in LYAH, there will be a remark here. Chapter and Section titles will be included for better orientation, as well as a short quote to establich the context for our comments. This is so that if you stumble upon some difficulty, say, in Chapter 2 “Starting out” and Section “Texas ranges”, you would easily find whether there is something here under those headings. 
+Hence, for every example, explanation or exercise that doesn’t work the same way in Frege as described in LYAH, there will be some remarks here. Chapter and Section titles will be included for better orientation, as well as a short quote to establish the context for our comments. This is so that if you stumble upon some difficulty, say, in Chapter 2 “Starting out” and Section “Texas ranges”, you would easily find whether there is something here under those headings. 
 
 However, if the difference is recurring often (like, for example, that you must write `true`  in Frege instead of `True` like in Haskell), it won’t be mentioned again after some time.
  
@@ -29,7 +29,11 @@ The only prerequisite for this is a Java7 (or higher) installation.
 You can check your java version like this:
 
     $ java -version
-    
+
+If you don't have java installed, download the latest [Java 8 JDK from Oracle](http://www.oracle.com/technetwork/java/javase/downloads/index.html). Or if you prefer, you can install the `openjdk-8-jdk` for your OS. For example, here is what would work on my box:
+
+    $ sudo apt-get install openjdk-8-jdk
+
 Here is how you install and run the Frege REPL:
  
 * Download the latest distribution from [the REPL download page]( https://github.com/Frege/frege-repl/releases).
@@ -149,10 +153,72 @@ Frege will instead tell you:
 
 In general, the error message will always come out different. No wonder, we have two different compilers, written by different people at different times. 
 
-## Baby's first functions
+## Baby's first functions (subject to review by Marimuthu)
 
 > Once inside GHCI, do `:l baby`. 
 
 In Frege, you must give the file name with extension. So, if you saved as `baby.hs`, type `:l baby.hs`. However, Frege source code files should have file extension `.fr`.
 
 Later on, when you load again the same file, you must give the `:reset` command before to avoid strange warnings, or even errors.
+
+If you're using the Online REPL, you won't be able to access files on your computer. However, you can load scripts from a URL! If you have a GitHub account, you can write [gists](https://gist.github.com/), and load them into the Online REPL. Try this
+
+    :load https://gist.githubusercontent.com/Ingo60/0687891988534f6875bf/raw/f44982c34bc9e0508b630208e5132ad7b91b9273/Welcome.fr
+
+***
+
+> `doubleSmallNumber n = if n < 100 then n else n*2`
+
+When you try this function in Frege with floating point numbers, you'll get an error message:
+
+    frege> doubleSmallNumber 76.7e-99
+    [ERROR: 8]: E <console>.fr:8: Int is not an instance of Real
+
+This is because in Frege, this function will only work for integers. If you want it to be polymorphic like in Haskell, you need to add this to your script:
+
+    doubleSmallNumber :: Num a => a -> a
+
+This is a type annotation, and it is usually written in the line before the function definition.
+If you don't want to do that, this is fine, as long as you restrict yourself to doubling small integers.
+
+Note that the REPL tells you the type of a function, when you define it. When you loaded the script (without type annotations), you may have noticed this output:
+
+    frege> :load double.fr
+    function doubleMe :: Num a => a -> a
+    function doubleSmallNumber :: Int -> Int
+
+This tells you that you can use `doubleMe` on any number, but `doubleSmallNumber` only on `Int` (which is the name for the primitive Java type `int`).
+    
+***
+
+> That apostrophe doesn't have any special meaning in Haskell's syntax. It's a valid character to use in a function name.
+
+    frege> conanO'Brien = "It's a-me, Conan O'Brien!" 
+    [ERROR: 9]: E <console>.fr:9: can't resolve `Brien`, did you mean `Bind` perhaps?
+
+
+In Frege, the apostrophe is only allowed at the end of a name. (This is how it is used in Haskell code most of the time.)
+
+***
+
+## An intro to lists
+
+> strings (which are lists)
+
+Not so in Frege. We'll come back to this in a minute.
+
+***
+
+> We can use the let keyword to define a name right in GHCI.
+
+Whereas in the Frege REPL, we simply write the definition without the **let**, just like we would in a script.
+
+***
+
+> Speaking of characters, strings are just lists of characters. "hello" is just syntactic sugar for ['h','e','l','l','o']. Because strings are lists, we can use list functions on them, which is really handy.
+
+This is one of the more fundamental differences between Frege and Haskell. The reason is that Java has its own, quite sophisticated and versatile string type, (i.e. `java.lang.String`). 
+
+
+
+(to be continued)
