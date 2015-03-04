@@ -270,14 +270,13 @@ In the following example, remember to omit the **let** or else it'll be a syntax
     
 
 ***
-
 > If we think of a list as a monster, here's what's what.
 
-`head` and `tail` do work on strings also. As with lists, applying them to empty strings is an error:
+Of the functions that are introduced in the rest of the section, the following do work on strings and lists alike: `head`, `tail`, `take`, `length`, `null`, `drop`. 
 
-    frege> head ""
-    frege.runtime.Undefined: Prelude.head: argument is empty
+***
 
+## Texas Ranges
 
 
 (to be continued)
