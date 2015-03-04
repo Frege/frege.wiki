@@ -217,7 +217,66 @@ Whereas in the Frege REPL, we simply write the definition without the **let**, j
 
 > Speaking of characters, strings are just lists of characters. "hello" is just syntactic sugar for ['h','e','l','l','o']. Because strings are lists, we can use list functions on them, which is really handy.
 
-This is one of the more fundamental differences between Frege and Haskell. The reason is that Java has its own, quite sophisticated and versatile string type, (i.e. `java.lang.String`). 
+This is one of the more fundamental differences between Frege and Haskell. The reason is that Java has its own, quite sophisticated and versatile string type, (i.e. `java.lang.String`).
+
+Despite of this, certain functions that work only on lists in Haskell **do work** on strings in Frege. In addition, there are functions that convert strings to lists and back, should this be needed. We'll introduce them here as the need arises. 
+
+***
+
+> `'A':" SMALL CAT"`
+
+    frege> 'A':" SMALL CAT"
+    [ERROR: 11]: E <console>.fr:11: type error in  expression " SMALL CAT"
+        type is   String
+        used as   [Char]
+
+From the first part of the expression `'A':` the Frege type checker infers that you want to put a character in front of a list, and since lists are homogenous, it must be a character list. But on the right hand side of the `:`, it found a string (the type is called `String`), and strings are not list of characters (denoted `[Char]`) in Frege, as explained above.
+
+There are two ways to fix this:
+
+    frege> "A" ++ " SMALL CAT"
+    A SMALL CAT
+
+since `++` is one of the operators that work on both strings and lists. The result is a string.
+Alternatively, we can turn the string into a list of charcters, and then put the `'A'` in front:
+
+    frege> 'A' : toList " SMALL CAT"
+    ['A',' ','S','M','A','L','L',' ','C','A','T']
+
+Here, the result is a list of characters.
+
+***
+
+> "Steve Buscemi" !! 6  
+
+    frege> "Steve Buscemi" !! 6  
+    [ERROR: 12]: E <console>.fr:12: type error in  expression "Steve Buscemi"
+        type is   String
+        used as   [t17088]
+
+This means so much as "`String` is not a list at all.", which is the case in Frege. You can convert the string using `toList` as before. But if you're a Java programmer, you'll be glad to hear that the `charAt` method of `java.lang.String` is supported in Frege (among many other string methods). That is, you can write:
+
+    frege> "Steve Buscemi".charAt 6  
+    'B'
+
+***
+
+> They can also contain lists that contain lists that contain lists 
+
+In the following example, remember to omit the **let** or else it'll be a syntax error:
+
+    frege> let b = [[1,2,3,4],[5,3,3,3],[1,2,2,3,4],[1,2,3]]
+    [ERROR: 12]: E <console>.fr:12: expected token "in", found '}'
+    
+
+***
+
+> If we think of a list as a monster, here's what's what.
+
+`head` and `tail` do work on strings also. As with lists, applying them to empty strings is an error:
+
+    frege> head ""
+    frege.runtime.Undefined: Prelude.head: argument is empty
 
 
 
