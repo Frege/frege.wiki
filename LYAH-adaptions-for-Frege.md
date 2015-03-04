@@ -72,7 +72,7 @@ The `-terminal jline` adds command history and command editing capabilities. Thi
 
 **The Fast Way: The Online REPL**
 
-An even faster way to dive in may be the [online version of the REPL](https://try.frege-lang.org). It's just one click away, and will be fine for the first exercises!
+An even faster way to dive in may be the [online version of the REPL](http://try.frege-lang.org). It's just one click away, and will be fine for the first exercises!
 
 # Chapter 2: Starting Out
 ## Ready, set, go!
