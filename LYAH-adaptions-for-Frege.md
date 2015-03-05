@@ -1,10 +1,10 @@
 This document is for those who want to learn Frege by going through 
 [Learn you a Haskell]( http://learnyouahaskell.com/chapters) while doing the exercises in Frege.
-It will help you to overcome obstacles that stem from differences between both languages and the tools used. As small as those differences are, they’re probably sufficient to confuse and discourage someone who is just starting.
+It will help you to deal with the small differences between both languages and the tools used. 
  
-Hence, for every example, explanation or exercise that doesn’t work the same way in Frege as described in LYAH, there will be some remarks here. Chapter and Section titles will be included for better orientation, as well as a short quote to establish the context for our comments. This is so that if you stumble upon some difficulty, say, in Chapter 2 “Starting out” and Section “Texas ranges”, you would easily find whether there is something here under those headings. 
+Whenever there is an example, explanation or exercise that doesn’t work the same way in Frege as described in LYAH, you will find some remarks here. Chapter and section titles are be included for better orientation, as well as a short quote to establish the context for our comments. This is so that if you stumble upon some difficulty, say, in Chapter 2 “Starting out” and Section “Texas ranges”, you would easily find whether there is something here under those headings. 
 
-However, if the difference is recurring often (like, for example, that you must write `true`  in Frege instead of `True` like in Haskell), it won’t be mentioned again after some time.
+For general differences (like, that you must write `true` in Frege instead of `True` like in Haskell), we only mention them once.
  
 Nobody is perfect, and so are the authors of this wiki page. If you miss something, find something inaccurate or not detailed enough, please let us know by [opening an issue in the Frege project](https://github.com/Frege/frege/issues).
  
@@ -13,11 +13,9 @@ This allows us to build upon his material, provided that the same license applie
  
 ### Why are there differences anyway?
  
-The objective in the devlopment of Frege was that it should be a practical language on the JVM platform while being as close to Haskell as possible. This means, among other things, that interoperability with Java and other JVM languages should be seamless. As important as Haskell compatibility is, it is simply not fully achievable for various reasons, at least not without making the language impractical in this respect. 
+The objective in the development of Frege was that it should be a _practical_ language on the Java platform while being as close to Haskell as possible. This means in particular, that interoperability with Java and other JVM languages should be fluent. 
 
-Adaption to the JVM platform is the key reason for various differences concerning basic types (Bool, String), low-level system functions, the module system and the foreign function interface, which is specialised on JVM languages.
- 
-Another reason is that one can do only so much. Look how many (and ingenious) people work on GHC! You simply can’t match this with a handful of hobbyists who develop Frege in their spare time. This is why Frege is more or less on par with Haskell 2010, but doesn't have many of the advanced features of GHC Haskell.
+Adaption to the JVM platform is the key reason for differences concerning basic types (Bool, String), low-level system functions, the module system and the foreign function interface, which is specialized for the JVM.
  
 But now let’s jump right into LYAH!
  
@@ -220,6 +218,8 @@ Whereas in the Frege REPL, we simply write the definition without the **let**, j
 This is one of the more fundamental differences between Frege and Haskell. The reason is that Java has its own, quite sophisticated and versatile string type, (i.e. `java.lang.String`).
 
 Despite of this, certain functions that work only on lists in Haskell **do work** on strings in Frege. In addition, there are functions that convert strings to lists and back, should this be needed. We'll introduce them here as the need arises. 
+
+If you are curious how the String type looks in Frege, you can use the REPL to tell you. Type `:help String` and browse from there. You could also directly go to [the String documentation](http://www.frege-lang.org/doc/frege/prelude/PreludeBase.html#String).
 
 ***
 
