@@ -275,5 +275,31 @@ Of the functions that are introduced in the rest of the section, the following d
 
 ## Texas Ranges
 
+> `['a'..'z']`
+
+This will result in
+
+    ['a','b','c','d','e','f','g','h','i','j','k','l','m','n','o','p','q','r','s','t'
+
+for the reasons explained before: A list of characters is nothing special in Frege, and it is not a string. Hence, it will be shown as what it is: a list of characters.
+
+You may ask why there is 
+
+    ,'u','v','w','x','y','z']
+
+missing in the output? It is because the Frege REPL prints only the first 80 characters of a list representation. This pays off if you enter an expression that results in an infinite list - trying to print that would result in a memory overflow and the death of the interpreter.
+
+Of course, we can pack a list of characters into a much more conscise string, if we want. Try
+
+    packed ['a' .. 'z']
+
+Here is another difference between the Frege REPL and `ghci`: When the REPL sees that the output is just a string, it just prints it, whereas `ghci` *show*s it. `show` is a function that is supposed to create a string that resembles a valid haskell expression which could be used to recreate the value. Sounds complicated? Try the following to see the difference:
+
+    "abc\ndef"
+
+versus
+
+    show "abc\ndef"
+
 
 (to be continued)
