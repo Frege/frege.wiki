@@ -306,8 +306,8 @@ versus
 
 Floating point numbers are not supported in ranges in Frege. You can create sequences with the `iterate` function, for example the sequence from LYAH:
 
-   frege> iterate (+0.2) 0.1
-   [0.1,0.30000000000000004,0.5,0.7,0.8999999999999999,1.0999999999999999,1.2999999
+    frege> iterate (+0.2) 0.1
+    [0.1,0.30000000000000004,0.5,0.7,0.8999999999999999,1.0999999999999999,1.2999999
 
 There is a difference in the second term `0.30000000000000004` that comes about because Haskell takes it  from the range expression, while the `iterate` function computes it. Unfortunately, `0.1+0.2` is `0.30000000000000004` on every computer that uses 64-bit IEEE conforming floating point values. Try it out in any language (but make sure the output is not rounded).
 
@@ -335,7 +335,7 @@ If you got 5 minutes, it should be instructive to try out the following two adap
 
 Bonus points if you - without trying any one of the two - can avoid the one that gives 
 
-   java.lang.OutOfMemoryError: GC overhead limit exceeded 
+    java.lang.OutOfMemoryError: GC overhead limit exceeded 
 
 
 
