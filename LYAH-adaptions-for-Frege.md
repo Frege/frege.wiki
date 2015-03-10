@@ -301,5 +301,43 @@ versus
 
     show "abc\ndef"
 
+***
+> Watch out when using floating point numbers in ranges! 
+
+Floating point numbers are not supported in ranges in Frege. You can create sequences with the `iterate` function, for example the sequence from LYAH:
+
+   frege> iterate (+0.2) 0.1
+   [0.1,0.30000000000000004,0.5,0.7,0.8999999999999999,1.0999999999999999,1.2999999
+
+There is a difference in the second term `0.30000000000000004` that comes about because Haskell takes it  from the range expression, while the `iterate` function computes it. Unfortunately, `0.1+0.2` is `0.30000000000000004` on every computer that uses 64-bit IEEE conforming floating point values. Try it out in any language (but make sure the output is not rounded).
+
+To get the exact same sequence as from the Haskell range, try
+
+    frege> iterate (+(0.3-0.1)) 0.1
+    [0.1,0.3,0.5,0.7,0.8999999999999999,1.0999999999999999,1.2999999999999998,1.4999
+
+***
+> `cycle`
+
+You should not be surprised anymore to get an error message when you do this:
+
+    frege> take 12 (cycle "LOL ")
+    [ERROR: 4]: E <console>.fr:4: type error in  expression "LOL "
+        type is   String
+        used as   [t17342]
+
+This reminds you again that `String` is not a list of anything `[t]`.
+
+If you got 5 minutes, it should be instructive to try out the following two adaptions:
+
+    frege> packed (take 12 (cycle "LOL ".toString))
+    frege> take 12 (packed (cycle "LOL ".toString))
+
+Bonus points if you - without trying any one of the two - can avoid the one that gives 
+
+   java.lang.OutOfMemoryError: GC overhead limit exceeded 
+
+
+
 
 (to be continued)
