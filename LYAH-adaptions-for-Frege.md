@@ -337,6 +337,19 @@ Bonus points if you - without trying any one of the two - can avoid the one that
 
     java.lang.OutOfMemoryError: GC overhead limit exceeded 
 
+## I'm a list comprehension
+
+> How about a list comprehension that combines a list of adjectives and a list of nouns
+
+Remember that we must not write `let` in front of the definitions. Also, you can copy and paste the (single-line) function definitions that are given in the examples right into the REPL. There is no need to write them in a file and load it.
+
+> removeNonUppercase
+
+Despite a string is not a list, we **can** use strings in list comprehensions on the right of an arrow! This is because list comprehensions in Frege work on anything that can be viewed as a list. It doesn't have to be a list.
+
+Note, however, that the result is printed as a list of characters, as before.
+
+ 
 
 
 
