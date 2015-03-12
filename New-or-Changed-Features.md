@@ -7,6 +7,16 @@ This page provides a quick overview of added or changed features and when they h
 Patches will be downloadable from the "Winter 2015" release.
 When severe bugs are fixed, the previous patch will usually be removed.
 
+### March 14 2015, Release 3.22.???
+
+* Fixed [Issue#125](https://github.com/Frege/frege/issues/125), where a **mutable native** type could be unified with a non **mutable native** one.
+
+* Fixed [Issue#126](https://github.com/Frege/frege/issues/126), where instance definitions couldn't handle aliases in the **where** clause of type definitions.
+
+* The `Byte` type is now fully supported, with instances for `Show`, `Eq`, `Ord`, `Enum`, `Bounded`, `Num` and `Integral`. All the instances treat `Byte` as *unsigned* quantities, much to the grieve of hardcore Java fans. However, there is a function `Byte.signed` that gets the signed value. (You would not believe how many Java programmers sincerely believe that bytes **are** signed, rather than that they are **interpreted** as signed. This is because they don't have a clue how 2s-complement representation works, and in discussions drivel something about allegedly existing "sign bits" ...)
+
+* There is support for JSON in module `Data.JSON`. It is possible to parse JSON strings to an internal format, convert such JSON values to Frege values and back, and showing JSON values, which again results in valid JSON text.
+
 ### February 7 2015, Release 3.22.367
 
   * Fixed [Issue#102](https://github.com/Frege/frege/issues/102), where the compiler didn't check the types of constructor fields rigidly enough.
