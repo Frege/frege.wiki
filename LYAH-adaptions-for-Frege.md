@@ -339,18 +339,68 @@ Bonus points if you - without trying any one of the two - can avoid the one that
 
 ## I'm a list comprehension
 
+
+***
 > How about a list comprehension that combines a list of adjectives and a list of nouns
 
 Remember that we must not write `let` in front of the definitions. Also, you can copy and paste the (single-line) function definitions that are given in the examples right into the REPL. There is no need to write them in a file and load it.
 
+***
 > removeNonUppercase
 
 Despite a string is not a list, we **can** use strings in list comprehensions on the right of an arrow! This is because list comprehensions in Frege work on anything that can be viewed as a list. It doesn't have to be a list.
 
 Note, however, that the result is printed as a list of characters, as before.
 
- 
+## Tuples
 
+# Types and Typeclasses 
 
+## Believe the type
+
+> From here on, we'll give all the functions that we make type declarations.
+
+There are two ways to do this in the Frege REPL. The first is to use *paste mode* 
+
+    frege> :{
+    frege> addThree :: Int -> Int -> Int -> Int  
+    frege> addThree x y z = x + y + z  
+    frege> :}
+
+This mode is so called because you can paste from the clipboard once you entered the opening brace. When you're done pasting and typing, enter the closing brace.
+
+The other alternative is to enter the function definition **first**, and only then the type declaration:
+
+    frege> addThree x y z = x + y + z
+    function addThree :: Num a => a -> a -> a -> a
+    frege> addThree :: Int -> Int -> Int -> Int
+
+This could be a bit confusing, however, because as soon as you enter the function definition, the interpreter will tell you what it thinks the type should be.
+
+***
+> The `[Char]` type is synonymous with `String` 
+
+As explained before, this is not the case in Frege. You can give the `removeNonUppercase` function the type
+
+    removeNonUppercase :: String -> [Char]
+
+but not:
+
+    removeNonUppercase :: String -> String
+
+because the list comprehension always produces lists. 
+
+***
+> `circumference r = 2 * pi * r`
+
+It is possible in earlier Frege versions that you get the error:
+
+    [ERROR: 14]: E <console>.fr:14: can't resolve `pi`, did you mean `$!` perhaps?
+
+To fix this, enter
+
+    frege> import Prelude.Floating
+
+and re-enter the definition.
 
 (to be continued)
