@@ -354,6 +354,8 @@ Note, however, that the result is printed as a list of characters, as before.
 
 ## Tuples
 
+No comments.
+
 # Types and Typeclasses 
 
 ## Believe the type
@@ -402,5 +404,65 @@ To fix this, enter
     frege> import Prelude.Floating
 
 and re-enter the definition.
+
+## Type variables
+***
+> `:t head` 
+
+Unfortunately, `head` makes for a bad example in Frege, because it is one of those list functions that also work on `String`s, and therefore have a type that is a bit more general than in Haskell. So for the moment, don't get confused by the output of the *Frege REPL*, use another function like
+
+    `:t reverse`
+
+and try to understand the explanation in LYAH.
+
+***
+
+> The type declaration of `head` states that it takes a list of any type and returns one element of that type.
+
+And the type declaration of `reverse` states that it takes a list of any type and returns a list of that (same) type.
+
+## Typeclasses 101
+***
+> `Read`
+
+The typeclass `Read` is currently not implemented in Frege.
+
+***
+> `Bounded` members have an upper and a lower bound.
+
+For the examples to work, please enclose them in parentheses:
+
+    (maxBound :: Char)
+
+otherwise the *Frege REPL* thinks that this is a type definition, and complains that it already has one.
+
+***
+> It appears that whole numbers are also polymorphic constants.
+
+Whereas in Frege, the example just tells you it is `Int`. So, Frege numeric literals are *not* polymorphic, unless you explicitly request it with a type annotation. Remember the function `doubleSmallNumber`? It used to work on `Int` only, because of the `Int` constants in the code. However, we could make it work on any number type by giving the type signature
+
+    doubleSmallNumber :: Num a => a -> a
+
+This is also the reason why the examples in the subsequent box actually do work in Frege. If you give a type annotation, the compiler will do its best to make you happy, hence in
+
+    20 :: Double
+
+it simply interprets the `20` as floating point quantity with double precision. Even the following is possible:
+
+    (5+3) :: Double
+
+From the definition of `(+)`, the compiler knows that if the sum is of type `Double`, then the summands must both be of type `Double`, and since both summands are literals, it is as if you had written
+
+    (5::Double) + (3::Double)
+
+Note that this no type-casting, as we know it from other languages! This works only for literals. You can't actually *change* the type something has. For a proof, try this:
+
+    notso :: Int -> Double; notso i = i :: Double
+
+Here, the compiler knows from the type declaration that `i` will have type `Int`. And you can't change this with a (conflicting) type definition. (There exist, however, functions that convert an `Int` value to a `Double` value, but that does not change the type of the `Int` value.)
+
+
+***
+
 
 (to be continued)
