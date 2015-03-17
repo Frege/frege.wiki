@@ -461,8 +461,55 @@ Note that this no type-casting, as we know it from other languages! This works o
 
 Here, the compiler knows from the type declaration that `i` will have type `Int`. And you can't change this with a (conflicting) type definition. (There exist, however, functions that convert an `Int` value to a `Double` value, but that does not change the type of the `Int` value.)
 
+# Syntax in Functions
+
+In order to try out the multi line function definitions that follow in this chapter, remember the "paste mode" of the REPL if you don't want to edit and load scripts from files.
+
+## Pattern matching
+
+> Pattern matching can also fail.
+
+The Frege compiler and REPL will always warn you when there is the possibility that a set of patterns doesn't match all possible values, and will try to come up with an example that would **not** match:
+
+    frege> :{
+    frege> charName 'a' = "Albert"  
+    frege> charName 'b' = "Broseph"  
+    frege> charName 'c' = "Cecil"  
+    frege> :}
+
+    function charName :: Char -> String
+    [WARNING: 20]: W <console>.fr:20: pattern match is not exhaustive, consider adding a case for '!'
 
 ***
 
+> There's also a thing called as patterns.
+
+Too bad the following example doesn't work at all, because Strings can't be pattern matched against list patterns. Only lists can be matched against list patterns.
+
+But please try the following as substitute, there is an important lesson to learn:
+
+    capital' :: [Char] -> String
+    capital' [] = "empty string"
+    capital' all@(x:xs) = "The first letter of " ++ packed all ++ " is " ++ show x
+
+This results in an error (although the message is not really instructive, sorry ...). The reason for the error is that in Frege definitions, **any pattern that is more complex than a variable name, a literal or a record construction must be written in parentheses**. This way, the syntax left of the equal sign is exactly the same as in an expressions right from an equal sign! This is the only thing to remember. 
+
+From the previous chapter, you should know enough about Haskell expression syntax that you can see that `capital'` can never be called like this:
+
+    capital' v @ (x:xs)
+
+because this is syntactically the same as, for example
+
+    sin v / (x-y)
+
+which might be a valid expression, but not an application of `sin`, but of `/`. For the same reason, the example before is not an application of `capital'`, but of `@` (whatever `@` is, but for sure some operator). But to find out what exactly will be defined, the compiler needs to find the symbol that is syntactically applied. This symbol is the one that is defined, and the rest are patterns. (We will later understand it better when we learn about pattern bindings.)
+
+For now, we simply put the `v@` inside the parentheses:
+
+    capital' (v@x:xs) = ....
+
+Now it is clear that `capital'` is a function of 1 argument! We read this like "`capital'` applied to  `v` (which, in turn, is a list with head `x` and tail `xs`) is defined as ..."
+
+The precedence of the (pseudo) operator `@` is choosen so that it is lower than the precedence of any other operator that may occur in a pattern, so extra parentheses around `x:xs` are not needed here.
 
 (to be continued)
