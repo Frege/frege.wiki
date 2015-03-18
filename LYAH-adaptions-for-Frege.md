@@ -411,7 +411,7 @@ and re-enter the definition.
 
 Unfortunately, `head` makes for a bad example in Frege, because it is one of those list functions that also work on `String`s, and therefore have a type that is a bit more general than in Haskell. So for the moment, don't get confused by the output of the *Frege REPL*, use another function like
 
-    `:t reverse`
+    :t reverse
 
 and try to understand the explanation in LYAH.
 
@@ -492,7 +492,7 @@ But please try the following as substitute, there is an important lesson to lear
     capital' [] = "empty string"
     capital' all@(x:xs) = "The first letter of " ++ packed all ++ " is " ++ show x
 
-This results in an error (although the message is not really instructive, sorry ...). The reason for the error is that in Frege definitions, **any pattern that is more complex than a variable name, a literal or a record construction must be written in parentheses**. This way, the syntax left of the equal sign is exactly the same as in an expressions right from an equal sign! This is the only thing to remember. 
+This results in an error (although the message is not really instructive, sorry ...). The reason for the error is that in Frege definitions, **any pattern which resembles an argument to a function or constructor which is more complex than a variable name, a literal or a record construction must be written in parentheses**. This way, the syntax left of the equal sign is exactly the same as in an expressions right from an equal sign! This is the only thing to remember. 
 
 From the previous chapter, you should know enough about Haskell expression syntax that you can see that `capital'` can never be called like this:
 
@@ -511,5 +511,24 @@ For now, we simply put the `v@` inside the parentheses:
 Now it is clear that `capital'` is a function of 1 argument! We read this like "`capital'` applied to  `v` (which, in turn, is a list with head `x` and tail `xs`) is defined as ..."
 
 The precedence of the (pseudo) operator `@` is choosen so that it is lower than the precedence of any other operator that may occur in a pattern, so extra parentheses around `x:xs` are not needed here.
+
+## Guards, guards!
+
+> `bmiTell :: (RealFloat a) => a -> String`
+
+The numeric classes are a bit different, apart form `Num` and `Integral`. You can use just `Real` instead of `RealFloat`, or skip the type annotation to get a function `Double -> String`.
+
+## Let it be
+
+> `calcBmis xs = [bmi | (w, h) <- xs, let bmi = w / h ^ 2]`
+
+Here, the Frege Syntax is slightly different. Use one of the following:
+
+    calcBmis xs = [bmi | (w, h) <- xs, bmi = w / h ^ 2]  -- just leave out let!
+    calcBmis xs = [bmi | (w, h) <- xs, let {bmi = w / h ^ 2}]  -- enclose let defs in {}
+
+## Case expressions  
+
+(no comments)
 
 (to be continued)
