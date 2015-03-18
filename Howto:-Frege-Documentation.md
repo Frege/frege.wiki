@@ -94,9 +94,11 @@ so they will be there even if the user does not have the source code!
 
 Say you have compiled a module foo.bar.Baz and you want to generate the documentation. 
 
-    java -cp frege.jar frege.tools.Doc -d doc -fp . foo.bar.Baz
+    java -cp frege.jar frege.tools.Doc -d doc foo.bar.Baz
 
-This will create a file `doc/foo/bar/Baz.html` with useful information derived from the class file. Make sure to specify the correct class path with `-fp`. 
+This will create a file `doc/foo/bar/Baz.html` with useful information derived from the class file. 
+
+Please use `-help` to see all options and their meaning, especially how to generate the documentation not only per module but for all modules in a directory tree or in a jar file.
 
 Even if you have no documentation comments, the documentation will still include all classes, instances, data types and top level functions, along with their types and may serve as quick overview.
 
