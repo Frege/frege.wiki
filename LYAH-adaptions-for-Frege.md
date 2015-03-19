@@ -525,10 +525,29 @@ The numeric classes are a bit different, apart form `Num` and `Integral`. You ca
 Here, the Frege Syntax is slightly different. Use one of the following:
 
     calcBmis xs = [bmi | (w, h) <- xs, bmi = w / h ^ 2]  -- just leave out let!
+
     calcBmis xs = [bmi | (w, h) <- xs, let {bmi = w / h ^ 2}]  -- enclose let defs in {}
+
+    :{
+    calcBmis xs = [bmi | (w, h) <- xs, 
+                         let bmi = w / h ^ 2
+                  ]  -- braces are inserted automatically
+    :}
 
 ## Case expressions  
 
 (no comments)
+
+# Recursion
+
+## A few more recurisve functions
+
+> `Num` is not a subclass of `Ord`
+
+It is in Frege, which makes the `Ord` constraint obsolete when you already have a `Num` constraint on the same type variable. However, the *Frege REPL* doesn't care if you enter superfluous constraints, so the examples should work.
+
+***
+
+
 
 (to be continued)
