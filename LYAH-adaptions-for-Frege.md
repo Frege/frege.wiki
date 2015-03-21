@@ -540,7 +540,7 @@ Here, the Frege Syntax is slightly different. Use one of the following:
 
 # Recursion
 
-## A few more recurisve functions
+## A few more recursive functions
 
 > `Num` is not a subclass of `Ord`
 
