@@ -51,6 +51,15 @@ The build will take a while and consists of the following main steps:
 
 (It is normal when the CPU utilization goes to 100% for a while even if you have many cores - the compiler will compile a bunch of source files in parallel.)
 
+> **Please Note**: Sometimes the internal java compiler throws the follwoing exception:
+
+    An exception has occurred in the compiler (1.8.0_40-internal). Please file a bug at the Java Developer Connection (http://java.sun.com/webapps/bugreport)  after checking the Bug Parade for duplicates. Include your program and the following diagnostic in your report.  Thank you.
+    java.lang.IllegalArgumentException 
+        at java.nio.Buffer.position(Buffer.java:244)
+        at com.sun.tools.javac.util.BaseFileManager.makeByteBuffer(BaseFileManager.java:306)
+
+> In that case, the build fails, of course. Usually, one can fix it by just repeating the `make`. I have filed a bug report in early March 2015, but guess what happened since then ... nothing. If you have a fix for this, please let us know!
+
 The result will be a bunch of class files below the `build` directory.
 You can now run the compiler with
 
