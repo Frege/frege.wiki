@@ -546,8 +546,30 @@ Here, the Frege Syntax is slightly different. Use one of the following:
 
 It is in Frege, which makes the `Ord` constraint obsolete when you already have a `Num` constraint on the same type variable. However, the *Frege REPL* doesn't care if you enter superfluous constraints, so the examples should work.
 
-***
+# Higher order functions
 
+## Curried functions
 
+> `compareWithHundred :: (Num a, Ord a) => a -> Ordering`
+
+In these examples, it is imporrtant to give the type declarations, otherwise Frege would infer a much simpler type because of the `Int` literal. Please try it out!
+
+## Lambdas
+
+> Like normal functions, lambdas can take any number of parameters
+
+Small syntactic difference:  in Frege, you need to write a backslash before every argument. That is, instead of 
+
+    \a b -> (a * 30 + 3) / b
+
+you write
+
+    \a \b -> (a * 30 + 3) / b
+
+or, if you want:
+
+    \a -> \b -> (a * 30 + 3) / b
+
+This latter notation nicely corresponds with the function type syntax.
 
 (to be continued)
