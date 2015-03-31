@@ -572,4 +572,47 @@ or, if you want:
 
 This latter notation nicely corresponds with the function type syntax.
 
+## Only folds and horses
+
+> foldl
+
+Because `foldl` is lazy in the accumulator, its use is discouraged in Frege. An alternative function that is even faster is `fold` (Haskell knows the same as `foldl'` which is an alias for `fold` in Frege.)
+
+To see the difference, try the following in the interpreter:
+
+    foldl (+) 0 [1..100000] :: Long
+    fold  (+) 0 [1..100000] :: Long
+
+***
+
+> sqrtSums
+
+This is a good time to recall that you need to import `Prelude.Math` to get functions like `sqrt`. Moreover, `sqrt` works on floating point numbers only. Finally, sequences of floating point numbers cannot be produced with `[1..]`. I suggest instead:
+
+    sqrtSums = length (takeWhile (<1000) (scanl1 (+) (map sqrt (iterate (+1) 1.0)))) + 1
+
+## Function composition
+
+Make sure to embed the function composition operator within spaces or parentheses on both sides!
+The following will be ok:
+
+    (.)
+    (. f)
+    (g .)
+    f . g
+
+while you'll get strange messages for
+
+    f. g
+    f.g
+    f .g
+
+This is because the dot is also used for other purposes like record selection. You can use `(•)` as an alternative, that is
+
+    f•g
+
+will be fine.
+
+
+
 (to be continued)
