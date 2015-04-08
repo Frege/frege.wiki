@@ -7,13 +7,23 @@ This page provides a quick overview of added or changed features and when they h
 Patches will be downloadable from the "Winter 2015" release.
 When severe bugs are fixed, the previous patch will usually be removed.
 
-### March 14 2015, Release 3.22.???
+### April 8, 2015, Release 3.22.???
+
+* Module `Data.HashMap` provides a well documented hash map implementation based on hash mapped array tries.
+
+* Module `frege.prelude.Floating` is gone. The `Floating` class moved to `frege.prelude.Math` and supports all functions from `java.lang.Math` which itself is replicated in `frege.java.lang.Math`, but
+note that the functions there are overloaded and thus unpleasant to use. Therefore, if you need to do number crunching with floating point numbers, just import `Prelude.Math` and you're ready to go.
+
+* Fixed [Issue#192](https://github.com/Frege/frege/issues/192). It is now an error to write a type like
+`Mutable s BufferedReader` when `BufferedReader` is declared `mutable native`.
+
+* A new definition syntax makes it possible to let the class generated for the module extend some other class and implement some instances. In addition, arbitrary java code can be supplied verbatim. See (also here)[https://github.com/Frege/frege/issues/20].
 
 * Fixed [Issue#125](https://github.com/Frege/frege/issues/125), where a **mutable native** type could be unified with a non **mutable native** one.
 
 * Fixed [Issue#126](https://github.com/Frege/frege/issues/126), where instance definitions couldn't handle aliases in the **where** clause of type definitions.
 
-* The `Byte` type is now fully supported, with instances for `Show`, `Eq`, `Ord`, `Enum`, `Bounded`, `Num` and `Integral`. All the instances treat `Byte` as *unsigned* quantities, much to the grieve of hardcore Java fans. However, there is a function `Byte.signed` that gets the signed value. (You would not believe how many Java programmers sincerely believe that bytes **are** signed, rather than that they are **interpreted** as signed. This is because they don't have a clue how 2s-complement representation works, and in discussions drivel something about allegedly existing "sign bits" ...)
+* The `Byte` and 'Short' types are now fully supported, with instances for `Show`, `Eq`, `Ord`, `Enum`, `Bounded`, `Num` and `Integral`. All the instances treat them as *unsigned* quantities, much to the grieve of hardcore Java fans. However, there are functions `Byte.signed` and `Short.signed` that get the signed value. (You would not believe how many Java programmers sincerely believe that bytes and short integers **are** signed, rather than that they are **interpreted** as signed. This is because they don't have a clue how 2s-complement representation works, and in discussions drivel something about allegedly existing "sign bits" ...)
 
 * There is support for JSON in module `Data.JSON`. It is possible to parse JSON strings to an internal format, convert such JSON values to Frege values and back, and showing JSON values, which again results in valid JSON text.
 
