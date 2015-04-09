@@ -7,7 +7,7 @@ This page provides a quick overview of added or changed features and when they h
 Patches will be downloadable from the "Winter 2015" release.
 When severe bugs are fixed, the previous patch will usually be removed.
 
-### April 8, 2015, Release 3.22.???
+### April 8, 2015, Release 3.22.524
 
 * Module `Data.HashMap` provides a well documented hash map implementation based on hash mapped array tries.
 
