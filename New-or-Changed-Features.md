@@ -17,7 +17,7 @@ note that the functions there are overloaded and thus unpleasant to use. Therefo
 * Fixed [Issue#192](https://github.com/Frege/frege/issues/192). It is now an error to write a type like
 `Mutable s BufferedReader` when `BufferedReader` is declared `mutable native`.
 
-* A new definition syntax makes it possible to let the class generated for the module extend some other class and implement some instances. In addition, arbitrary java code can be supplied verbatim. See [https://github.com/Frege/frege/issues/20](also here).
+* A new definition syntax makes it possible to let the class generated for the module extend some other class and implement some instances. In addition, arbitrary java code can be supplied verbatim. See [also here](https://github.com/Frege/frege/issues/20).
 
 * Fixed [Issue#125](https://github.com/Frege/frege/issues/125), where a **mutable native** type could be unified with a non **mutable native** one.
 
