@@ -26,13 +26,18 @@ The given _ITEMs_ are processed in the order given in the following way:
 2. if it is a directory, all frege source files found below it are compiled. The order of processing of individual files is undefined.
 3. if it is a module name, the corresponding source file is looked up in the source path and gets compiled.
 
+As of 3.22.524, it is assumed that no dependencies exist between the source files, so they will all be compiled in parallel.
+
 ## Make Mode
 
-In make mode, all source files given on the command line or found in directories given on the command line are first parsed to find out the module name and the dependencies. Likewise, if a module name is given, its corresponding source file is looked up in the source path and gets parsed. The result is an initial set of modules that will get (re)compiled unless they are up to date. This set gets subsequently
-extended by the modules that are found as dependencies during parsing. The dependencies are also parsed
-if there is a corresponding source file in order to find even more dependencies transitivly.
+In make mode, all source files given on the command line or found in directories given on the command line are first parsed to find out the module name and their dependencies. Likewise, if a module name is given, its corresponding source file is looked up in the source path and gets parsed. 
 
-The handling of modules required to get build on the command line and dependend modules differs insofar, as for the latter it is ok when there is no source file present in the sourcepath. If a class file can be loaded, it is assumed that it is a library module which is up to date and does not need a rebuild.
+The result of this dependency analysis is an initial set of modules that will get (re)compiled unless they are up to date. This set gets subsequently extended by the modules that are found as dependencies during parsing. The dependencies are also parsed in turn if there is a corresponding source file, in order to find even more dependencies transitivly. Which are, of course, parsed to get still more dependencies ...
+
+The handling of modules specified on the command line and modules found during dependency analysis differs insofar as for the latter it is ok when there is no source file present in the sourcepath. If a corresponding class file can be found, it is assumed that it is a library module which is up to date and does not need a rebuild.
+
+The results of parsing the source files are kept until it is time to compile the corresponding modules, 
+and then the compilation process is simply continued based on the previously obtained results. Hence, the overhead of the dependency analysis is minimized.
 
 A module will be recompiled in the following cases:
 
@@ -67,6 +72,7 @@ Make mode employs concurrency whenever possible. Parsing of source files can be 
   - `-O`  optimize generated code even more. Implies `-inline`
   - `-make` operate in make mode
   - `-j` don't compile generated java files
+  - `-target x.y` compile code for Java version _x.y_, the default being the version of the JVM the compiler is running in. This will also pass `-nowarn -source x.y -target x.y` to the java compiler, unless _x.y_ is the current version.
    
 ## Diagnostics
 
