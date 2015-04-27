@@ -633,21 +633,21 @@ In Frege, the syntax for imports is the same in scripts and the REPL.
 
 The syntax in Frege is 
 
-    import Data.Map ()
+    import Data.TreeMap ()
 
 In fact, it is the same synatx as with the selective import before, just that we don't select anything.
 
-Another important difference: In Frege, an import creates a namespace for the imported module. The name of the namespace is by default the last component of the module name, here `Map`. No matter what syntax you used for import, you can access all names exported by the module by prepending the namespace name and a dot. The dot must follow the namespace name without a space!
+Another important difference: In Frege, an import creates a namespace for the imported module. The name of the namespace is by default the last component of the module name, here `TreeMap`. No matter what syntax you used for import, you can access all names exported by the module by prepending the namespace name and a dot. The dot must follow the namespace name without a space!
 
 > import qualified Data.Map as M
 
 We can do the same in Frege with
 
-    import Data.Map as M()
+    import Data.TreeMap as M()
 
 In this case, the namespace for the module is `M`. This is most useful when the author of the module used a very long name, or if we want two modules whose last components have the same name by coincidence:
 
-    import my.tree.Map
+    import my.extraordinary.Map
     import my.hash.Map
 
 In this case, we **must** rename one of the namepsaces, as there may not be more than one module per namespace.
@@ -663,8 +663,10 @@ For Frege, use the [documentation site](http://www.frege-lang.org/doc/fregedoc.h
 
 > import the `on` function from `Data.Function`
 
-We don't have that module. The `on` function is contained in the Prelude, so no need to import it.
+We don't have the `Data.Function` module, but the `on` function is contained in the Prelude, so no need to import it.
 
-***
+## Data.Char
+
+
 
 (to be continued)
