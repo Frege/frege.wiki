@@ -667,6 +667,26 @@ We don't have the `Data.Function` module, but the `on` function is contained in 
 
 ## Data.Char
 
+This section is again full of applications of list functions to strings.
+Menawhile you must think that Frege is totally un-practical when one needs to explicitly convert strings to lists and back all the time!
+
+Arguably, code snippets that work on strings make for good tutorial examples. 
+But believe it or not, it is not that common in everyday programming.  
+To the contrary: Advanced Haskell users complain about the enormous storage requirements for character lists and the comparatively slow speed in string processing based on lists. This is why they prefer to use more compact string types like `Text.ByteString`, that have at least one thing in common with Frege strings: *they are not lists*.
+
+Here is how one of the examples could be translated to Frege:
+
+    -- Haskell
+    groupBy ((==) `on` isSpace) "hey guys its me"
+
+    -- Frege
+    map packed $ groupBy ((==) `on` isSpace) "hey guys its me".toList
+
+***
+
+> generalCategory
+
+The names of the general categories differ a bit and resemble the names of the category constants in Java. For example, you get `MATH_SYMBOL` instead of `MathSymbol`.
 
 
 (to be continued)
