@@ -1,7 +1,8 @@
 ## Upcoming
 
-
 ## Historic
+* April 21st 2015, Dierk König at [JAX 2015](http://jax.de/2015/), Mainz, [Frege Session](https://jax.de/2015/sessions/frege-ein-haskell-fuer-die-jvm) 
+  * [slides](https://speakerdeck.com/dierk/frege-a-haskell-for-the-jvm)
 * Sep 2014, Dierk König at [JavaOne 2014](https://oracleus.activeevents.com/2014/connect/search.ww?eventRef=javaone#loadSearch-event=null&searchPhrase=Frege&searchType=session&tc=0&sortBy=&p=&i(10009)=10111) Frege: Purely Functional Programming on the JVM [CON2271]
   *  [slides](http://de.slideshare.net/Mittie/frege-purely-functional-programming-on-the-jvm)
   *  [video](https://www.parleys.com/speaker/543ba19ce4b0b7aa2228f109)
