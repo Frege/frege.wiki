@@ -30,11 +30,10 @@ Frege maven plugin:
 * https://github.com/talios/frege-maven-plugin
 
 Frege gradle plugin:
-* https://github.com/galderz/gradle-frege-plugin
+* https://github.com/Frege/frege-gradle-plugin
 
 Frege-Unit:
 * https://github.com/melrief/FrUnit
 
 Online course functional programming by Eric Meijer with labs in Frege:
 * https://courses.edx.org/courses/DelftX/FP101x/
-
