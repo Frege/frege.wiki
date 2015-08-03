@@ -16,16 +16,15 @@ Here are the steps to follow, based on the "Re-Compiling the Compiler" section o
 
   1. Using JDK7 under UNIX, compile the compiler with:
     
-        make frege.mk    
-        make -f frege.mk runtime fregec.jar
+        make runtime fregec.jar
 
   2. Make the compiler for JDK-6:
     
-        make -f frege.mk fregec6.jar
+        make fregec6.jar
 
 The compiler built that way can be run with JDK-6 or JDK-7 with the following command:
 
-    java -Dfrege.javac="javac -source 1.6 -target 1.6" -jar fregec6.jar
+    java -Dfrege.javac="javac" -jar fregec6.jar -target 1.6
 
 However, to avoid compilation errors, `javac` must still be a Java7 compiler!
 Whatever you compile this way will be good for JRE-6, and can be run with:
