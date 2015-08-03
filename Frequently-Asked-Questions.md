@@ -68,3 +68,29 @@ Yes, it is possible. But you must set the `Prefix` option in the Frege preferenc
 If you don't set the prefix, the builder will get severely confused. For example, it may recompile the whole thing on every change, because he thinks that the compiled classes are too old. Or it may think it is not necessary to compile something at all. Or modules get imported from the JAR, instead of from your `bin` directory.
 
 OTOH, it seems that Eclipse will not like the `bin/myfrege` directory and removes it from time to time (on restarts, for example). This will then cause a full build, because the Frege builder sees that nothing is there.
+
+## Why does the Frege compiler generate Java code? All other JVM languages generate byte code directly!
+
+This is a consequence of the way the native interface works. Consider this, for example:
+
+    data Bar = pure native com.foo.Bar where
+        pure native new :: Int -> Bar
+        pure native another :: Bar -> String -> Maybe Bar
+
+This tells the compiler, among other things, that a Frege expression like
+
+    Bar.another (Bar.new 42) "foo"
+
+can be compiled to a Java expression
+
+    new com.foo.Bar(42).another("foo")
+
+and that this well typed expression yields a `Bar` or `null`. 
+
+Note that Frege code generation does not need to know whether `com.foo.Bar` exists, nor does it need to check the method signature of the constructors to find a matching one. Those boring tasks are left to the Java compiler.
+
+This is an all-or-nothing approach: even if we knew everything `javac` could ever know about `com.foo.Bar`, it would still not be enough information for the Frege compiler. For example, the fact that the method `another` could return `null` is not necessarily available from class files or JARs. Hence, instead of doing a half cooked job checking native declarations, they aren't checked at all. Rather, code is generated under the assumption that they are correct. If they aren't, you'll get error messages from the Java compiler.
+
+This has the additional advantage that Frege is (almost) decoupled of Java and could in principle generate code in any OO language. Only the code generation pass needs to know a small subset of Java at all, and this is merely knowledge about the syntactical representation of some concepts and idioms common to most imperative languages. So, maybe one day we can generate JavaScript, C# or whatnot with only small changes to the backend. While in the case that the backend would generate byte code, we would have to throw it away entirely and start from scratch.
+
+That being said, if *you* think that a JVM byte code backend would be somehow superior, just write one!
