@@ -25,12 +25,5 @@ The following properties that affect Frege can be passed to the java command wit
       <td>name of module that is imported automatically in non-prelude packages</td>
       <td>Compiler</td>
     </tr>    
-    <tr>
-      <td>frege.parallel</td>
-      <td>Bool</td>
-      <td>true</td>
-      <td>run Frege programs in a fork/join task</td>
-      <td>All programs</td>
-    </tr>
   </tbody>
 </table>
