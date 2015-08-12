@@ -174,4 +174,4 @@ As a suggestion, you could go through [LYAH](http://learnyouahaskell.com/chapter
 
 If, OTOH, you are fluent in Haskell, be sure to make yourself familiar with the "JVM ecosystem" as far as you need it and check out the [differences](https://github.com/Frege/frege/wiki/Differences-between-Frege-and-Haskell) between Frege and Haskell.
 
-In any case, feel welcome and we hope to hear from you in the chat room or the newsgroup, whose links you can find on the main page. Please don't hesitate to ask any questions!
+In any case, feel welcome and we hope to hear from you in the chat room or the newsgroup, whose [links](https://github.com/Frege/frege#links) you can find on the main page for the repository. Please don't hesitate to ask any questions!
