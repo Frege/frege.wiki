@@ -330,8 +330,8 @@ This reminds you again that `String` is not a list of anything `[t]`.
 
 If you got 5 minutes, it should be instructive to try out the following two adaptions:
 
-    frege> packed (take 12 (cycle "LOL ".toString))
-    frege> take 12 (packed (cycle "LOL ".toString))
+    frege> packed (take 12 (cycle "LOL ".toList))
+    frege> take 12 (packed (cycle "LOL ".toList))
 
 Bonus points if you - without trying any one of the two - can avoid the one that gives 
 
@@ -401,7 +401,7 @@ It is possible in earlier Frege versions that you get the error:
 
 To fix this, enter
 
-    frege> import Prelude.Floating
+    frege> import Prelude.Math
 
 and re-enter the definition.
 
