@@ -2,6 +2,25 @@
 
 This page provides a quick overview of added or changed features and when they have been introduced.
 
+## Summer 2015, Release 3.23.xxx where xxx >= 288
+
+### August 28, 2015
+
+  * Several issues fixed
+
+  * `Data.Map` is now `Data.TreeMap` (as opposed to `Data.HashMap`) and has API like Haskells `Data.Map`.
+
+  * It turned out in #165 that the runtime support for regular expression matching will not work with JDK9. Thus, drastic changes had to be made that may fail compilation for older programs. Please see the [doc](http://www.frege-lang.org/doc/frege/java/util/Regex.html). The most important changes are: 
+
+    1. `Matcher` doesn't exist anymore, use `MatchResult` instead. 
+    2. `replaceAll` and `replaceFirst` are now members of `String`. Here is an example of how to correct old code:
+
+            -- old
+            (´foo|bar´.matcher "foo or bar").replaceFirst "baz"
+
+            -- new
+            "foo or bar".replaceFirst ´foo|bar´ "baz"
+
 ## Winter 2015, Releases 3.22.xxx where xxx > 324
 
 Patches will be downloadable from the "Winter 2015" release.
