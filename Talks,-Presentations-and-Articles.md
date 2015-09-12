@@ -1,5 +1,5 @@
 ## Upcoming
-* [Frege Day at Canoo](http://www.canoo.com/blog/2015/06/30/frege-day-2015/) Sept. 11th 2015, Basel, Switzerland. Meet us all there!
+
 * [Berlin Expert Days](http://bed-con.org/2015/talks/Frege---konsequent-funktionale-Programmierung-auf-der-JVM) Sept. 17./18. 2015, Berlin, Germany.
 * [Frege Talk & Tutorial at JDD 2015](http://jdd.org.pl) Oct. 12./13. 2015, Krakow, Poland
 * Meet Frege friends at [all Frege events at JavaOne 2015, San Francisco](https://events.rainfocus.com/oow15/catalog/oracle.jsp?event=javaone&search=Frege&search.event=javaoneEvent). 
@@ -14,6 +14,7 @@
 * [OOP](http://www.oop-konferenz.de) Munich, 26.-30. Jan 2016 (more details to come)
 
 ## Historic
+* [Frege Day at Canoo](http://www.canoo.com/blog/2015/06/30/frege-day-2015/) Sept. 11th 2015, Basel, Switzerland. [video 1: parallelism](https://www.youtube.com/watch?v=S-4sYwGY3Sk) more to come...!
 * April 21st 2015, Dierk König at [JAX 2015](http://jax.de/2015/), Mainz, [Frege Session](https://jax.de/2015/sessions/frege-ein-haskell-fuer-die-jvm) 
   * [slides](https://speakerdeck.com/dierk/frege-a-haskell-for-the-jvm)
 * Sep 2014, Dierk König at [JavaOne 2014](https://oracleus.activeevents.com/2014/connect/search.ww?eventRef=javaone#loadSearch-event=null&searchPhrase=Frege&searchType=session&tc=0&sortBy=&p=&i(10009)=10111) Frege: Purely Functional Programming on the JVM [CON2271]
