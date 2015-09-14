@@ -16,6 +16,15 @@ _work in progress_
 
 ### Positioning of the language
 
+We are about to iron out the insubstantial [differences to Haskell](http://de.slideshare.net/Mittie/fregeday-roadmap-for-resolving-differences-between-haskell-and-frege-ingo-wechsung).
+
+However, some differences will remain since they are key to productivity on the Java platform and code
+that contains any JVM specifics will remain to be called "Frege" with the file extension `.fr`.
+
+We consider a "Haskell compatibility mode", enforced by the compiler, that compiles "vanilla" Haskell code to
+Java. Such code should also compile unmodified by any other Haskell-2010 compliant compiler. The Frege compiler 
+could recognize such code by the file extension `.hs`.
+
 ### Build systems
 
 There currently is support for maven, gradle, leinigen, sbt, bazel, and of course _make_ and IDE-specific setups.
