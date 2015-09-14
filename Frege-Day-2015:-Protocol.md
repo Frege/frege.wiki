@@ -36,9 +36,27 @@ _Open question: do we recommend one specific setup for greenfield projects?_
 
 ### Easy setup for new Frege projects
 
+The user experience for just trying some Frege code is already pretty well covered in the REPLs:
+* online REPL: no installation
+* command line REPL and FregeFX REPL: self-contained download, unzip, start.
+
+_Missing: 5-second setup to create a fresh Frege project._
+
 ### Easy publishing of libraries
 
+_Missing: the 5-second upload facility to a "blessed" repository._
+
 ### Overview of available artifacts, learning material, rising popularity
+
+Compiler and tools are in very good shape. Many Haskell books/videos/courses/trainings etc. are available that
+can directly be used with Frege. FregeGoodness is a dedicated book. 
+JavaMagazin (GER) article series is imminent. Lot's of conference coverage.
+1250+ github stars lift Frege into the top 10 of most popular Haskell projects and to the 0.02% top-rated
+Java projects.
+
+The popular edX FP101 MOOC supports Frege.
+
+_Missing: a "newcomer's guide" that leads through the existing material._
 
 ### Monthly developer meetup in Basel?
 
