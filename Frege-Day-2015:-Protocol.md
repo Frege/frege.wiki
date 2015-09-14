@@ -1,5 +1,3 @@
-_work in progress_
-
 # Frege Day 2015
 
 ## Link collection
