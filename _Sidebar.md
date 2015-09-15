@@ -1,5 +1,6 @@
 **Home**
 * [[Home]]
+* [Home]
 
 **News**
 * [[news]]
