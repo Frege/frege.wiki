@@ -7,8 +7,8 @@
 **Community**
 * [Frege Ecosystem](Related-Projects)
 * Frege Day 2015
- * [Protocol](Frege-Day-2015:-Protocol)
- * [Simon Peyton-Jones Transcript](Frege-Day-2015:-Simon-Peyton-Jones-transcript)
+ * [Protocol](Protocol-for-Frege-Day-2015)
+ * [Simon Peyton-Jones Transcript](Frege-Day-2015---Simon-Peyton-Jones-transcript)
 * [Talks, Presentations and Articles](Talks,-Presentations-and-Articles)
 
 **Documentation**
