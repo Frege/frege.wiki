@@ -18,7 +18,7 @@
  * [Calling Frege From Java](Calling-Frege-Code-from-Java)
  * [Calling Java From Frege](Calling-Java-code-from-Frege)
 * [Compiler Manpage](Compiler-Manpage)
-* [Source Code Doc](Howto:-Frege-Documentation)
+* [Source Code Doc](How-To-Document-Frege-Source)
 * [Contributing](Contributing-to-Frege)
 * [System Properties](System-Properties)
 * IDE
