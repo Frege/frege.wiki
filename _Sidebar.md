@@ -34,6 +34,7 @@
  * [Differences](Differences-between-Frege-and-Haskell)
  * [GHC Options vs Frege](GHC-Language-Options-vs.-Frege)
  * [Learn You A Haskell Adaptations](LYAH-adaptions-for-Frege)
+ * [Official Doc](https://www.haskell.org/documentation)
 
 **Downloads**
 * [Releases](https://github.com/Frege/frege/releases)
