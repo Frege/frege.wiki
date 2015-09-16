@@ -16,6 +16,7 @@
 **Documentation**
 * [Getting Started](Getting-Started)
 * [FAQ](Frequently-Asked-Questions)
+* [Language and API Reference]
 * Language Interoperability 
  * [Calling Frege From Java](Calling-Frege-Code-from-Java)
  * [Calling Java From Frege](Calling-Java-code-from-Frege)
