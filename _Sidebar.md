@@ -32,3 +32,4 @@
  * [Learn You A Haskell Adaptations](LYAH-adaptions-for-Frege)
 
 **Downloads**
+* [Releases](https://github.com/Frege/frege/releases)
