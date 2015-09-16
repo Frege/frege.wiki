@@ -21,8 +21,9 @@
 * [Source Code Doc](How-To-Document-Frege-Source)
 * [Contributing](Contributing-to-Frege)
 * [System Properties](System-Properties)
-* IDE
- * [Intellij Support](Using-Frege-in-Intellij-IDEA)
+* IDE Support
+ * [Eclipse](https://github.com/Frege/eclipse-plugin/wiki/fregIDE-Tutorial)
+ * [Intellij](Using-Frege-in-Intellij-IDEA)
 
 * Haskell
  * [Differences](Differences-between-Frege-and-Haskell)
