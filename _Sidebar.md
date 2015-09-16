@@ -12,6 +12,7 @@
  * [Simon Peyton-Jones Transcript](Simon-Peyton-Jones-transcript,-Frege-Day-2015)
 * [Talks](Talks)
 * [[Articles]]
+* [[Books]]
 
 **Documentation**
 * [Getting Started](Getting-Started)
