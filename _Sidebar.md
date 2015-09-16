@@ -13,6 +13,7 @@
 * [Talks](Talks)
 * [[Articles]]
 * [[Books]]
+* [[Courses]]
 
 **Documentation**
 * [Getting Started](Getting-Started)
