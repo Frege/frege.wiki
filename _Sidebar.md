@@ -5,7 +5,7 @@
 * [Releases](New-or-Changed-Features)
 
 **Community**
-* [Online Communities]
+* [[Online Communities]]
 * [Frege Ecosystem](Related-Projects)
 * Frege Day 2015
  * [Protocol](Protocol-for-Frege-Day-2015)
