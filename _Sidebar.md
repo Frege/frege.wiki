@@ -26,6 +26,7 @@
 * [Source Code Doc](How-To-Document-Frege-Source)
 * [Contributing](Contributing-to-Frege)
 * [System Properties](System-Properties)
+* [[License]]
 * IDE Support
  * [Eclipse](https://github.com/Frege/eclipse-plugin/wiki/fregIDE-Tutorial)
  * [Intellij](Using-Frege-in-Intellij-IDEA)
