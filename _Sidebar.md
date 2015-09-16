@@ -10,7 +10,7 @@
 * Frege Day 2015
  * [Protocol](Protocol-for-Frege-Day-2015)
  * [Simon Peyton-Jones Transcript](Simon-Peyton-Jones-transcript,-Frege-Day-2015)
-* [Talks, Presentations and Articles](Talks,-Presentations-and-Articles)
+* [Talks](Talks)
 
 **Documentation**
 * [Getting Started](Getting-Started)
