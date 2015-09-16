@@ -30,7 +30,6 @@
 * IDE Support
  * [Eclipse](https://github.com/Frege/eclipse-plugin/wiki/fregIDE-Tutorial)
  * [Intellij](Using-Frege-in-Intellij-IDEA)
-
 * Haskell
  * [Differences](Differences-between-Frege-and-Haskell)
  * [GHC Options vs Frege](GHC-Language-Options-vs.-Frege)
