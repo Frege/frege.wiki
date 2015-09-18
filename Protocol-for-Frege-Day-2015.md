@@ -1,5 +1,9 @@
 # Frege Day 2015
 
+## Review
+
+https://www.canoo.com/blog/2015/09/18/review-frege-day-2015/
+
 ## Link collection
 
 [Announcement, location](http://www.canoo.com/blog/2015/06/30/frege-day-2015/)
