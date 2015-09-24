@@ -15,6 +15,16 @@
 
 # TODO
 
+* Standard Prelude[^1]
+* Standard Libraries (Haskell 2010 libs)
+* Core libs
+* Platform libs
+* Extra libs (e.g. hackage)
+
+Document how much of the Haskell 2010 Libraries are implemented, what is to be done/different and what is not applicable, https://www.haskell.org/onlinereport/haskell2010/haskellpa2.html.
+
+GHC Core libraries (https://wiki.haskell.org/Library_submissions)
+
 Common Needs
 
 | Category | Comment | Notable Haskell libs |
@@ -39,7 +49,7 @@ Libs
 
 | Category | Comment | Notable Haskell Libs |
 |----------|---------|----------------------|
-| Foreign Language Integration | | |
+| Foreign Language Interface | | |
 | Compilers | Parsec libs in distro | parsec |
 | Server side | | warp/wai, scotty, spock, yesod |
 | Scripting | | shelly, turtle, cmdargs |
@@ -69,3 +79,6 @@ Libs
 * https://wiki.haskell.org/Applications_and_libraries
 * https://www.haskell.org/onlinereport/haskell2010/haskellpa2.html
 * https://wiki.haskell.org/Library_submissions
+
+# Footnotes
+[^1] https://wiki.haskell.org/Library_submissions
