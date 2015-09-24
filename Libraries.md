@@ -15,14 +15,22 @@
 
 # Haskell Libraries
 
-Haskell contains several library types:
+Haskell contains several libraries:
 * [Standard Prelude](https://hackage.haskell.org/package/base-4.8.1.0/docs/Prelude.html) also see the [Haskell 2010 Report](https://www.haskell.org/onlinereport/haskell2010/haskellch9.html#x16-1710009)
 * [Standard Libraries](https://www.haskell.org/onlinereport/haskell2010/haskellpa2.html#x20-192000II) (Haskell 2010)
-* [Core libs](https://wiki.haskell.org/Library_submissions)
-* [Platform libs](https://www.haskell.org/platform/contents.html#packages-and-documentation)
-* Extra libs (see [Hackage](http://hackage.haskell.org/packages/))
+* [Core Libraries](https://wiki.haskell.org/Library_submissions)
+* [Platform Libraries](https://www.haskell.org/platform/contents.html#packages-and-documentation)
+* Extra libraries (see [Hackage](http://hackage.haskell.org/packages/))
+
+TODO: document the state of each library above.
+
+# Top 10 
+
+TODO: Document the 10 most important libraries to be addressed.
 
 # Common Libraries
+
+These libraries will be needed in various application domains.  TODO: Document in which lib they should belong to.
 
 | Category | Comment | Notable Haskell libs |
 |----------|---------|----------------------|
