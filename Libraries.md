@@ -15,7 +15,7 @@
 
 # TODO
 
-* Standard Prelude[^1]
+* Standard Prelude[1]
 * Standard Libraries (Haskell 2010 libs)
 * Core libs
 * Platform libs
@@ -81,4 +81,4 @@ Libs
 * https://wiki.haskell.org/Library_submissions
 
 # Footnotes
-[^1]:https://wiki.haskell.org/Library_submissions
+[1]:https://wiki.haskell.org/Library_submissions
