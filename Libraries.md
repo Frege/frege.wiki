@@ -16,6 +16,7 @@
 # TODO
 
 | Category | Comment |
+|----------|---------|
 | Foreign Language Integration | |
 | Database | |
 
