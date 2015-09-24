@@ -14,3 +14,18 @@
 * FregeFX
 
 # TODO
+
+| Category | Comment |
+| Foreign Language Integration | |
+| Database | |
+
+* Integration
+* Security
+* 
+# Categories
+
+
+
+# References
+
+https://wiki.haskell.org/Enterprise_Haskell
