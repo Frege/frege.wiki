@@ -13,9 +13,10 @@
 # Available elsewhere
 * FregeFX
 
-# TODO
 
-* Standard Prelude[#1]
+# Haskell Libraries
+
+* [Standard Prelude](https://hackage.haskell.org/package/base-4.8.1.0/docs/Prelude.html)
 * Standard Libraries (Haskell 2010 libs)
 * Core libs
 * Platform libs
