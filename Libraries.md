@@ -16,11 +16,11 @@
 
 # Haskell Libraries
 
-* [Standard Prelude](https://hackage.haskell.org/package/base-4.8.1.0/docs/Prelude.html)
-* Standard Libraries (Haskell 2010 libs)
-* Core libs
-* Platform libs
-* Extra libs (e.g. hackage)
+* [Standard Prelude](https://hackage.haskell.org/package/base-4.8.1.0/docs/Prelude.html) also see the [Haskell 2010 Report](https://www.haskell.org/onlinereport/haskell2010/haskellch9.html#x16-1710009)
+* [Standard Libraries](https://www.haskell.org/onlinereport/haskell2010/haskellpa2.html#x20-192000II) (Haskell 2010)
+* [Core libs](https://wiki.haskell.org/Library_submissions)
+* [Platform libs](https://www.haskell.org/platform/contents.html#packages-and-documentation)
+* Extra libs (see [Hackage](http://hackage.haskell.org/packages/))
 
 Document how much of the Haskell 2010 Libraries are implemented, what is to be done/different and what is not applicable, https://www.haskell.org/onlinereport/haskell2010/haskellpa2.html.
 
