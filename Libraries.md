@@ -81,4 +81,4 @@ Libs
 * https://wiki.haskell.org/Library_submissions
 
 # Footnotes
-[^1]: https://wiki.haskell.org/Library_submissions
+[^1]:https://wiki.haskell.org/Library_submissions
