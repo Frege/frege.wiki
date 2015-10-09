@@ -145,7 +145,6 @@ Because `Bool` is not an algebraic data type in Frege but an abstract one that w
 ##3 Expressions, Patterns
 
   * `do` expressions are terms (known as _aexp_ in the Haskell 2010 Report). This often allows us to write monadic expressions that appear as function arguments without using the dollar operator.
-  * A lambda abstraction has exactly one pattern. However, `\a -> \b -> x` can be abbreviated as `\a \b -> x`
   * There is a whole range of syntactic sugar for field access, test for field existence, nondestructive update of data values with fields and nondestructive change of values through application of functions to fields. This applies to algebraic data types that have constructors with field labels.
   * If _e_ has type _T u1 ... uk_, the expression _e.f_ is transformed to _(T.f e)_, i.e. the function _f_ from namespace _T_ applied to _e_. Otherwise, if _f_ is a type class operation of type class C it means _(C.f e)_. This is so because every type (constructor) name and class name is associated with a separate name space.
   * The function composition operator is `•` (U+2022 BULLET). However, to minimize the incompatibility, a dot that is not part of another operator will be treated as if it were just `•` if: the previous token was a `(` **or** the next token is a `)` **or** the `.` is enclosed in whitespace on both sides.
