@@ -6,7 +6,27 @@ This page provides a quick overview of added or changed features and when they h
 
 Starting with 3.23.288
 
-### upcoming
+### October 9, 2015
+
+  * Support Haskell lambda syntax. The following works now:
+
+      `f = \a b -> (b,a)`
+
+  The following is now a syntax error:
+
+      --      Frege: unexpected operator : while trying to parse lambda patterns
+      --      Haskell: parse error on input `:'
+      s = \x:xs -> xs 
+
+  And this is also used to work, but is now an error:
+
+      --      Frege: constructor Maybe.Just demands 1 arguments, but you gave 0
+      --      Haskell: Constructor `Just' should have 1 argument, but has been given none
+      j = \Just x -> x
+
+  Please check your sources. The old syntax should still be fine in most cases, except when the lambda pattern is a constructor pattern with subpatterns, a list pattern or an @ pattern. The latter two will just give syntax errors. In the case of constructor patterns with subpatterns, the constructor is taken as the first lambda argument and the subpatterns are taken as further lambda arguments. This will cause an error in a later pass, because constructors must be fully applied in patterns. See the 3rd example above.
+
+  The remedy in all three cases is, of course, to enclose the offending pattern in parentheses.
 
   * Fixed [#175](https://github.com/Frege/frege/issues/175)
 
