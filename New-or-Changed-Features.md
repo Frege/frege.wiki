@@ -8,6 +8,10 @@ Starting with 3.23.288
 
 ### upcoming
 
+  * Fixed [#175](https://github.com/Frege/frege/issues/175)
+
+  * Fixed a bug that made "class not found" errors appear permanently in eclipse plugin.
+
   * The type `RealWorld`, which is used as a phantom type on `ST` to give us `IO`, 
 is now implemented as a pure native type `frege.runtime.Phantom.RealWorld` (which is just a marker interface). 
 
