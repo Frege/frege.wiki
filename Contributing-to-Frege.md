@@ -22,7 +22,7 @@ Recompiling the compiler is only necessary if you are about to contribute to the
       `git clone https://github.com/Frege/frege.git`
   
 * cd to the checked out directory and make subdirectories `build`, `dist` and `doc` if not present already.
-* Download the latest `frege3`._xx_._vvv_.`jar` and place it in the working directory under the name `fregec.jar` (Yes, Frege is self hosting, and so you need a frege compiler to compile the frege compiler ...)
+* Download the latest `frege3`._xx_._vvv_.`jar` and place it in the working directory under the name `fregec.jar` (Yes, Frege is self hosting, and so you need a frege compiler to compile the frege compiler ...) from the [releases page](https://github.com/Frege/frege/wiki/New-or-Changed-Features).
 * check if the Makefile macros JAVAC, YACC and JAVA point to the correct executables
 * the Makefile macro JAVA defines the property `-Dfrege.javac`. You can specify here a different path for the java compiler that is to be called from the frege compiler. For example, suppose you need JDK 6 for your daily work, so that `java` and `javac` call the JDK 6 binaries. You could then rename or alias the JDK 7 binaries with `java7` and `javac7`. In this case, settings could look like
   
