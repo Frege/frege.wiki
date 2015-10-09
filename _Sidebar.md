@@ -2,7 +2,7 @@
 * [[Home]]
 
 **News**
-* [Releases](New-or-Changed-Features)
+* [Release Notes](New-or-Changed-Features)
 
 **Community**
 * [[Online Communities]]
