@@ -2,7 +2,22 @@
 
 This page provides a quick overview of added or changed features and when they have been introduced.
 
-## Summer 2015, Release 3.23.xxx where xxx >= 288
+## Summer 2015
+
+Starting with 3.23.288
+
+### upcoming
+
+  * The type `RealWorld`, which is used as a phantom type on `ST` to give us `IO`, 
+is now implemented as a pure native type `frege.runtime.Phantom.RealWorld` (which is just a marker interface). 
+
+  The (experimental) idea here is that we can define arbitrary hierarchies of abstract java types and use them in Frege as phantom types of `ST`. 
+Assume we have defined two such native types, `AAA` and `BBB`, and the java type associated with `BBB`
+is a subtype of the java type associated with `AAA`. Then, by the type inference rules,
+we can embed a `ST BBB` action in a `ST AAA` action, but not vice versa. It needs yet to be seen
+if this can be used to separate certain kinds of effects (like database, graphics, STM) and their associated mutable values.
+
+  Actually there already exist two subtypes of `frege.runtime.Phantom.RealWorld`: `frege.runtime.Phantom.FregeFX` and `frege.runtime.Phantom.STM`.
 
 ### August 28, 2015
 
