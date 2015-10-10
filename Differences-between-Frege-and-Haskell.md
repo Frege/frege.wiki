@@ -129,9 +129,6 @@ A sequence of characters included in grave accent marks `´` denotes a value of 
     foo ´^A´ = "string starts with an 'A'"
     foo _    = "string does not start with an 'A'"
 
-##Boolean literals
-
-Because `Bool` is not an algebraic data type in Frege but an abstract one that wraps the `boolean` type of Java there  are no constructors `True` and `False`. Rather, the keywords `true` and `false` act as literals for the two boolean values.
 
 ##2.7 Layout 
 
