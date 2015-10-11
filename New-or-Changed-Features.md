@@ -6,6 +6,10 @@ This page provides a quick overview of added or changed features and when they h
 
 Starting with 3.23.288
 
+### Upcoming
+
+  * Support use of True and False in Frege programs.
+
 ### October 9, 2015
 
   * Support Haskell lambda syntax. The following works now:
