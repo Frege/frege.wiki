@@ -124,7 +124,12 @@ For top level bindings, this seems to work exactly like described in the GHC man
 
 ### [Let generalisation](https://downloads.haskell.org/~ghc/latest/docs/html/users_guide/other-type-extensions.html#typing-binds)
 
-The Frege compiler actually moves closed let bindings to the top level, so they're type checked separatly and most likely before the definition that contains the let bindings. The remaining bindings either do have a type signature, in which case they're left alone, or they don't, and the types of those latter ones are not generalised, but remain monomorphic.
+The Frege compiler does not generalise let bound bindings at all.
+(This is a bit more radical and also simpler than what Haskell does).
+
+The let bound bindings either do have a type signature, in which case they're left alone, or they don't, and the types of those latter ones are not generalised, but remain monomorphic.
+
+In addition, bindings that have a signature and don't reference other local items are moved to the top level. Bindings that are used just once are inlined, unless they're recursive.
 
 ###  [Bang Patterns](https://downloads.haskell.org/~ghc/latest/docs/html/users_guide/bang-patterns.html)
 
