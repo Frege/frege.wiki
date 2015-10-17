@@ -6,8 +6,23 @@ This page provides a quick overview of added or changed features and when they h
 
 Starting with 3.23.288
 
-### Upcoming
+### October 18, 2015
 
+  * Change to Haskell class/instance syntax
+  This is a change that breaks source code compatibility in many cases where you have classes and instances defined. 
+
+  You need at least frege3.23.365 to compile the new syntax.
+
+  Here is a brief cheat sheet for adapting your sources:
+
+      --- old                                              --- new
+      class C X c => c                                     class X c => C c
+      instance C (A x, B x) => T x                         instance (A x, B x) => C (T x)
+      derive Eq T x y                                      derive Eq (T x y)
+
+  Note that if the instantiated type is syntactically a type application like `Maybe a`, 
+it must be written in parentheses. 
+  
   * Support use of True and False in Frege programs.
 
 ### October 9, 2015
