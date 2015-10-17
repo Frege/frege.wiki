@@ -15,10 +15,10 @@ Starting with 3.23.288
 
   Here is a brief cheat sheet for adapting your sources:
 
-      --- old                                              --- new
-      class C X c => c                                     class X c => C c
-      instance C (A x, B x) => T x                         instance (A x, B x) => C (T x)
-      derive Eq T x y                                      derive Eq (T x y)
+      --- old                                    --- new
+      class C X c => c                           class X c => C c
+      instance C (A x, B x) => T x               instance (A x, B x) => C (T x)
+      derive Eq T x y                            derive Eq (T x y)
 
   Note that if the instantiated type is syntactically a type application like `Maybe a`, 
 it must be written in parentheses. 
