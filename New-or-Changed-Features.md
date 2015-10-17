@@ -1,4 +1,4 @@
-# New or Changed Features
+# Release Notes
 
 This page provides a quick overview of added or changed features and when they have been introduced.
 
