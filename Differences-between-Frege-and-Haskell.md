@@ -185,20 +185,6 @@ There is no `newtype` keyword. An algebraic data type with exactly one construct
 
     data Lifted a = L a
 
-##4.3.1 and 4.3.2 Constraints in Class and Instance Declarations
-
-The Frege syntax reflects the idea, that a constraint is part of a type. Therefore, instead of 
-```
-class Eq a => Ord a
-instance (Ord a, Ord b) => Ord (a,b)
-```
-we write 
-```
-class Ord Eq a => a
-instance Ord (Ord a, Ord b) => (a, b)
-```
-Hence, the class we are talking about comes next to the keyword, followed by the (possibly constrained) type we are talking about.
-
 ##4.3.2 Instance Declarations
 
   * Type synonyms in instance declarations are allowed.
@@ -210,9 +196,9 @@ Say we have something like:
 
     class A a where
         foo :: a -> something
-    class B (A b => b) where
+    class A b => B b where
         bar :: b -> something
-    class C (B c => c) where
+    class B c => C c where
         baz :: c -> something
 
 Then if we want to write an instance of C for some type T, we can just write:
@@ -242,8 +228,8 @@ If the instantiated type is given without constraints, `derive` automatically as
 
 ```
 data T a b c = .....
-derive Eq  T a b c
--- short for derive Eq (Eq a, Eq b, Eq c) => T a b c
+derive Eq  (T a b c)
+-- short for derive (Eq a, Eq b, Eq c) => Eq (T a b c)
 ```
 
 Currently, instances for `Eq`, `Ord`, `Show`, `Enum` and `Bounded` can be derived.
