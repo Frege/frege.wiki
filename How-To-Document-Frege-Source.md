@@ -68,6 +68,9 @@ The part before the first space character is taken as URL, the rest is the text 
 An empty line serves as paragraph break.
 Special paragraphs are
     
+    #   Header 1
+    ##  Header 2
+    ### Header 3
     > preformatted text (i.e. code examples)
     > each line must start with ">"
 
