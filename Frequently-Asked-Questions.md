@@ -6,7 +6,7 @@ If it cannot be done with Java, then it cannot be done with Frege either. Otherw
 
 JDK7 is the official development platform, it is choosen because it has the fork/join packages which are used for parallelization and because [the compiler of JDK-6 has severe bugs](http://stackoverflow.com/questions/5404750/javac-strange-syntax-error-illegal-start-of-expression).
 
-If you absolutly need Java6, read on.
+If you absolutely need Java6, read on.
 
 ## How can I still use Frege with Java 6?
 
