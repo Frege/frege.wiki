@@ -8,7 +8,7 @@
 * Frege events at JavaOne 2015, San Francisco
   * *Session*: Frege: Purely Functional Programming for the JVM [CON4286]
   * *Panel*: Script Bowl 2015: The Emerging Languages Take Over [CON6946]
-    * *Frege won the language competition!*
+    * **Frege won the language competition!**
   * *Tutorial*: Purely Functional Programming on the JVM: The Red Pill [TUT4296]
 * Language Day [Hochschule der Medien](https://www.hdm-stuttgart.de) Stuttgart, 06. Nov 2015
   * [video (german)](http://events.mi.hdm-stuttgart.de/2015-11-06-language-day/Frege%20-%20ein%20Haskell%20für%20die%20JVM)
