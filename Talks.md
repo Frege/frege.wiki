@@ -5,11 +5,13 @@
 * [OOP](http://www.oop-konferenz.de) Munich, 26.-30. Jan 2016 (more details to come)
 
 ## Historic
-* [Frege events at JavaOne 2015, San Francisco](https://events.rainfocus.com/oow15/catalog/oracle.jsp?event=javaone&search=Frege&search.event=javaoneEvent). 
+* Frege events at JavaOne 2015, San Francisco
   * *Session*: Frege: Purely Functional Programming for the JVM [CON4286]
   * *Panel*: Script Bowl 2015: The Emerging Languages Take Over [CON6946]
+    * *Frege won the language competition!*
   * *Tutorial*: Purely Functional Programming on the JVM: The Red Pill [TUT4296]
 * Language Day [Hochschule der Medien](https://www.hdm-stuttgart.de) Stuttgart, 06. Nov 2015
+  * [video (german)](http://events.mi.hdm-stuttgart.de/2015-11-06-language-day/Frege%20-%20ein%20Haskell%20für%20die%20JVM)
 * [Berlin Expert Days](http://bed-con.org/2015/talks/Frege---konsequent-funktionale-Programmierung-auf-der-JVM) Sept. 17./18. 2015, Berlin, Germany.
   * [video (german)](https://www.youtube.com/watch?v=x9VbNetfNu8), [slides](http://de.slideshare.net/Mittie/frege-consequently-functional-programming-for-the-jvm)
 * [Frege Talk & Tutorial at JDD 2015](http://jdd.org.pl) Oct. 12./13. 2015, Krakow, Poland
