@@ -1,10 +1,11 @@
 ## Upcoming
-* [DEVOXX](http://www.devoxx.be) Antwerp, 9.-13. Nov 2015
 * [JUG CH](http://www.jug.ch/html/events/2015/javaone_after_event.html) JavaOne after event, 24. Nov 2015
 * [GOTO](http://gotocon.com/berlin-2015) Berlin, 2./3. Dec 2015
 * [OOP](http://www.oop-konferenz.de) Munich, 26.-30. Jan 2016 (more details to come)
 
 ## Historic
+* [DEVOXX](http://www.devoxx.be) Antwerp, 9.-13. Nov 2015
+  * **[HD Video (english)](https://www.youtube.com/watch?v=1P1-HXNfFPc)**
 * Frege events at JavaOne 2015, San Francisco
   * *Session*: Frege: Purely Functional Programming for the JVM [CON4286]
   * *Panel*: Script Bowl 2015: The Emerging Languages Take Over [CON6946]
