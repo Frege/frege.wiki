@@ -12,6 +12,7 @@
 
 # Available elsewhere
 * FregeFX
+* Interpreter, REPL-core, CLI-repl, Online-repl, FregeFX-repl
 
 # Haskell Libraries
 
