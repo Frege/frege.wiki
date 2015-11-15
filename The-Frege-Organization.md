@@ -1,4 +1,9 @@
-This article discusses administrative issues of the (Frege Organization)[https://github.com/Frege].
+This article discusses administrative issues of the [Frege Organization](https://github.com/Frege).
+
+## License
+
+Everything in the frege subproject (aka core) is subject to the 3 clause BSD license.
+(What about the other sub-projects? Should we make BSD-3 mandatory there also?)
 
 ## Non-member contributions
 
