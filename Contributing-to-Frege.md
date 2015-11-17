@@ -4,7 +4,7 @@ For contributions to the core, you need to know how to compile the compiler. See
 
 ## Legal Issues (License)
 
-When you contribute to the compiler or the standard libraries (that is, the **frege** subproject), your code falls under the unconstrained [Frege BSD 3-clause license](https://github.com/Frege/frege/LICENSE.txt). Code that contains comments saying otherwise cannot be accepted.
+When you contribute to the compiler or the standard libraries (that is, the **frege** subproject), your code falls under the unconstrained [Frege BSD 3-clause license](https://github.com/Frege/frege/blob/master/LICENSE.txt). Code that contains comments saying otherwise cannot be accepted.
 
 Contributions to other subprojects are subject to the rules outlined there.
 
