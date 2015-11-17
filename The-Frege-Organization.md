@@ -1,13 +1,31 @@
-This article discusses administrative issues of the [Frege Organization](https://github.com/Frege).
+This article discusses administrative issues of the [(GitHub) Frege Organization](https://github.com/Frege).
 
-## License
+## Goals and Basic Principles
 
-Everything in the frege subproject (aka core) is subject to the 3 clause BSD license.
-(What about the other sub-projects? Should we make BSD-3 mandatory there also?)
+The Frege Organization is a loose association with the goal to develop, maintain and promote the Frege Programming Language, which is an implementation of Haskell on the Java Virtual Machine.
+
+The Frege Organization currently exists in the form of a GitHub organization, which owns a number of source code repositories. It consists of *owners*, *members* and (possibly anonymous) *contributors*.
+
+The Frege Organization is open to everyone who shares the aforementioned goals or is willing to contribute to them.
+
+## Licenses
+
+Everything in the frege subproject (aka core) is subject to the BSD 3 clause license.
+
+> What about the other sub-projects? Should we make BSD-3 mandatory there also?
 
 ## Non-member contributions
 
 Contributors start out submitting pull requests from their own forked repositories.
+In so doing, the contributor agrees that the license of the sub-project in question 
+applies to the submitted code.
+
+The contributor may add its name to the list of contributors in the changed source files.
+If such a list does not exist, it may be created in the form of a comment near the top of the file.
+The list of contributors in Frege source code must not be a documentation comment.
+In no event is it allowed to remove names from the list of contributors. 
+
+For a contribution to be accepted, the contributor does not need to disclose its identity.
 
 ## Member rights and responsibilities
 
@@ -20,6 +38,8 @@ Members can
 ### How to become a member
 
 Any person with a Github account that discloses its full name may ask for membership in the Frege organization by posting his application to [the (yet to establish) news group](https://groups.google.com/forum/#!forum/frege-organization).
+
+> Maybe it is better to use something that can be done without leaving GitHub, as not everyone has a Google account?
  
 Already established members decide the case by voting for or against within one weeks time. It is expected that the individual decisions are based on the history of the applicants contributions only. Membership is granted if there is a simple majority in favor and no owner voted against it. That is, owners have the right of veto.
 
@@ -31,9 +51,9 @@ There shall be no limit on the number of active members.
 
 Membership ends automatically one year after the last contribution, as indicated by the GitHub software.
 
-If it is brought to the attention of some owner that the member uses a fake name in his Github account, the case will be validated. If it turns out to be true, the member will be asked to fix his account. If the member refuses to disclose his identity, membership is terminated immediately.
+If it is brought to the attention of some owner that a member uses a fake name in its Github account, the case will be validated. If it turns out to be true, the member will be asked to fix the account. If the member refuses to disclose its identity, membership is terminated immediately.
 
-Membership can also be terminated on decision of the Owner's Panel. Such exclusions shall be the last remedy to contain a perceived anti-social or anti-civilisatory behaviour on behalf of that member, that harms the Frege organization, its owners or other members.
+Membership can also be terminated on decision of the Owner's Panel. Such exclusions shall be the last remedy to contain a perceived anti-social or anti-civilisatory behaviour on behalf of that member, especially in the case that it has the potential to harm the Frege organization, its owners or other members.
 
 > For example, in Germany, spreading of national-socialist propaganda is a punishable crime.
 > Now suppose that some member has a habit of doc-commenting his source code with citations of Goebbels, or some such. Then, for example Ingo would be punishable in Germany for uploading a `fregec.jar` containing that code and would be in danger of going to jail. Hence the need for countering such misbehaviour. 
@@ -53,7 +73,7 @@ A member can be promoted to an owner on decision of the Owner's Panel. The numbe
 
 ### Owner's Panel
 
-The Owner's Panel decides on organizatorical and administrative issues. 
+The Owner's Panel decides on organizational and administrative issues. 
 All decisions are based on the votes of all owners.
 Only if the votes of some of the owners could not be acquired after some reasonable amount of time are they counted as missing. 
 
@@ -65,6 +85,7 @@ Issues to decide include:
   * Promotion of members to owners
   * Exclusions of members
   * Exclusion of owners
+  * Hosting of applications, code and libraries
 
 ### Owner exclusion
 
