@@ -6,6 +6,18 @@ This page provides a quick overview of added or changed features and when they h
 
 Starting with 3.23.288
 
+### November 20, 2015
+
+  * Issues fixed: #195, #196, #203
+  * DeepSeq/NFData library support
+  * Haskell variable lexical syntax. Variable names can now start with an underscore, and apostrophes can
+    appear everywhere in the name.
+
+  This change had an impact on name mangling, where we used a leading underscore to make identifiers that would not interfere with user supplied identifiers. In all this places, there is now a '$' sign used. Unfortunately, this **breaks binary compatibility**. For example, the name of the list concatenation method was `_plus_plus` and is now `$plus$plus`. That is, your class files created with earlier versions cannot be used with the new JAR. At the same time, class files compiled with the new JAR cannot be used with earlier JARS. The best is to recompile everything and remove the old versions.
+
+  That being said, unless you really, really need it, you can as well stay with the 3.23.370 version, especially 
+  as there are even more ground-breaking changes ahead towards the end of the year. 
+
 ### October 18, 2015
 
   * Change to Haskell class/instance syntax
