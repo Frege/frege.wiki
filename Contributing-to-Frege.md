@@ -24,9 +24,11 @@ Recompiling the compiler is only necessary if you are about to contribute to the
 * get the source distribution with
   
       `git clone https://github.com/Frege/frege.git`
-  
-* cd to the checked out directory and make subdirectories `build`, `dist` and `doc` if not present already.
-* Download the latest `frege3`._xx_._vvv_.`jar` from the [releases page](https://github.com/Frege/frege/releases) and place it in the working directory under the name `fregec.jar` (Yes, Frege is self hosting, and so you need a frege compiler to compile the frege compiler ...).
+
+* Since Frege is self-hosting, you do need a frege compiler to compile the frege compiler.  A ready-to-use fregec.jar is located on the project's [releases page](https://github.com/Frege/frege/releases).  Download the latest with
+
+      `make fetch-fregec.jar`
+
 * check if the Makefile macros JAVAC, YACC and JAVA point to the correct executables
 * the Makefile macro JAVA defines the property `-Dfrege.javac`. You can specify here a different path for the java compiler that is to be called from the frege compiler. For example, suppose you need JDK 6 for your daily work, so that `java` and `javac` call the JDK 6 binaries. You could then rename or alias the JDK 7 binaries with `java7` and `javac7`. In this case, settings could look like
   
@@ -70,10 +72,16 @@ The 3 builds are necessary for the following reason: The first build uses the *o
 
 Because the Frege compiler is self hosting, it cannot be guaranteed at all times that you can do the following:
 
- - download fregec-3.x.y.jar
- - checkout the latest sources
- - compile the compiler
+ - start with a fregec.jar from a previous build or with `make fetch-fregec.jar`
+ - update your workspace to the latest sources with `git pull`
+ - re-build the compiler with  `make fregec.jar`
 
-Unfortunately. (Sometimes even when the HEAD is just 1 commit ahead.) Sorry. This is also the reason why the nightly build is often broken. 
+It can take just 1 commit to cause a build failure.
+We experience this situation often in nightly builds.
+Apologies for that.
 
-If that happens to you, please post a message in the news group and we will happy to get you a bleeding edge compiler.
+If this happens to you, please post a message in the [frege news group](https://groups.google.com/forum/?fromgroups#!forum/frege-programming-language) to obtain a bleeding-edge frege compiler jar.
+
+Patches are always welcome.
+
+Enjoy the Frege language!
