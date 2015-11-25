@@ -32,6 +32,9 @@ Frege maven plugin:
 Frege gradle plugin:
 * https://github.com/Frege/frege-gradle-plugin
 
+Frege leiningen plugin:
+* https://github.com/Frege/frege-lein-plugin
+
 Frege-Unit:
 * https://github.com/melrief/FrUnit
 
