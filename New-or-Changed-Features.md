@@ -6,7 +6,14 @@ This page provides a quick overview of added or changed features and when they h
 
 Starting with 3.23.288
 
-### November 20, 2015
+### November 25, 2015 (3.23.422)
+
+  * Fixed long standing, but unnoticed bug [#218](https://github.com/Frege/frege/issues/218). In very unlikely circumstances this bug could lead to java compilation errors, runtime errors (ClassCastException) or, worse, wrong resuls.
+  * varibles with apostrophes in their names can be used infix now, like in
+
+      foo `f'` bar
+
+### November 20, 2015 (3.23.401)
 
   * Issues fixed: #195, #196, #203
   * DeepSeq/NFData library support
