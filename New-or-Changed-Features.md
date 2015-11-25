@@ -11,7 +11,7 @@ Starting with 3.23.288
   * Fixed long standing, but unnoticed bug [#218](https://github.com/Frege/frege/issues/218). In very unlikely circumstances this bug could lead to java compilation errors, runtime errors (ClassCastException) or, worse, wrong resuls.
   * varibles with apostrophes in their names can be used infix now, like in
 
-      foo `f'` bar
+        foo `f'` bar
 
 ### November 20, 2015 (3.23.401)
 
