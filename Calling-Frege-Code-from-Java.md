@@ -62,7 +62,7 @@ The following code assumes that our original function was of type `Int -> Int ->
 
 If unsure as of how to call a certain function, write a small Frege program that does just that, compile it and study the resulting java code.
  
-**Better yet**, use Marimuthu's invaluable REPL or [online REPL](http://try.frege-lang.org) and use the `:java` command to show the code immediatly. 
+**Better yet**, use Marimuthu's invaluable REPL or [online REPL](http://try.frege-lang.org) and use the `:java` command to show the code immediately.
 
 ## Don'ts
 
@@ -148,7 +148,7 @@ All enumeration values are mapped to constants of type `short`, and hence values
 ### Type renamings, aka "newtype"
 
 A type with exactly one constructor that has exactly one field is called a "newtype" 
-(named after the keyword used to create this in Haskell, in Frege we use an oridnary `data` declaration).
+(named after the keyword used to create this in Haskell, in Frege we use an ordinary `data` declaration).
 It is special, because it exists only at compile time. At runtime, all values of such a type appear
 with the type of the single component:
 
