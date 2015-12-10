@@ -1,0 +1,20 @@
+There are multiple ways to create web applications with Frege.
+* bare-bones Java Servlet support
+* creating REST services with sparkjava
+* full-stack webapps through Grails integration
+
+Servlet Support
+---------------
+Marimuthu has written a [blog post](http://mmhelloworld.blogspot.ch/2012/07/frege-servlet.html) on how to do this.
+
+This approach is also used in the [online repl](http://try.frege-lang.org) and the respective code
+can be found [here](https://github.com/Frege/try-frege/tree/master/try-frege-web/src/main).
+
+
+REST APIs with Spark
+--------------------
+The Frege-Spark integration is available [here](https://github.com/januslynd/chinook).
+
+Grails integration
+------------------
+The [Grails plugin](https://github.com/Dierk/FregeGrailsPlugin) is used [here](https://github.com/Dierk/fregePluginApp/blob/game_only/grails-app/controllers/fregepluginapp/FooController.groovy) in order to implement a [Frege tic-tac-toe game](https://klondike.canoo.com/tictactoe/game).
