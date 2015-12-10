@@ -1,10 +1,12 @@
 ## Upcoming
-* [JUG CH](http://www.jug.ch/html/events/2015/javaone_after_event.html) JavaOne after event, 24. Nov 2015
-* [GOTO](http://gotocon.com/berlin-2015) Berlin, 2./3. Dec 2015
 * [OOP](http://www.oop-konferenz.de/oop2016/konferenz/konferenzprogramm/sessiondetails/action/detail/session/do-13-1/title/frege-purely-functional-programming-for-the-jvm.html) Munich, 1.-5. Feb 2016 (Thursday afternoon)
 * [JFokus 3h tutorial](http://www.jfokus.se/jfokus/schedule.jsp) Stockholm, 8.-10. Feb 2016 (Monday morning)
 
 ## Historic
+* FP Amsterdam, 9. Dec 2015, Vijay Kiran
+  * [slides](https://github.com/vijaykiran/presentations/blob/master/frege.pdf)
+* [GOTO](http://gotocon.com/berlin-2015) Berlin, 2./3. Dec 2015
+* [JUG CH](http://www.jug.ch/html/events/2015/javaone_after_event.html) JavaOne after event, 24. Nov 2015
 * [DEVOXX](http://www.devoxx.be) Antwerp, 9.-13. Nov 2015
   * **[HD Video (english)](https://www.youtube.com/watch?v=1P1-HXNfFPc)**
 * Frege events at JavaOne 2015, San Francisco
