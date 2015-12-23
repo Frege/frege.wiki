@@ -11,7 +11,7 @@
 * [DEVOXX](http://www.devoxx.be) Antwerp, 9.-13. Nov 2015
   * **[HD Video (english)](https://www.youtube.com/watch?v=1P1-HXNfFPc)**
 * Frege events at JavaOne 2015, San Francisco
-  * *Session*: Frege: Purely Functional Programming for the JVM [CON4286]
+  * *Session*: Frege: Purely Functional Programming for the JVM [CON4286] [video](http://youtu.be/Svz-_ujrSX4)
   * *Panel*: Script Bowl 2015: The Emerging Languages Take Over [CON6946]
     * **Frege won the language competition!**
   * *Tutorial*: Purely Functional Programming on the JVM: The Red Pill [TUT4296]
