@@ -5,6 +5,8 @@ There are multiple ways to create web applications with Frege.
 
 Servlet Support
 ---------------
+[Fregelet](https://github.com/mmhelloworld/fregelet) makes the Servlet API accessible from Frege.
+
 Marimuthu has written a [blog post](http://mmhelloworld.blogspot.ch/2012/07/frege-servlet.html) on how to do this.
 
 This approach is also used in the [online repl](http://try.frege-lang.org) and the respective code
