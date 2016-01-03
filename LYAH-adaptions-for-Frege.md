@@ -1,6 +1,8 @@
 This document is for those who want to learn Frege by going through 
 [Learn you a Haskell]( http://learnyouahaskell.com/chapters) while doing the exercises in Frege.
 It will help you to deal with the small differences between both languages and the tools used. 
+
+_Note: there is also [Learn you a Frege](https://github.com/y-taka-23/learn-you-a-frege)_
  
 Whenever there is an example, explanation or exercise that doesn’t work the same way in Frege as described in LYAH, you will find some remarks here. Chapter and section titles will be included for better orientation, as well as a short quote to establish the context for our comments. This is so that if you stumble upon some difficulty, say, in Chapter 2 “Starting out” and Section “Texas ranges”, you would easily find whether there is something here under those headings.
  
