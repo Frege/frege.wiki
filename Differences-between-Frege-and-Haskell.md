@@ -4,7 +4,7 @@ However, if you feel some difference you stumble upon should be included here, p
 I refer to the Haskell language as described in the [Haskell 2010 Language Report](http://haskell.org/definition/haskell2010.pdf). This document follows in structure the Haskell 2010 Language Report. I give the section numbers for easy reference. Most of the time I will not repeat how things are in Haskell, for example I will not write "In Haskell, this is such and such, whereas in
 Frege, it is thus." Rather, I just write "thus".
 
-Words and phrases like "not yet", "currently", "at this time" etc. indicate the possibility that the incompatibility they refer to will be eliminated later.
+Words and phrases like "not yet", "currently", "at this time" etc. indicate the possibility, that the incompatibility they refer to will be eliminated later.
 
 ##General differences
 
