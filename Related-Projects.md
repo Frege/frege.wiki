@@ -40,3 +40,7 @@ Frege-Unit:
 
 Online course functional programming by Eric Meijer with labs in Frege:
 * https://courses.edx.org/courses/DelftX/FP101x/
+
+JDBC Database Access
+* https://github.com/januslynd/sirocco
+* https://github.com/DellCliff/frege-dbc
