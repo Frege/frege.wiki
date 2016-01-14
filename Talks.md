@@ -1,7 +1,9 @@
 ## Upcoming
+* [THM](https://docs.google.com/document/d/1e1gMYa_3Fksl2l6eP-QBuvkbXwNTV8wux1AhySCFFtk/edit) Giessen, 20. Jan 2016
 * [OOP](http://www.oop-konferenz.de/oop2016/konferenz/konferenzprogramm/sessiondetails/action/detail/session/do-13-1/title/frege-purely-functional-programming-for-the-jvm.html) Munich, 1.-5. Feb 2016 (Thursday afternoon)
 * [JFokus 3h tutorial](http://www.jfokus.se/jfokus/schedule.jsp) Stockholm, 8.-10. Feb 2016 (Monday morning)
 * [Lambda Days 2016](http://www.lambdadays.org/lambdadays2016/lech-gowiak) Cracow PL, 18.-19. Feb 2016
+* JUG Luzern, 17. March 2016
 
 ## Historic
 * FP Amsterdam, 9. Dec 2015, Vijay Kiran
