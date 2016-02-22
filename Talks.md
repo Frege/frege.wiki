@@ -1,5 +1,6 @@
 ## Upcoming
 * [JUG Luzern](http://www.jug.ch/html/events/2016/frege.html), 8. March 2016, 17:15
+* [JUG Hamburg] 5. April 2016
 
 ## Historic
 * [Lambda Days 2016](http://www.lambdadays.org/lambdadays2016/lech-gowiak) Cracow PL, 18.-19. Feb 2016 [slides](https://github.com/LGLO/LambdaDays2016/blob/master/slides.pdf)
