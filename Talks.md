@@ -1,6 +1,7 @@
 ## Upcoming
 * [JUG Luzern](http://www.jug.ch/html/events/2016/frege.html), 8. March 2016, 17:15
 * JUG Hamburg 5. April 2016
+* JUG Saxony, Dresden, 28. April 2016
 * JUG Kassel tbd
 
 ## Historic
