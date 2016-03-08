@@ -21,8 +21,9 @@
 * [Language and API Reference](Language-and-API-Reference)
 * [[Libraries]]
 * Language Interoperability 
- * [Calling Frege From Java](Calling-Frege-Code-from-Java)
+ * [Calling Frege From Java (old)](Calling-Frege-Code-from-Java)
  * [Calling Java From Frege](Calling-Java-code-from-Frege)
+ * [Calling Frege From Java (new)](Calling-Frege-from-Java-(from-release-3.24-on))
 * [Compiler Manpage](Compiler-Manpage)
 * [Source Code Doc](How-To-Document-Frege-Source)
 * [Contributing](Contributing-to-Frege)
