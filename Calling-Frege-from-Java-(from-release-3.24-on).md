@@ -79,12 +79,13 @@ This will actually create an instance of class `Box`, another instantiation of `
 * Enumeration types, native types and renamings (`newtype`) of native/enumeration types do not implement `Lazy`
 * To get a `Lazy<R>` of a value with type `R`, pass the value to `Thunk.<R>lazy`. This is needed only if `R` is or could be a type that doesn't implement `Lazy`.
 * To delay a computation, use 
-
-      (Lazy<T>)( () -> /* compute a T */)
-
+  
+        (Lazy<T>)( () -> /* compute a T */ )
+  
 * To create a delayed computation that is evaluated at most once (a thunk), use 
-      Thunk.<T>shared( () -> /* compute a T */ )
-
+  
+        Thunk.<T>shared( () -> /* compute a T */ )
+  
 * Don't assume anything about the actual class of a `Lazy` value! Stick with the `Lazy` interface and the `Thunk.shared` and `Thunk.lazy` operations, and apart from the latter two, forget that `Thunk` and `Box` exist.
 
 ### Where Frege uses Lazy
