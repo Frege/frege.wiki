@@ -156,7 +156,7 @@ As a showcase we use `java.util.function.BiFunction`
         pure native apply :: BiFunction t u r -> t -> u -> r
         pure native from  frege.run8.Utils.bifunction{t,u,r} :: (t -> u -> r) -> BiFunction t u r
 
-The code to make a `BiFunction` from a Frege function is the following:
+The code to make a `BiFunction` from a Frege function is the following (and is provided in `frege.run8.Utils`):
 
     public static<T,U,R> BiFunction<T, U, R> bifunction(Func.U<T, Func.U<U, R>> f) {
         return (T a, U b) -> f
