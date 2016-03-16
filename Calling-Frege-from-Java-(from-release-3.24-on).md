@@ -134,4 +134,47 @@ Partial application is easily attained by constructing a `Func.U` that picks up 
           );
     }
 
-If you need to pass a function, treat it like a partial application without fixed arguments. That is, nest as many `Func.U` as the function has arguments, and in the innermost body, call the function with all collected arguments.
+If you need to pass a function, treat it like a partial application without fixed arguments. That is, nest as many `Func.U` as the function has arguments, and in the innermost body, call the function with all collected arguments. See also the example below.
+
+### Converting between Java8 lambdas and Frege functions
+
+Frege doesn't make use of the functional interfaces provided by Java8 and higher in `java.util.function` for a variety of reasons:
+
+* We need backwards compatibility with Java7.
+* The functional interfaces have no notion of laziness in arguments and return types. This makes it difficult to enforce correct use through the java type system.
+* The functional interfaces don't implement Lazy themselves.
+* Most functional interfaces are just too specialized to be useful in Frege.
+
+However, conversion between Frege functions and those interfaces should be particularly easy.
+As a showcase we use `java.util.function.BiFunction`
+
+(The following examples are not in the standard library, due to Java7 backwards compatibility issues. However, we will provide functionality in a source file later this year.)
+
+    -- make the interface type known to Frege
+    -- we deal only with pure functions here!
+    data BiFunction t u r = pure native java.util.function.BiFunction {t,u,r} where
+        pure native apply :: BiFunction t u r -> t -> u -> r
+        pure native from  frege.run8.Utils.bifunction{t,u,r} :: (t -> u -> r) -> BiFunction t u r
+
+The code to make a `BiFunction` from a Frege function is the following:
+
+    public static<T,U,R> BiFunction<T, U, R> bifunction(Func.U<T, Func.U<U, R>> f) {
+        return (T a, U b) -> f
+            .apply(Thunk.lazy(a))
+            .call()
+            .apply(Thunk.lazy(b))
+            .call();    
+    }
+
+Now suppose we want to enrich the Java ecosystem with a bi-functor that runs the `const` function:
+
+    public static<A,B> BiFunction<A, B, A> biconst() {
+        return bifunction(
+                (Func.U<A, Func.U<B,A>>)
+                ((Lazy<A> a) -> (Func.U<B, A>)((Lazy<B> b) -> Thunk.lazy(
+                        PreludeBase.<A, B>$const(a.call(), b)))));
+    }
+
+Too easy, yet in Frege this is, as always, a tiny bit more concise:
+
+    biconst = BiFunction.from const
