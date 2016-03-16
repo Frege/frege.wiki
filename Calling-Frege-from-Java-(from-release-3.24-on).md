@@ -94,3 +94,7 @@ This will actually create an instance of class `Box`, another instantiation of `
 * Higher order functions take lazy arguments and return a lazy result.
 * Class operations invoked through an instance dictionary take lazy arguments.
 * Top level functions are compiled to static methods. Their arguments and the return types can be lazy or strict, depending on the judgement of the strictness analyzer. Your IDE can help you identify the actual types.
+
+## Functional Values
+
+Functional values appear as arguments 
