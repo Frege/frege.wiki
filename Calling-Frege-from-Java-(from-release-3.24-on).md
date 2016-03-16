@@ -97,4 +97,41 @@ This will actually create an instance of class `Box`, another instantiation of `
 
 ## Functional Values
 
-Functional values appear as arguments 
+Functional values appear as arguments in function calls, as return values or as components in data structures. They are curried and represented as lambda expressions implementing the functional interface `Func.U` (or anonymous classes that extend `Func.U` for Java7).
+
+    public class Func  {
+      @FunctionalInterface public interface U<𝓐, 𝓑> 
+            extends Lazy<Func.U<𝓐, 𝓑>>, 
+                    Kind.U<Func.U<𝓐, ?>, 𝓑>, Kind.B<Func.U<?, ?>, 𝓐, 𝓑>
+       {
+            public Lazy<𝓑> apply(final Lazy<𝓐> a) ;
+            public default Func.U<𝓐, 𝓑> call() { return this; }
+       }
+      @SuppressWarnings("unchecked") final public static <𝓐, 𝓑> Func.U<𝓐, 𝓑> coerceU(
+           final Kind.U<Func.U<𝓐, ?>, 𝓑> it) {
+               return (Func.U<𝓐, 𝓑>)it;
+      }
+      @SuppressWarnings("unchecked") final public static <𝓐, 𝓑> Func.U<𝓐, 𝓑> coerceU(
+           final Kind.B<Func.U<?, ?>, 𝓐, 𝓑> it) {
+               return (Func.U<𝓐, 𝓑>)it;
+      }
+    }
+
+As can be seen from the signature of method `apply`, one can apply a lazy value and gets another lazy value back. The return value can be another lazy function that takes further arguments.
+
+### Partial application
+
+Partial application is easily attained by constructing a `Func.U` that picks up the remaining argument and in the innermost lambda body just calls the appropriate static method. Here is the code that corresponds to
+
+    foo xs = map (1+) xs
+
+    final public static PreludeBase.TList<Integer> foo(final PreludeBase.TList<Integer> arg$1) {
+      return PreludeList.<Integer, Integer>map(
+            (Func.U<Integer, Integer>)((final Lazy<Integer> η$19697) -> Thunk.<Integer>lazy(
+                       1 + (int)η$19697.call())
+                    ),
+            arg$1
+          );
+    }
+
+If you need to pass a function, treat it like a partial application without fixed arguments. That is, nest as many `Func.U` as the function has arguments, and in the innermost body, call the function with all collected arguments.
