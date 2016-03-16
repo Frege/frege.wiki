@@ -9,11 +9,11 @@ It is valid for releases since 3.24.
 
 # Frege Run Time System
 
-The Frege Run Time System consists of a handful of interfaces and abstract classes, which are used to implement laziness, function types and higher kinded types, as explained below. In addition, there are some provisions for IO, parallelism through the Fork-Join framework and concurrency with thread pools. However, none of this requires any initialization, it'll just be there when the Frege code needs it.
+The Frege Run Time System consists of a handful of interfaces and abstract classes, which are used to implement laziness, function types, and higher kinded types, as explained below. In addition, there are some provisions for IO, parallelism through the Fork-Join framework, and concurrency with thread pools. However, none of this requires any initialization, it'll just be there when the Frege code needs it.
 
 ## The Java7/8 Compatibility Problem
 
-Some of the most important runtime types, like functions, lazy values and thunks exist twice in different packages `frege.run7` and `frege.run8`. The reason is that there is no way to share them between code that uses Java lambdas and code that is compatible with Java7. 
+Some of the most important runtime types, like functions, lazy values, and thunks exist twice in different packages `frege.run7` and `frege.run8`. The reason is that there is no way to share them between code that uses Java lambdas and code that is compatible with Java7. 
 
 This is, for the time being, a dilemma for the author of Java code that calls into Frege. The following solutions are conceivable:
 
