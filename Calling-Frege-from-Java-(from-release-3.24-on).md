@@ -43,7 +43,7 @@ From this, it should be clear, that when you have `Lazy<X>` and want an `X`, you
 
 But quite as often, you have an `X` , but want a `Lazy<X>` , for example when you want to pass a value to a Frege function that expects a `Lazy<X>`. In this case, it is important to know that the Java incarnations of Frege algebraic data types as well as Frege function types implement `Lazy` (their `call()` method returns just `this`), so they can simply be passed where their `Lazy` form is needed.
 
-The only exception are enumeration types that are mapped to java type `short` and type renamings of native types. Natives types do not normally implement `Lazy` , and you have 3 guesses to find out why this is so.
+The only exception are enumeration types that are mapped to java type `short` and type renamings of native types, since natives types do, of course, not normally implement `Lazy`.
 
 So, how do we make a lazy value? This is the time to introduce `Box`es and `Thunk`s.
 
@@ -97,7 +97,7 @@ This will actually create an instance of class `Box`, another instantiation of `
 
 ## Functional Values
 
-Functional values appear as arguments in function calls, as return values or as components in data structures. They are curried and represented as lambda expressions implementing the functional interface `Func.U` (or anonymous classes that extend `Func.U` for Java7).
+Functional values appear as arguments in function calls, return values or components in data structures. They are curried and represented as lambda expressions implementing the functional interface `Func.U` (or anonymous classes that extend `Func.U` for Java7).
 
     public class Func  {
       @FunctionalInterface public interface U<𝓐, 𝓑> 
@@ -117,7 +117,7 @@ Functional values appear as arguments in function calls, as return values or as 
       }
     }
 
-As can be seen from the signature of method `apply`, one can apply a lazy value and gets another lazy value back. The return value can be another lazy function that takes further arguments.
+As can be seen from the signature of method `apply`, one can apply a lazy value and gets another lazy value back. The return value can also be another (lazy) function that takes further arguments.
 
 ### Partial application
 
@@ -175,6 +175,70 @@ Now suppose we want to enrich the Java ecosystem with a bi-functor that runs the
                         PreludeBase.<A, B>$const(a.call(), b)))));
     }
 
-Too easy, yet in Frege this is, as always, a tiny bit more concise:
+Too easy, yet in Frege this is, as always, a tiny bit more concise given the definitions from above:
 
     biconst = BiFunction.from const
+
+## Dealing with Monads
+
+Here is the ultimate guide how to handle monadic values.
+
+> It is important to follow the rules laid down in the following paragraphs. Please consider: even if your IDE discloses the actual representation of `IO` actions, it is unwise to employ this knowledge. The representation can change with the next release, and your code will be worthless. However, the recipes given below shall work regardless of the actual representation.
+
+### `IO` and `ST`
+
+When dealing with `IO` actions, it is important to keep the types in mind. Here is an easy example:
+
+    putStrLn :: String -> IO ()    -- not an IO action, but a function that constructs one
+    putStrLn "foo" :: IO ()        -- this is an IO action, actually
+
+Construction of an `IO` action does not execute it yet. To actually run the action, we need to use `IO.performUnsafe` thus:
+
+    PreludeBase.TST.<>performUnsafe( Prelude.putStrLn("foo") ).call();
+
+The trailing `call` is needed only when the action gives back a useful result.
+
+Note how the construction of the action in the argument of the `performUnsafe` method avoids writing down the Java type associated with `IO ()`. All we need to know is that `performUnsafe` will take any `IO` or `ST` action. Also, the "diamond operator" should infer the result type of the `IO` action.
+
+From the point of view of Java code calling into Frege, `ST` actions are just `IO` actions, just like in Frege where you can use `ST` actions freely inside `IO` actions. 
+
+### `Maybe`, `Either` and lists
+
+These are easy monads whose representation is the same as the corresponding data types. See the section about data types below to learn how to work with algebraic data types.
+
+### `State` and `StateT`
+
+Consider the following function constructing a `State` action that increments its `Int` state by the amount given and returns a `Bool` (this return value is just there to make the difference between the state and the result of running a state action better visible):
+
+    increment ∷ Int → State Int Bool
+    increment n = State.modify (n+) >> pure true
+
+To run a `State` action, we have three convenience functions  in `frege.control.monad.State`
+
+* `runState` takes a `State` action and an initial state, and returns the result and the new state in a tuple
+* `execState` takes a `State` action and an initial state but returns only the new state
+* `evalState` takes a `State` action and an initial state but returns only the result
+
+As before, we need to construct the action first and pass it to one of the functions mentioned, along with a state. If this is done in one go, we again are independent of the actual Java representation of a `State` action.
+
+    import frege.prelude.PreludeBase;
+    import frege.prelude.PreludeBase.TTuple2;
+    import frege.control.monad.State;
+
+    TTuple2<Boolean, Integer> result = State.TState.<Boolean, Integer>run(
+                                   increment(2),            // construct action
+                                   Thunk.<Integer>lazy(40)  // initial state
+                               ).call();
+    System.out.println("new state is " + PreludeBase.<Boolean, Integer>snd(result));
+
+The only difficulty here is that `runState` is aliased to `State.run` and this appears then in Java as `State.TState.run`. Its cousins `evalState` and `execState` are not aliased and translate to `State.evalState` and `State.execState`.
+
+`StateT` is very similar to `State`, the difference is just that the convenience functions `runStateT`, `evalSTateT` and `execStateT` return another monadic value. Suppose we have
+
+    incr ∷ Int → StateT Int IO ()
+    incr n = do
+        st ← StateT.get
+        StateT.put (st+n)
+        liftIO . putStrLn $ (if odd (st+n) then "new state is odd" else "new state is even")
+
+then `execStateT` will return a `IO` action that, when executed, returns the new state. Unfortunately, we need to learn two more things before we can do this in Java. 
