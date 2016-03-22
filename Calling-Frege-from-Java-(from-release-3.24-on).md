@@ -208,6 +208,7 @@ Here, the class `TColor` merely works as namespace for the methods that correspo
 
 All enumeration values are mapped to constants of type `short`, and hence values of different enumeration types cannot be distinguished any more on the Java level.
 
+> The type `()` is an enumeration type, and the value `()` is mapped to short 0
 
 # Dealing with Monads
 
