@@ -39,7 +39,7 @@ The type for modelling lazy values is basically (I show here the Java8 variant):
         public R call();
     }
 
-From this, it should be clear, that when you have `Lazy<X>` and want an `X`, you need to invoke the `call()` method.
+From this, it should be clear that, when you have `Lazy<X>` and want an `X`, you need to invoke the `call()` method.
 
 But quite as often, you have an `X` , but want a `Lazy<X>` , for example when you want to pass a value to a Frege function that expects a `Lazy<X>`. In this case, it is important to know that the Java incarnations of Frege algebraic data types as well as Frege function types implement `Lazy` (their `call()` method returns just `this`), so they can simply be passed where their `Lazy` form is needed.
 
@@ -49,7 +49,7 @@ So, how do we make a lazy value? This is the time to introduce `Box`es and `Thun
 
 ## Thunks and Boxes `frege.run?.Thunk` `frege.run?.Box`
 
-While `Lazy` is just an interface that doesn't specify how `call()` is implemented, `Thunk` is a class that implements `Lazy` and guarantees that the evaluation cost of `call()` (if any) is incurred at most once, because the result gets cached, waiting for the next `call()` where the previously computed value is just returned again. In addition, it is guaranteed that this remains true even in the presence of multiple threads, who try to evaluate that value. Only one thread will evaluate the value, which is afterwards available to all threads.
+While `Lazy` is just an interface that doesn't specify how `call()` is implemented, `Thunk` is a class that implements `Lazy` and guarantees that the evaluation cost of `call()` (if any) is incurred at most once, because the result gets cached, waiting for the next `call()` where the previously computed value is just returned again. In addition, it is guaranteed that this remains true even in the presence of multiple threads that try to evaluate that value. Only one thread will evaluate the value, which is afterwards available to all other threads.
 
 Consider the following example:
 
@@ -179,13 +179,43 @@ Too easy, yet in Frege this is, as always, a tiny bit more concise given the def
 
     biconst = BiFunction.from const
 
-## Dealing with Monads
+# Algebraic Data Types
+
+In the follwoing sections, the representation of algebraic data types on the Java level is explained.
+
+## Enumeration Types
+
+An enumeration type is one that has only nullary constructors:
+
+    data Color = Red | Green | Blue 
+        where
+            favored Blue = true
+            favored _    = false
+
+This compiles to:
+
+    final public static class TColor  {
+        final public static short Red = 0;
+        final public static short Blue = 2;
+        final public static short Green = 1;
+        final public static boolean favored(final short arg$1) {
+          if (arg$1 == TColor.Blue) { return true; }
+          return false;
+        }
+    }
+
+Here, the class `TColor` merely works as namespace for the methods that correspond to the Frege functions defined in the `where` block of the `data` definition.
+
+All enumeration values are mapped to constants of type `short`, and hence values of different enumeration types cannot be distinguished any more on the Java level.
+
+
+# Dealing with Monads
 
 Here is the ultimate guide how to handle monadic values.
 
 > It is important to follow the rules laid down in the following paragraphs. Please consider: even if your IDE discloses the actual representation of `IO` actions, it is unwise to employ this knowledge. The representation can change with the next release, and your code will be worthless. However, the recipes given below shall work regardless of the actual representation.
 
-### `IO` and `ST`
+## `IO` and `ST`
 
 When dealing with `IO` actions, it is important to keep the types in mind. Here is an easy example:
 
@@ -202,11 +232,11 @@ Note how the construction of the action in the argument of the `performUnsafe` m
 
 From the point of view of Java code calling into Frege, `ST` actions are just `IO` actions, just like in Frege where you can use `ST` actions freely inside `IO` actions. 
 
-### `Maybe`, `Either` and lists
+## `Maybe`, `Either` and lists
 
-These are easy monads whose representation is the same as the corresponding data types. See the section about data types below to learn how to work with algebraic data types.
+These are easy monads whose representation is the same as the corresponding data types. See the section about data types to learn how to work with algebraic data types.
 
-### `State` and `StateT`
+## `State` and `StateT`
 
 Consider the following function constructing a `State` action that increments its `Int` state by the amount given and returns a `Bool` (this return value is just there to make the difference between the state and the result of running a state action better visible):
 
