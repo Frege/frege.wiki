@@ -12,8 +12,9 @@ Contributions to other subprojects are subject to the rules outlined there.
 
 * computer with plenty of memory available to user processes. For rebuilding the compiler, experience shows that you should give no less than 2G heap, unless you want to give the garbage collector a hard time.
 * 50MB disk space for the unpacked downloads.
-* a Java 7 or Java 8 JDK. A JRE is not enough, we need `javac`
-* In addition, you need perl, make and berkeley yacc - look for byacc, pbyacc or byaccj. 
+* a Java 9 JDK. A JRE is not enough, we need `javac`
+* Berkeley Yacc - look for `byacc` , `pbyacc` or `byaccj` 
+ 
 
 ## Recompile the Compiler (Unix)
 
@@ -29,27 +30,17 @@ Recompiling the compiler is only necessary if you are about to contribute to the
 
       `make fetch-fregec.jar`
 
-* check if the Makefile macros JAVAC, YACC and JAVA point to the correct executables
-* the Makefile macro JAVA defines the property `-Dfrege.javac`. You can specify here a different path for the java compiler that is to be called from the frege compiler. For example, suppose you need JDK 6 for your daily work, so that `java` and `javac` call the JDK 6 binaries. You could then rename or alias the JDK 7 binaries with `java7` and `javac7`. In this case, settings could look like
-  
-```
-    JAVAC=javac7
-    JAVA=java7 "-Dfrege.javac=javac7 -J-Xmx512m"
-```
-  
-  or, better yet
-  
-      JAVA=java7 "-Dfrege.javac=internal -J-Xmx512m"
+  (This uses `curl` - if you don't have `curl` installed, you'll have to download manually.)
 
-  For this to work, the `java7` command must be the one from the JDK. In the JRE, the internal java compiler is not available.
+* check if the Makefile macros JAVAC and JAVA point to the correct executables. In particular, the JAVA macro must name a `java` command from a **Java9** SDK, while the JAVAC must be a `javac` from at least a Java8 SDK. (It doesn't have to be an Oracle JDK - openjdk works fine, for instance.)
 
-If you work with JDK7 or JDK8, the standard settings in the `Makefile` should be fine.
+* the TARGET macro specifies the minimum JVM version the compiler (and the code it produces) can run under. It is set to `1.8` currently. If you want a compiler that can produce code that can run with Java7, set it to `1.7`. Whenever you change the TARGET, a `make clean` is strongly advised.
 
 Run the following command:
 
     make runtime compiler
 
-The build will take a while and consists of the following main steps:
+The build will take about 5 minutes and consists of the following main steps:
 
 * compilation of the compiler sources and library sources needed in the compiler with `fregec.jar`
 * compilation of the same with the compiler built in the first step
