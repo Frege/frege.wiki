@@ -129,16 +129,6 @@ A sequence of characters included in grave accent marks `´` denotes a value of 
     foo ´^A´ = "string starts with an 'A'"
     foo _    = "string does not start with an 'A'"
 
-
-##2.7 Layout 
-
-  * The token following a `where`, `let`, `do` or `of` keyword must be an opening brace or it must be more indented than the current level, otherwise the layout algorithm will insert a closing brace which will result in a syntax error. In other words, the token sequence { } will never be inserted.
-  * The handling of layout is a pure lexical matter in Frege, hence, it is not possible to insert a closing brace “if an illegal lexeme is encountered at a point where a close brace would be legal”.
-  * However, a closing brace is inserted before the keyword `in` regardless of the indentation unless it is already preceded by a closing brace. Therefore one can still write let expressions without braces on a single line like so: 
-
-`let a = 6; b=7 in a*b`
-
-
 ##3 Expressions, Patterns
 
   * `do` expressions are terms (known as _aexp_ in the Haskell 2010 Report). This often allows us to write monadic expressions that appear as function arguments without using the dollar operator.
