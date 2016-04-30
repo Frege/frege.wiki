@@ -1,6 +1,6 @@
 There are multiple ways to create web applications with Frege.
 * bare-bones Java Servlet support
-* creating REST services with sparkjava
+* creating REST services with sparkjava plus DB access and view technology options
 * full-stack webapps through Grails integration
 
 Servlet Support
@@ -13,9 +13,11 @@ This approach is also used in the [online repl](http://try.frege-lang.org) and t
 can be found [here](https://github.com/Frege/try-frege/tree/master/try-frege-web/src/main).
 
 
-REST APIs with Spark
+REST APIs with Spark, DB, templating, and Angular
 --------------------
 The Frege-Spark integration is available [here](https://github.com/fregelab/chinook) consisting of [chinook](https://github.com/fregelab/chinook) for the REST access, [sirocco](https://github.com/fregelab/sirocco) for database access, and [diablo](https://github.com/fregelab/diablo) for html templating.
+
+A full stack approach with views in Angular is provided by [rayokota](https://github.com/rayokota/generator-angular-chinook).
 
 Grails integration
 ------------------
