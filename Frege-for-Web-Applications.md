@@ -15,7 +15,7 @@ can be found [here](https://github.com/Frege/try-frege/tree/master/try-frege-web
 
 REST APIs with Spark
 --------------------
-The Frege-Spark integration is available [here](https://github.com/januslynd/chinook).
+The Frege-Spark integration is available [here](https://github.com/fregelab/chinook) consisting of [chinook](https://github.com/fregelab/chinook) for the REST access, [sirocco](https://github.com/fregelab/sirocco) for database access, and [diablo](https://github.com/fregelab/diablo) for html templating.
 
 Grails integration
 ------------------
