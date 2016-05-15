@@ -19,7 +19,7 @@ We're often asked about the rationale behind this choice and here are some:
 The alternative would be to have a less flexible and convenient native interface. 
 
 * The `javac` compiler is highly optimized and continuously improved for various platforms and JVMs. This is all work that we don't have to do.
-* Having the Java source code available opens all kinds of possibilities to use other compilers/transpilers like the ones for Java-to-JavaScript or Java-to-Dalvik (for Android).
+* Having the Java source code available opens all kinds of possibilities to use other compilers/transpilers like the ones for Java-to-JavaScript or Java-to-Dex (for Android).
 * The Frege compiler depends only on the JDK and nothing else.
 * The approach is future proof. For example, it is likely that radical changes proposed for the Java language like value types and primitive types as type parameters will not be possible without corresponding JVM changes. In the latter case, all what we'd have to do in the Frege backend would be to comment the code that is there to make sure that no primitive type ever appears as a type argument, and we're done and ready for the new era. In the former case, we could as well get away with doing nothing and still profit from the enhancements.
 
