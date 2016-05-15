@@ -1,5 +1,7 @@
 Frege compiles to Java source code, instead of directly emitting Java byte code.
-We use the `javac` Java compiler for that purpose.
+For that purpose we use a Java compiler (either the  eclipse compiler in the Frege IDE, or the one that comes with the JDK). In any case, the java compilation is just a method call and runs in the current JVM, though we have also the possibility to run an extra process to invoke an arbitrary java compiler of your choice.
+
+Note: in the following, we're referring to the software that does the java compilation for us as `javac` for simplicity. Again, that does not mean we need to fire up a process that runs `javac.exe` or some such.
 
 We're often asked about the rationale behind this choice and here are some:
 
