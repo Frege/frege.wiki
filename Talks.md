@@ -1,10 +1,11 @@
 ## Upcoming
-* JUG Kassel, 19. Mai 2016
 * JUG Ostfalen, 18. Oct 2016
 * Java Forum Nord, STM with Frege, 19. Oct 2016
+* WJAX Munich, Nov 8.-10.
 * JUG Göttingen, 23. Nov 2016
 
 ## Historic
+* JUG Kassel, 19. Mai 2016 (video coming...)
 * [JUG Saxony](http://www.jugsaxony.org/event/frege-konsequent-funktionale-programmierung-fuer-die-jvm/), Dresden, 28. April 2016
 * [JUG Luzern](http://www.jug.ch/html/events/2016/frege.html), 12. April 2016, 17:15
 * STM with Frege: Parallel, Heidelberg, 6. April 2016. [Slides](http://de.slideshare.net/Mittie/software-transactional-memory-stm-in-frege)
