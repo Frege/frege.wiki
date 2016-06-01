@@ -5,7 +5,7 @@
 * JUG Göttingen, 23. Nov 2016
 
 ## Historic
-* JUG Kassel, 19. Mai 2016 (video coming...)
+* JUG Kassel, 19. Mai 2016 [2h video, german](https://www.youtube.com/watch?v=pef3GwktgtM)
 * [JUG Saxony](http://www.jugsaxony.org/event/frege-konsequent-funktionale-programmierung-fuer-die-jvm/), Dresden, 28. April 2016
 * [JUG Luzern](http://www.jug.ch/html/events/2016/frege.html), 12. April 2016, 17:15
 * STM with Frege: Parallel, Heidelberg, 6. April 2016. [Slides](http://de.slideshare.net/Mittie/software-transactional-memory-stm-in-frege)
