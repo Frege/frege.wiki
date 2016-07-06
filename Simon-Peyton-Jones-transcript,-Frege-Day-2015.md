@@ -18,7 +18,7 @@ A full day is dedicated to the Haskell implementor's workshop, where also approa
 
 **SPJ**: "How do you handle the subtyping?"
 
-Ingo: "We don't. That is: Frege has no notion of subtyping. We can still interoperate with Java, though. To this end, we have changed the FFI. It needs to be different for Java anyway. We enhanced it to cover not only functions but also types. This allows us to keep the subtyping issue isolated in the FFI. We call that 'native declarations'."
+**Ingo**: "We don't. That is: Frege has no notion of subtyping. We can still interoperate with Java, though. To this end, we have changed the FFI. It needs to be different for Java anyway. We enhanced it to cover not only functions but also types. This allows us to keep the subtyping issue isolated in the FFI. We call that 'native declarations'."
 
 **SPJ**: "But then, you have to declare every single type and method that you are using, right? Isn't that too much effort?"
 
