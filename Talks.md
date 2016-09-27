@@ -5,6 +5,12 @@
 * JUG Göttingen, 23. Nov 2016
 
 ## Historic
+* Frege events at JavaOne 2016, San Francisco
+  * *Tutorial*: Adventures with Extreme Types in a Purely Functional Language [TUT1288]
+  * *Session*: Extremely Typed: Haskell for the JVM [CON1287] 
+  * *Session*: FregeFX: Pure Functions and Explicit Effects for JavaFX [CON1292] 
+  * *Panel*: Emerging Languages Bowl 2016: The Quest for Supremacy Continues [CON2282]
+    * **Frege won the language competition - again!** Presenting [FregeChat](https://github.com/Dierk/FregeChat)
 * JUG Kassel, 19. Mai 2016 [2h video, german](https://www.youtube.com/watch?v=pef3GwktgtM)
 * [JUG Saxony](http://www.jugsaxony.org/event/frege-konsequent-funktionale-programmierung-fuer-die-jvm/), Dresden, 28. April 2016
 * [JUG Luzern](http://www.jug.ch/html/events/2016/frege.html), 12. April 2016, 17:15
