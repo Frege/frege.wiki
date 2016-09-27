@@ -1,4 +1,5 @@
 ## Upcoming
+* [Lambda World](http://www.lambda.world), Cadiz, Spain, 30. Sept 2016 (Tutorial)
 * JUG Ostfalen, 18. Oct 2016
 * Java Forum Nord, STM with Frege, 19. Oct 2016
 * WJAX Munich, Nov 8.-10.
