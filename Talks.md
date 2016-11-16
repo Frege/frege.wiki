@@ -3,8 +3,8 @@
 
 ## Historic
 * Oeredev, Malmö, Nov 11.-12. 
-  ** [Frege intro](https://vimeo.com/191005395), 
-  ** [Going safely parallel with pure functions, STM, and Frege](https://vimeo.com/191349798)
+  * [Frege intro](https://vimeo.com/191005395), 
+  * [Going safely parallel with pure functions, STM, and Frege](https://vimeo.com/191349798)
 * WJAX Munich, Nov 8.-10.
 * Java Forum Nord, STM with Frege, 19. Oct 2016
 * JUG Ostfalen, 18. Oct 2016
