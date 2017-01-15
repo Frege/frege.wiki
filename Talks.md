@@ -1,7 +1,7 @@
 ## Upcoming
-* JUG Göttingen, 23. Nov 2016
 
 ## Historic
+* JUG Göttingen, 23. Nov 2016
 * Oeredev, Malmö, Nov 11.-12. 
   * [Frege intro](https://vimeo.com/191005395), 
   * [Going safely parallel with pure functions, STM, and Frege](https://vimeo.com/191349798)
