@@ -1,4 +1,5 @@
 ## Upcoming
+* [RheinJUG](http://rheinjug.de), Düsseldorf, 30.3.2017, Frege: konsequent funktionale Programmierung für die JVM  
 
 ## Historic
 * JUG Göttingen, 23. Nov 2016
