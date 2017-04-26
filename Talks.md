@@ -1,6 +1,8 @@
 ## Upcoming
-* [JUG Hamburg, Special FP Day](https://www.meetup.com/de-DE/jug-hamburg/events/238652010/), 7.4.2017
+* JUG Freiburg, 23. May 2017
+
 ## Historic
+* [JUG Hamburg, Special FP Day](https://www.meetup.com/de-DE/jug-hamburg/events/238652010/), 7.4.2017
 * [RheinJUG](http://rheinjug.de), Düsseldorf, 30.3.2017, Frege: konsequent funktionale Programmierung für die JVM  
   * [video (2h, German)](http://mediathek.hhu.de/watch/52355264-5f24-4ff1-a8cb-6593d15fbfb9)
 * JUG Göttingen, 23. Nov 2016
