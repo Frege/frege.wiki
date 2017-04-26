@@ -9,7 +9,7 @@
 * Oeredev, Malmö, Nov 11.-12. 
   * [Frege intro](https://vimeo.com/191005395), 
   * [Going safely parallel with pure functions, STM, and Frege](https://vimeo.com/191349798)
-* WJAX Munich, Nov 8.-10.
+* WJAX Munich, Nov 8.-10. 2016 [video (GER)](https://jaxenter.de/frege-funktional-auf-der-jvm-54713)
 * Java Forum Nord, STM with Frege, 19. Oct 2016
 * JUG Ostfalen, 18. Oct 2016
 * [Lambda World](http://www.lambda.world), Cadiz, Spain, 30. Sept 2016 (Tutorial)
