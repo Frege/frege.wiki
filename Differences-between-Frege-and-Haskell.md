@@ -6,7 +6,7 @@ Frege, it is thus." Rather, I just write "thus".
 
 Words and phrases like "not yet", "currently", "at this time" etc. indicate the possibility that the incompatibility they refer to will be eliminated later.
 
-##General differences
+## General differences
 
   * The Foreign Function Interface is missing, instead of this there are language constructs to make Java types and methods usable. All primitive types are just Java types, and so is `String`.
 
@@ -16,7 +16,7 @@ Words and phrases like "not yet", "currently", "at this time" etc. indicate the 
 
   * The inferred types of let bound functions are not generalised.
 
-##Library/Prelude
+## Library/Prelude
 
 The Frege-Prelude defines many functions, type classes and types known from Haskell in a similar way. The goal is to implement most of the Haskell 2010 standard library in a most compatible way as far as this makes sense. 
 
@@ -36,7 +36,7 @@ There are no `Enum` instances for types `Double`  and `Float`. This implies that
 
 The type class hierarchy is different here. Monad implies Applicative and Bind, Bind and Applicative imply Apply, and Apply implies Functor.
 
-##1.4 Namespaces / 5 Modules
+## 1.4 Namespaces / 5 Modules
 
 The compilation unit is a _package_ or _module_, whose name is a dot-separated sequence of identifiers, where the last one must start with an uppercase letter. 
 Packages names are used only in import clauses. In all other cases, they are referenced by the simple name that was assigned in the import clause or, if there was none assigned, by the last component of the package name. This is known as _name space identifier_ .
@@ -67,12 +67,12 @@ or
 
 The empty import list prevents pollution of the namespace of the importing module.
 
-##2.3 Comments
+## 2.3 Comments
 
 Comments introduced with `{--` (block comment) or `---` (line comment) are treated as _documentation text_. Documentation text looks like a comment, but is syntactically a single token that may occur at certain points in the program only. The text of the comment makes it down to the compiled module (Java class file) from where it can be retrieved
 later, for example by documentation tools.
 
-##2.4 Identifiers and Operators
+## 2.4 Identifiers and Operators
 
   * `default`, `deriving`, `foreign` and `newtype` are not keywords.
   * `abstract`, `derive`, `false`, `native`, `package`, `private`, `protected`, `public` and `true` are keywords.
@@ -82,7 +82,7 @@ later, for example by documentation tools.
   * `!` and `?` are _unary_ operators. Unary operators bind yet stronger than function application, so that `f !a` is parsed as `f (!a)`
   * Frege has 18 precedence levels, 16 can be assigned to user defined operators.  
 
-##2.5 Numeric Literals
+## 2.5 Numeric Literals
 
 Frege accepts Java style numeric literals, except hexadecimal floating point literals. In addition, integer literals can have trailing groups of 3 digits separated by underscores.
 
@@ -114,7 +114,7 @@ Practical consequences are that flexibly typed numeric literals determine the ty
 
 Numeric literals with a suffix as well as octal or hexadecimal integer literals are not felxibly typed.
 
-##2.6 Character and String Literals
+## 2.6 Character and String Literals
 
 Character and string literals are the same as in Java. A string literal denotes a value of type `String`. A string value is not a list of characters but an instance of the Java class `java.lang.String`.
 
@@ -122,14 +122,14 @@ There exists a type class `ListSource` in the Prelude that abstracts over types 
 
 Besides the more general and lazy `toList`, the Prelude functions `packed` and `unpacked` convert eagerly from lists of characters to strings and back.
 
-##Regular expression literals
+## Regular expression literals
 
 A sequence of characters included in grave accent marks `´` denotes a value of type `Regex`, which is the Frege incarnation of `java.util.regex.Pattern`. When used as patterns, `Regex` literals will check `String` arguments, like in
 
     foo ´^A´ = "string starts with an 'A'"
     foo _    = "string does not start with an 'A'"
 
-##3 Expressions, Patterns
+## 3 Expressions, Patterns
 
   * `do` expressions are terms (known as _aexp_ in the Haskell 2010 Report). This often allows us to write monadic expressions that appear as function arguments without using the dollar operator.
   * There is a whole range of syntactic sugar for field access, test for field existence, nondestructive update of data values with fields and nondestructive change of values through application of functions to fields. This applies to algebraic data types that have constructors with field labels.
@@ -154,7 +154,7 @@ binds `f` to a function that takes 2 strict arguments.
 
 The rule of thumb is to put sub patterns and arguments of function bindings in parentheses when they are more complex than `!v`, because the syntax works _exactly_ like on the right hand side.
 
-##4.2 User-Defined Datatypes
+## 4.2 User-Defined Datatypes
 
   * No constraints can be specified in constructor declarations.
   * Infix notation can not be used in constructor declarations (but is possible in constructor application).
@@ -169,13 +169,13 @@ have polymorphic function types, even higher ranked ones. Note that type variabl
   * Strictness flags on individual fields are possible, by writing a `!` before the field name. In traditional constructor definitions there are no field labels, hence such constructors are all lazy.
   * Any Java class or interface can be declared as an abstract Frege types. A value of such a type can only be constructed and inspected by native functions.
 
-##4.2.3 Datatype Renamings
+## 4.2.3 Datatype Renamings
 
 There is no `newtype` keyword. An algebraic data type with exactly one constructor with exactly one field serves the same purpose. It follows, that in Frege there is no equivalent for Haskell's
 
     data Lifted a = L a
 
-##4.3.2 Instance Declarations
+## 4.3.2 Instance Declarations
 
   * Type synonyms in instance declarations are allowed.
   * The arguments to a type constructor need not be distinct type variables, they can also be type applications or the same type variable can be used more than once. However, since at most one instance per class and type constructor may be in place, this is not generally recommended. In addition, I am not sure if this will work with multi-parameter classes and instances (not yet implemented), so the best bet is to stick with the Haskell 2010 rules.
@@ -209,7 +209,7 @@ This is equivalent to
 
 The advantage being that the "all in one" form will compile as long as the "overall" interface of C (here foo, bar, baz) does not change. The library maintainer could alter the hierarchy behind C, for example by splitting B into B1 and B2 or adding another super class to A. OTOH, the library consumer does not even have to know that A and B exist.
 
-##4.3.3 Derived Instances
+## 4.3.3 Derived Instances
 
 A variant of the instance declaration uses the keyword `derive` in place of `instance` and lacks a where clause. It serves the same purpose as the deriving keyword in Haskell, but because it is independent of the data declaration it can occur everywhere
 an instance declaration can, even in a different module. Hence, class, data and derive declarations could be in up to 3 different modules.
@@ -225,7 +225,7 @@ derive Eq  (T a b c)
 Currently, instances for `Eq`, `Ord`, `Show`, `Enum` and `Bounded` can be derived.
 Derived `Show` instances currently do not show field labels/record syntax.
 
-##8 Foreign Function Interface
+## 8 Foreign Function Interface
 
 Frege has language constructs to
   * use any existing Java primitive, class or interface type as abstract data type. Actually, all basic types like Bool, Char, Int, Long, Integer, Float, Double, String, Regex are just abstract datatypes borrowed from Java.
@@ -233,7 +233,7 @@ Frege has language constructs to
 
 While the interoperability with other languages is not strictly restricted to Java it certainly can't cross the border of the JVM.
 
-##Miscellaneous
+## Miscellaneous
 
 The standard type class hierarchy deviates from the Haskell standard, especially for numeric classes and for monadic ones, where we follow the `Monad` is an `Applicative` is a `Functor` approach.
 
