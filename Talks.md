@@ -1,7 +1,11 @@
 ## Upcoming
-* JUG Freiburg, 23. May 2017
+* a talk, a tutorial, and a panel at [JavaOne SF](https://events.rainfocus.com/catalog/oracle/oow17/catalogjavaone17?search=Frege), Oct 2017
+* BaselOne Oct 19th
+* keynote at digicomp conference, Zürich, Oct 23rd
+* JBFOne, FiduciaGAD, Munich, Nov 23rd
 
 ## Historic
+* JUG Freiburg, 23. May 2017
 * [JUG Hamburg, Special FP Day](https://www.meetup.com/de-DE/jug-hamburg/events/238652010/), 7.4.2017
 * [RheinJUG](http://rheinjug.de), Düsseldorf, 30.3.2017, Frege: konsequent funktionale Programmierung für die JVM  
   * [video (2h, German)](http://mediathek.hhu.de/watch/52355264-5f24-4ff1-a8cb-6593d15fbfb9)
