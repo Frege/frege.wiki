@@ -9,7 +9,6 @@
 * [JUG Hamburg, Special FP Day](https://www.meetup.com/de-DE/jug-hamburg/events/238652010/), 7.4.2017
 * [RheinJUG](http://rheinjug.de), Düsseldorf, 30.3.2017, Frege: konsequent funktionale Programmierung für die JVM  
   * [video (2h, German)](http://mediathek.hhu.de/watch/52355264-5f24-4ff1-a8cb-6593d15fbfb9)
-* Lech Glowiak at Lambda Days, Poland, 2016: https://www.youtube.com/watch?v=YxUCZ4DDNmk
 * Naresh K. introducing Frege at Functional Conf '16 Bangalore: https://www.youtube.com/watch?v=k1Vc0gI_DhU&t=7s
 * JUG Göttingen, 23. Nov 2016
 * Oeredev, Malmö, Nov 11.-12. 
@@ -31,7 +30,7 @@
 * STM with Frege: Parallel, Heidelberg, 6. April 2016. [Slides](http://de.slideshare.net/Mittie/software-transactional-memory-stm-in-frege)
 * JUG Hamburg 5. April 2016
 * [Pure Functional Programming on the JVM with Frege](https://github.com/mmisamore/fregetalk) London, Canada. March 2, 2016.
-* [Lambda Days 2016](http://www.lambdadays.org/lambdadays2016/lech-gowiak) Cracow PL, 18.-19. Feb 2016 [slides](https://github.com/LGLO/LambdaDays2016/blob/master/slides.pdf)
+* Lech Glowiak at [Lambda Days 2016](http://www.lambdadays.org/lambdadays2016/lech-gowiak) Cracow PL, 18.-19. Feb 2016 [slides](https://github.com/LGLO/LambdaDays2016/blob/master/slides.pdf) [video](https://www.youtube.com/watch?v=k1Vc0gI_DhU&t=7s)
 * [JFokus 3h tutorial](http://www.jfokus.se/jfokus/schedule.jsp) Stockholm, 8.-10. Feb 2016 (Monday morning)
 * [OOP](http://www.oop-konferenz.de/oop2016/konferenz/konferenzprogramm/sessiondetails/action/detail/session/do-13-1/title/frege-purely-functional-programming-for-the-jvm.html) Munich, 1.-5. Feb 2016 (Thursday afternoon)
   * STM Quicky [screencast, german](https://www.youtube.com/watch?v=mu6urVc2Z8Q)
