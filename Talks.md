@@ -1,10 +1,11 @@
 ## Upcoming
-* a talk, a tutorial, and a panel at [JavaOne SF](https://events.rainfocus.com/catalog/oracle/oow17/catalogjavaone17?search=Frege), Oct 2017
-* BaselOne Oct 19th
-* keynote at digicomp conference, Zürich, Oct 23rd
 * JBFOne, FiduciaGAD, Munich, Nov 23rd
 
 ## Historic
+* keynote at digicomp conference, Zürich, Oct 23rd
+* BaselOne Oct 19th
+* a talk, a tutorial, and a panel at [JavaOne SF](https://events.rainfocus.com/catalog/oracle/oow17/catalogjavaone17?search=Frege), Oct 2017
+  * Emerging languages competition: Frege **did win - for the third time in a row**! Well, the competition didn't show up and so we plunged into some audience-driven exploration of the language. In the end, the audience demanded that we claim victory.
 * JUG Freiburg, 23. May 2017
 * [JUG Hamburg, Special FP Day](https://www.meetup.com/de-DE/jug-hamburg/events/238652010/), 7.4.2017
 * [RheinJUG](http://rheinjug.de), Düsseldorf, 30.3.2017, Frege: konsequent funktionale Programmierung für die JVM  
