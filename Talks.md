@@ -1,8 +1,9 @@
 ## Upcoming
-* JBFOne, FiduciaGAD, Munich, Nov 23rd
 
 ## Historic
-* keynote at digicomp conference, Zürich, Oct 23rd
+* JBFOne, FiduciaGAD, Munich, Nov 23rd
+  * **Best talk of the conference Award**
+* Keynote at digicomp conference, Zürich, Oct 23rd
 * BaselOne Oct 19th
 * a talk, a tutorial, and a panel at [JavaOne SF](https://events.rainfocus.com/catalog/oracle/oow17/catalogjavaone17?search=Frege), Oct 2017
   * Emerging languages competition: Frege **did win - for the third time in a row**! Well, the competition didn't show up and so we plunged into some audience-driven exploration of the language. In the end, the audience demanded that we claim victory.
