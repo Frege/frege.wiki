@@ -1,4 +1,6 @@
 ## Upcoming
+* [JFokus](https://www.jfokus.se/jfokus/talks.jsp#BenefitsofFunctional), Stockholm, 5.-7. Feb. 2018
+* Keynote at [Java Summit](https://www.youtube.com/watch?v=F1V_PJkW7lM), Bucharest, 18. May 2018
 
 ## Historic
 * JBFOne, FiduciaGAD, Munich, Nov 23rd
