@@ -33,6 +33,7 @@
 * [JUG Luzern](http://www.jug.ch/html/events/2016/frege.html), 12. April 2016, 17:15
 * STM with Frege: Parallel, Heidelberg, 6. April 2016. [Slides](http://de.slideshare.net/Mittie/software-transactional-memory-stm-in-frege)
 * JUG Hamburg 5. April 2016
+* [JUG Görlitz](http://www.jug-gr.de/2016/03/30/haskell_frege.html) March 30, 2016
 * [Pure Functional Programming on the JVM with Frege](https://github.com/mmisamore/fregetalk) London, Canada. March 2, 2016.
 * Lech Glowiak at [Lambda Days 2016](http://www.lambdadays.org/lambdadays2016/lech-gowiak) Cracow PL, 18.-19. Feb 2016 [slides](https://github.com/LGLO/LambdaDays2016/blob/master/slides.pdf) [video](https://www.youtube.com/watch?v=k1Vc0gI_DhU&t=7s)
 * [JFokus 3h tutorial](http://www.jfokus.se/jfokus/schedule.jsp) Stockholm, 8.-10. Feb 2016 (Monday morning)
