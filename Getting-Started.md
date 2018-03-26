@@ -9,7 +9,7 @@ There is also special support for build systems like maven, leinigen, and gradle
 
   * computer with 256MB memory available to user processes. For compiling very large programs (like the yacc generated parser of the frege compiler, approx. 1800 functions on 40000 lines), 3 to 4 times more memory will be needed.
   * 50MB disk space for the unpacked downloads.
-  * a Java 7 or Java 8 JDK.
+  * a Java 7 or Java 9 (or higher) JDK.
 
 ### You should already know ...
 
