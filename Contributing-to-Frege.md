@@ -32,7 +32,7 @@ Recompiling the compiler is only necessary if you are about to contribute to the
 
   (This uses `curl` - if you don't have `curl` installed, you'll have to download manually.)
 
-* check if the Makefile macros JAVAC and JAVA point to the correct executables. In particular, the JAVA macro must name a `java` command from a **Java9** SDK, while the JAVAC must be a `javac` from at least a Java8 SDK. (It doesn't have to be an Oracle JDK - openjdk works fine, for instance.)
+* check if the Makefile macros JAVAC and JAVA point to the correct executables. In particular, the JAVA macro must name a `java` command from a **Java9** SDK, while the JAVAC must be a `javac` from at least a ***Java9*** SDK. Java8 will not work because bug of javac. (It doesn't have to be an Oracle JDK - openjdk works fine, for instance.)
 
 * the TARGET macro specifies the minimum JVM version the compiler (and the code it produces) can run under. It is set to `1.8` currently. If you want a compiler that can produce code that can run with Java7, set it to `1.7`. Whenever you change the TARGET, a `make clean` is strongly advised.
 
