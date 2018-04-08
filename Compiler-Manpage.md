@@ -107,11 +107,11 @@ start the interactive command line interpreter. No additional command line argum
 
 These options determine how types are presented in compiler diagnostic messages, but also in tools that use the compiler code like IDE and documentation tool. Two choices are to be made: should the compiler use unicode or ASCII symbols? And, from which alphabet to draw characters to construct type variable names?
 
-  - `-ascii`  use ASCII symbols for `forall`, `->`, `=>` and `::`
+  - `-ascii`  use ASCII symbols for `forall`, `->`, `=>` and `::` and also refrain from using exotic characters in the generated java code.
   - `-symbols` use `∀`, `→`, `⇒` and `∷` instead. This is the default.
-  - `-latin` construct variable names from the latin alphabet
+  - `-latin` construct variable names from the latin alphabet.
   - `-greek` construct variable names from the greek alphabet. This is the default.
-  - `-fraktur` construct variable names from fraktur letters
+  - `-fraktur` construct variable names from fraktur letters.
 
 Here is the type of `return` with `-ascii -latin` and `-symbols -fraktur` for contrast:
 
