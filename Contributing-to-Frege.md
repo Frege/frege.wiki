@@ -40,10 +40,6 @@ Run the following command to get a compiler that runs under Java 1.8 and higher:
 
     make runtime compiler
 
-Run the following command to get a distributable compiler jar that runs under Java 1.7 or higher:
-
-    make TARGET=1.7 clean runtime dist
-
 The build will take about 5 minutes and consists of the following main steps:
 
 * compilation of the compiler sources and library sources needed in the compiler with `fregec.jar`
@@ -67,9 +63,13 @@ This will
 * compile the frege tools
 * compile some modules that conatin only quickcheck tests, and run the tests afterwards
 
-Finally, to produce a slim jar that can be used with the eclipse plugin adn the repl
+Finally, to produce a slim jar that can be used with the eclipse plugin and the repl
 
     make dist
+
+It is of course possible to do this in one go. Here is how to create a distributable frege jar for use in Java 1.7:
+
+    make TARGET=1.7 clean runtime dist
 
 The 3 builds are necessary for the following reason: The first build uses the *old* compiler in `fregec.jar` to build a compiler that incorporates your changes. The second build uses the changed compiler and tries to build a second compiler. If this works, and the second compiler itself can successfully create the 3rd compiler and if that one produces the same code as the second one (for a test program, say, where you test the new features), then (and only then) it is reasonable to assume that you didn't break anything.
 
