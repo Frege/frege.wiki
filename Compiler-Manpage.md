@@ -1,10 +1,12 @@
 # NAME
 
-fregec - command line compiler for the Frege language
+fregec.jar - command line compiler for the Frege language
 
 # SYNOPSIS
 
     java -Xss2m  [-Dfrege.javac=javac-command] -jar fregec.jar [ FLAGS ] ITEM ...
+    java -jar fregec.jar -version
+    java -jar fregec.jar -repl
 
 # DESCRIPTION
 
@@ -32,7 +34,7 @@ As of 3.22.524, it is assumed that no dependencies exist between the source file
 
 In make mode, all source files given on the command line or found in directories given on the command line are first parsed to find out the module name and their dependencies. Likewise, if a module name is given, its corresponding source file is looked up in the source path and gets parsed. 
 
-The result of this dependency analysis is an initial set of modules that will get (re)compiled unless they are up to date. This set gets subsequently extended by the modules that are found as dependencies during parsing. The dependencies are also parsed in turn if there is a corresponding source file, in order to find even more dependencies transitivly. Which are, of course, parsed to get still more dependencies ...
+The result of this dependency analysis is an initial set of modules (and, since 3.24.400, java classes) that will get (re)compiled unless they are up to date. This set gets subsequently extended by the modules that are found as dependencies during parsing. The dependencies are also parsed in turn if there is a corresponding source file, in order to find even more dependencies transitivly. Which are, of course, parsed to get still more dependencies ...
 
 The handling of modules specified on the command line and modules found during dependency analysis differs insofar as for the latter it is ok when there is no source file present in the sourcepath. If a corresponding class file can be found, it is assumed that it is a library module which is up to date and does not need a rebuild.
 
@@ -47,6 +49,19 @@ A module will be recompiled in the following cases:
 Recompilation of a module takes place only after all dependencies have been checked and their recompilations, if any, were successful. The order of the _ITEMs_ on the command line is thus irrelevant, they are processed in dependency order.
 
 Make mode employs concurrency whenever possible. Parsing of source files can be done concurrently with any other activity. Modules that do not depend on each other can be compiled in parallel. If some module needs to get compiled, all modules that depend on it can be compiled as soon as the code generation finishes successfully, and the java compilation phase runs concurrently.
+
+**New since 3.24.400**: The compiler finds out on what java classes a frege module depends, and if the corresponding source files exist in the sourcepath, it compiles them with `javac` before frege compilation continues for that module. 
+
+## Interpreter (REPL)
+
+If the REPL code is included in the distribution (which should be the case from version 3.24.400 on), the commands
+
+    java -jar fregec.jar --repl
+    java -jar fregec.jar -repl
+    java -jar fregec.jar repl
+    java -jar fregec.jar
+
+start the interactive command line interpreter. No additional command line arguments are allowed.
 
 # FLAGS
 
