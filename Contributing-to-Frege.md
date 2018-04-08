@@ -73,6 +73,14 @@ It is of course possible to do this in one go. Here is how to create a distribut
 
 The 3 builds are necessary for the following reason: The first build uses the *old* compiler in `fregec.jar` to build a compiler that incorporates your changes. The second build uses the changed compiler and tries to build a second compiler. If this works, and the second compiler itself can successfully create the 3rd compiler and if that one produces the same code as the second one (for a test program, say, where you test the new features), then (and only then) it is reasonable to assume that you didn't break anything.
 
+## My dist artefact does not contain the REPL. How comes?
+
+For this to work, you need to `git clone` the [frege interpreter](https://github.com/Frege/frege-interpreter) and the [frege repl](https://github.com/Frege/frege-repl) projects into sibling directories of your frege clone (that is, do the `git clone` from the same directory you were in when cloning the frege repository).
+
+In addition, make a subdirectory lib in your frege project and copy a jline jar there (for example, from [here](https://github.com/jline/jline2/releases/tag/jline-2.13)).
+
+That's all. Your next `make dist` should compile and add the REPL.
+
 ## When recompiling doesn't work
 
 Because the Frege compiler is self hosting, it cannot be guaranteed at all times that you can do the following:
