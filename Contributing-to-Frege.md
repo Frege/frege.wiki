@@ -36,9 +36,13 @@ Recompiling the compiler is only necessary if you are about to contribute to the
 
 * the TARGET macro specifies the minimum JVM version the compiler (and the code it produces) can run under. It is set to `1.8` currently. If you want a compiler that can produce code that can run with Java7, set it to `1.7`. Whenever you change the TARGET, a `make clean` is strongly advised.
 
-Run the following command:
+Run the following command to get a compiler that runs under Java 1.8 and higher:
 
     make runtime compiler
+
+Run the following command to get a distributable compiler jar that runs under Java 1.7 or higher:
+
+    make TARGET=1.7 clean runtime dist
 
 The build will take about 5 minutes and consists of the following main steps:
 
