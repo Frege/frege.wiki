@@ -2,6 +2,10 @@
 
 This page provides a quick overview of added or changed features and when they have been introduced.
 
+## Winter 2015/2016
+
+* completely new code generation produces generic java code.
+
 ## Summer 2015
 
 Starting with 3.23.288
