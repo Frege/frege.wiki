@@ -81,6 +81,14 @@ In addition, make a subdirectory lib in your frege project and copy a jline jar 
 
 That's all. Your next `make dist` should compile and add the REPL.
 
+## I get errors when `make dist` compiles the REPL
+
+You probably use a JDK that does not contain JavaFX. You can't compile the REPL this way.
+You have two options:
+
+1. get yourself a JDK that does contain JavaFX
+2. build a JAR without REPL by moving `frege-interpreter` and/or `frege-repl` elsewhere so that they are not siblings of `frege/` 
+
 ## When recompiling doesn't work
 
 Because the Frege compiler is self hosting, it cannot be guaranteed at all times that you can do the following:
