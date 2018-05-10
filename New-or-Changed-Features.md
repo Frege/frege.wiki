@@ -2,6 +2,24 @@
 
 This page provides a quick overview of added or changed features and when they have been introduced.
 
+### May 10, 2018
+
+* because of the fix for #357, the strictness for some externally used function changes. Published eclipse-plugin 3.25.39 that will be able to work with frege jars that incorporate this fix.
+* published 3.25.41 
+
+### April 27, 2018
+
+* start work on major version 3.25 that will contain a rework of the native interface with automatic detection of native classes and functions.
+* removal of so called *mutable only* types from the standard library
+
+## Spring 2018
+
+* fix dozens of bugs and issues over the course of 2 years
+* enhance kind system to deal with bounded generics and wildcards, **extends** and **super** are now keywords
+* publish 3.24.400 as the official 3.24 release based on Java 1.8 or higher
+* the REPL is now part of the releases
+* Frege compiler looks for java dependencies in the source path and compiles them before they're needed
+
 ## Winter 2015/2016
 
 * completely new code generation produces generic java code.
