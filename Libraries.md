@@ -42,7 +42,7 @@ These libraries will be needed in various application domains.  TODO: Document i
 | Data Structures | | |
 | Benchmarking | | criterion |
 | Parsing / pretty printing | | parsec |
-| Streams | | conduit, pipes, io-streams, machines |
+| Streams | | [conduit][frege-conduit], pipes, io-streams, machines |
 | Serialization | | binary, cereal |
 | File Formats | | json, csv, xml |
 | Package management | | |
@@ -50,6 +50,8 @@ These libraries will be needed in various application domains.  TODO: Document i
 | Databases | |  |
 | IDE | | hoogle, hlint, intellij, eclipse |
 | Lens | | |
+
+[frege-conduit]: https://github.com/matil019/frege-conduit
 
 # Application Domain Libraries
 
