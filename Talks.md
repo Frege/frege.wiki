@@ -1,4 +1,6 @@
 ## Upcoming
+* [ACGNJ, JUG New Jersey](https://www.meetup.com/Amateur-Computer-Group-of-New-Jersey-ACGNJ/events/rpdppqybchbqb/), online, 14 May 2020
+* JUG New York, July 2020 (details will follow)
 
 ## Historic
 * [JFokus](https://www.jfokus.se/jfokus/talks.jsp#BenefitsofFunctional), Stockholm, 5.-7. Feb. 2018
