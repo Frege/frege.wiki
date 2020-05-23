@@ -61,7 +61,7 @@ This will
 
 * compile the part of the standard library that is not used by the compiler itself
 * compile the frege tools
-* compile some modules that conatin only quickcheck tests, and run the tests afterwards
+* compile some modules that contain only quickcheck tests, and run the tests afterwards
 
 Finally, to produce a slim jar that can be used with the eclipse plugin and the repl
 
@@ -77,7 +77,7 @@ The 3 builds are necessary for the following reason: The first build uses the *o
 
 For this to work, you need to `git clone` the [frege interpreter](https://github.com/Frege/frege-interpreter) and the [frege repl](https://github.com/Frege/frege-repl) projects into sibling directories of your frege clone (that is, do the `git clone` from the same directory you were in when cloning the frege repository).
 
-In addition, make a subdirectory lib in your frege project and copy a jline jar there (for example, from [here](https://github.com/jline/jline2/releases/tag/jline-2.13)).
+In addition, make a subdirectory lib in your frege project and copy a jline jar there (for example, from [here](https://github.com/jline/jline2/releases/tag/jline-2.13) or [here](http://www.java2s.com/example/jar/j/download-jline2146jar-file.html)).
 
 That's all. Your next `make dist` should compile and add the REPL.
 
