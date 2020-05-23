@@ -1,8 +1,8 @@
 ## Upcoming
-* [ACGNJ, JUG New Jersey](https://www.meetup.com/Amateur-Computer-Group-of-New-Jersey-ACGNJ/events/rpdppqybchbqb/), online, 14 May 2020
 * JUG New York, July 2020 (details will follow)
 
 ## Historic
+* [ACGNJ, JUG New Jersey](https://www.meetup.com/Amateur-Computer-Group-of-New-Jersey-ACGNJ/events/rpdppqybchbqb/), online, 14 May 2020 [video recording](http://www.webwarren.com/ACGNJ-talks/Chime_Recordings/Meeting%20Recording%20-%20ACGNJ%20Java%20SIG-20200514.mp4)
 * [JFokus](https://www.jfokus.se/jfokus/talks.jsp#BenefitsofFunctional), Stockholm, 5.-7. Feb. 2018
 * Keynote at [Java Summit](https://www.youtube.com/watch?v=F1V_PJkW7lM), Bucharest, 18. May 2018
 * JBFOne, FiduciaGAD, Munich, Nov 23rd
