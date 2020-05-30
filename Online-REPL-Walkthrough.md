@@ -72,7 +72,7 @@ multiply m n = m * n
 ```
 Here, we use so-called patterns in the parameter list of the multiply function to short-circuit the special cases.
 
-If you view `myList` not as a constant but as a function with no parameters, then it can only be defined with one expression since no patterns can possibly apply. Hence the error message. _It is actually more
+If you view `myList` not as a constant but as a function with no parameters, then it can only be defined with one expression since no patterns can possibly apply. Hence the error message. _In most cases where this error message occurs, it is actually more
 likely that you forgot to add a parameter._
 
 > BTW: in a _pure_ language like Frege where functions have no visible side effects and return the same
