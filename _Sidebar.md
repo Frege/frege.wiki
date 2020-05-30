@@ -17,6 +17,7 @@
 
 **Documentation**
 * [Getting Started](Getting-Started)
+* [Online REPL](Online-REPL-Walkthrough)
 * [FAQ](Frequently-Asked-Questions)
 * [Language and API Reference](Language-and-API-Reference)
 * [[Libraries]]
