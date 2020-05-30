@@ -110,6 +110,98 @@ Some notes:
 The mind-expanding effect here is how the laziness of evaluation allows for referring to "values" that 
 will only become available later as part of the calculation.
 
+## Flexible yet fully safe dispatch
+
+We can combine two strings to form another string. \
+We can combine two lists to form another list. \
+We can combine two numbers to get another number. \
+We can combine two functions to get another function. \
+And so on...
+
+You see the pattern. We have some `a` and another `a`, combine them and get another `a`. 
+It is as easy and natural as Lego bricks and a construction that we just love in programming.
+
+In Frege, our combination operator is `<>` (which is short for the function `mappend`) and it lives
+in the module `Data.Monoid`:
+```
+frege> import Data.Monoid
+2: H .fr:2: unused import of Data.Monoid as Monoid
+
+frege> "a" <> "b"
+ab
+
+frege> [1,2] <> [3,4]
+[1,2,3,4]
+
+frege> (+1) <> (+2) <> (/2)
+Double->Double
+```
+> Your are missing the numbers? We will come to this in a second.
+
+Now, can we exploit this pattern to write a useful function that works for all such examples?
+Yes, we can. 
+
+Let's use the `fold` function to combine all entries in a list to produce a final result.
+We start with summing up `(+)`, starting at `0`, a list of numbers.
+```
+frege> fold (+) 0 [1,2,3,4]
+10
+```
+
+We can extend this to applying our combination operator to our examples above:
+```
+frege> fold (<>) "" ["a","b"]
+ab
+
+frege> fold (<>) [] [ [1,2], [3,4] ]
+[1,2,3,4]
+
+frege> fold (<>) id [ (+1), (+2), (/2) ]
+Double->Double
+```
+
+Nice, this now works for an arbitrary number of things to combine.
+But can we remove the duplication? All examples share the same operator, but the start value is
+different. Luckily, all such types (Monoids) also have a neutral element that we can start with.
+It is called `mempty`:
+```
+frege> merge = fold (<>) mempty
+function merge :: Monoid a => [a] -> a
+
+frege> merge ["a","b"]
+ab
+
+frege> merge [ [1,2], [3,4] ]
+[1,2,3,4]
+```
+The rather surprising fact is that in the definition of `merge`, we don't even know what type of 
+list we will get: a list of string, of lists, of functions? We only know it will be a list of some
+monoidal type.
+> In other languages you might think of Monoid as an interface, used as a generic type parameter like in `List<T extends Monoid>` but those an intrusively attached to your class. Frege is more flexible.
+
+### The issue with numbers
+
+Why haven't we used any plain numbers, yet? That's because they are monoidal in more than one way
+and we have to tell, which version we want:
+- numbers form a Monoid with `+` and `0` 
+- numbers form a Monoid with `*` and `1` 
+In order to distinguish between the two, we can wrap numbers in a _newtype_ (a construct that
+has no runtime overhead but allows distinction at compiletime). They are readily available in  
+module `Data.wrapper.Num` from which we use the monoidal `Sum` wrapper:
+```
+frege> import Data.wrapper.Num
+4: H .fr:4: unused import of Data.wrapper.Num as    Num
+
+frege> nums = map Sum [1,2,3,4]
+value nums :: [Sum Int]
+
+frege> merge nums
+Sum 10
+```
+Please note:
+- we can easily extract repeating patterns
+- the function dispatch is safe and predictable (no runtime trickery, reflection/dynamic invocation, or implicits)
+- we can make an existing type monoidal without touching its definition! 
 
 ## Converting to JSON
 
