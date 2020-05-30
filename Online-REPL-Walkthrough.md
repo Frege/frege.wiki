@@ -225,7 +225,6 @@ data Coordinate = Coordinate
     { lon :: Float
     , lat :: Float 
     }
-derive Show Coordinate
 
 --- Composed data structure for a weather observation at a location
 data Weather = Weather 
@@ -234,7 +233,6 @@ data Weather = Weather
     , desc  :: String
     , alert :: Maybe String
     }
-derive Show Weather
 
 --- How coordinates marshal to JSON
 instance ToJSON Coordinate where
@@ -258,3 +256,9 @@ run = toJSON $ Weather location 98 "overcast clouds" (Just "Excessive heat")
     location = Coordinate { lon = -122.09, lat = 37.39 }
 ```
 
+## Other
+
+You will find many other Frege sources that you can try in the online REPL in various places:
+- the [links](https://github.com/Frege/frege/blob/master/README.md#links) section on the home page
+- the frege core [examples](https://github.com/Frege/frege/tree/master/examples)
+- github [written in Frege](https://github.com/search?q=language%3AFrege)
