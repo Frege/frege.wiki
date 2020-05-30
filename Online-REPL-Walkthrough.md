@@ -27,7 +27,7 @@ frege> myList = [1,2,3]
 value myList :: [Int]
 ```
 The REPL tells you the type of the last evaluated expression.
-Read this as `myList` is of type (`::`) List (`[ ]`) of Integer (`Int`). 
+Read this as `myList` is of type (`::`) List (`[ ]`) of values of type Int (`Int`). 
 
 Now try to assign a new value to `myList`:
 ```
@@ -77,6 +77,39 @@ likely that you forgot to add a parameter._
 
 > BTW: in a _pure_ language like Frege where functions have no visible side effects and return the same
 value if given the same arguments, any function without arguments must return a constant value.
+
+## Laziness
+
+Frege is lazy - or to put it in formal terms - Frege evaluates in a non-strict approach. That means that arguments to a function call are not evaluated before the function call (strictly) but passed as expressions that can be evaluated later (and in many cases might never be evaluated).
+
+This allows for some nice effects in the REPL. For example `[1..]` generates an infinite list that would normally take infinite time to print but here is what happens in the REPL:
+```
+frege> [1..]
+[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,3
+```
+Since we only _need_ the first 30 numbers to print a result of 80 characters, the remaining numbers
+are never calculated.
+
+This leads to some interesting consequences. 
+
+The classical example is the endless list of Fibonacci numbers as
+```
+fib = 1n : 1n : zipWith (+) fib (tail fib)
+```
+```
+frege> fib
+[1,1,2,3,5,8,13,21,34,55,89,144,233,377,610,987,1597,2584,4181,6765,10946,17711,
+```
+Some notes:
+- `:` cons operator, prepend list with value
+- `1n` is the value 1 but as `Integer` (as opposed to `Int`), which is mapped to Java's BigInteger
+- `zipWith` see [API doc](http://www.frege-lang.org/doc/frege/prelude/PreludeList.html#zipWith)
+- `(+)` sectioning, same as `(\x y -> x + y)`
+- `tail` see [API doc](http://www.frege-lang.org/doc/frege/prelude/PreludeList.html#ListView.tail)
+
+The mind-expanding effect here is how the laziness of evaluation allows for referring to "values" that 
+will only become available later as part of the calculation.
+
 
 ## Converting to JSON
 
