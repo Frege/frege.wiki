@@ -114,8 +114,8 @@ will only become available later as part of the calculation.
 
 We can combine two strings to form another string. \
 We can combine two lists to form another list. \
-We can combine two numbers to get another number. \
-We can combine two functions to get another function. \
+We can combine two numbers to form another number. \
+We can combine two functions to form another function. \
 And so on...
 
 You see the pattern. We have some `a` and another `a`, combine them and get another `a`. 
@@ -141,7 +141,7 @@ Double->Double
 Now, can we exploit this pattern to write a useful function that works for all such examples?
 Yes, we can. 
 
-Let's use the `fold` function to combine all entries in a list to produce a final result.
+Let's use the `fold` function to merge all entries in a list to produce a final result.
 We start with summing up `(+)`, starting at `0`, a list of numbers.
 ```
 frege> fold (+) 0 [1,2,3,4]
@@ -163,7 +163,7 @@ Double->Double
 Nice, this now works for an arbitrary number of things to combine.
 But can we remove the duplication? All examples share the same operator, but the start value is
 different. Luckily, all such types (Monoids) also have a neutral element that we can start with.
-It is called `mempty`:
+It is called `mempty`.
 ```
 frege> merge = fold (<>) mempty
 function merge :: Monoid a => [a] -> a
@@ -174,10 +174,10 @@ ab
 frege> merge [ [1,2], [3,4] ]
 [1,2,3,4]
 ```
-The rather surprising fact is that in the definition of `merge`, we don't even know what type of 
-list we will get: a list of string, of lists, of functions? We only know it will be a list of some
+The rather surprising fact is that in the definition of `merge` we don't even know what type of 
+list we will get: a list of strings, of lists, of functions? We only know it will be a list of some
 monoidal type.
-> In other languages you might think of Monoid as an interface, used as a generic type parameter like in `List<T extends Monoid>` but those an intrusively attached to your class. Frege is more flexible.
+> In other languages you might think of Monoid as an interface, used as a generic type parameter like in `List<T extends Monoid>` but those are intrusively attached to your class at definition time. Frege is more flexible.
 
 ### The issue with numbers
 
@@ -185,6 +185,7 @@ Why haven't we used any plain numbers, yet? That's because they are monoidal in 
 and we have to tell, which version we want:
 - numbers form a Monoid with `+` and `0` 
 - numbers form a Monoid with `*` and `1` 
+
 In order to distinguish between the two, we can wrap numbers in a _newtype_ (a construct that
 has no runtime overhead but allows distinction at compiletime). They are readily available in  
 module `Data.wrapper.Num` from which we use the monoidal `Sum` wrapper:
@@ -202,6 +203,7 @@ Please note:
 - we can easily extract repeating patterns
 - the function dispatch is safe and predictable (no runtime trickery, reflection/dynamic invocation, or implicits)
 - we can make an existing type monoidal without touching its definition! 
+- There is more to know about Monoids. They must obey [laws](https://wiki.haskell.org/Monoid).
 
 ## Converting to JSON
 
