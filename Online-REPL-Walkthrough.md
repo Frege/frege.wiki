@@ -35,7 +35,7 @@ frege> myList = [5,6,7]
 2: E .fr:2: function binding without patterns must have only a single equation
 ```
 Here `E` calls out an error at line 2. You are not allowed to assign new values to 
-existing references. Never. (_We explain the error message later._)
+existing references. Never. (_We explain the error message below._)
 
 If you changed your mind, what `myList` should be, you either have to give it a new name 
 or reset the evaluation context:
@@ -57,6 +57,27 @@ frege> :reset
 frege> :browse
 
 ```
+### Explaining the error message
+
+When we tried to assign a new value to 'myList' we got the error message `function binding without patterns must have only a single equation`. This needs a bit of explanation.
+
+Since all references in Frege are immutable, we do not even get an error message like `you cannot change an immutable value`. That's supposed to be obvious.
+
+But there are cases when it looks like as if you would have multiple assignments. They occur for example when defining a function like `multiply m n = m * n` and you would like to care for the special value `0`, where we know the answer without calculating. 
+
+```
+multiply m 0 = 0
+multiply 0 n = 0
+multiply m n = m * n
+```
+Here, we use so-called patterns in the parameter list of the multiply function to short-circuit the special cases.
+
+If you view `myList` not as a constant but as a function with no parameters, then it can only be defined with one expression since no patterns can possibly apply. Hence the error message. _It is actually more
+likely that you forgot to add a parameter._
+
+> BTW: in a _pure_ language like Frege where functions have no visible side effects and return the same
+value if given the same arguments, any function without arguments must return a constant value.
+
 ## Converting to JSON
 
 Copy the following code in the editor and evaluate it.
