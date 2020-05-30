@@ -207,6 +207,9 @@ Please note:
 
 ## Converting to JSON
 
+Here comes an arguably more real-life example from an every-day programmer's task list:
+create a JSON representation of a given data structure.
+
 Copy the following code in the editor and evaluate it.
 
 This will show the `:load editor` command in the repl and some evaluation result.
@@ -215,30 +218,41 @@ You can now run the run function by typing `run` in the repl.
 ```haskell
 module examples.JSONExample where
 
-import Data.JSON
+import Data.JSON (toJSON)
 
-data Coordinate = Coordinate { lon :: Float, lat :: Float }
+--- Simple data structure to capture a coordinate as latitude and longitude.
+data Coordinate = Coordinate 
+    { lon :: Float
+    , lat :: Float 
+    }
 derive Show Coordinate
 
-data Weather = Weather { loc :: Coordinate
-                       , temp :: Int
-                       , desc :: String
-                       , alert :: Maybe String
-                       }
+--- Composed data structure for a weather observation at a location
+data Weather = Weather 
+    { loc   :: Coordinate
+    , temp  :: Int
+    , desc  :: String
+    , alert :: Maybe String
+    }
 derive Show Weather
 
+--- How coordinates marshal to JSON
 instance ToJSON Coordinate where
-  toJSON coord = Struct [ ("lon", toJSON coord.lon), ("lat", toJSON coord.lat) ]
+  toJSON coord = Struct 
+    [ ("lon", toJSON coord.lon)
+    , ("lat", toJSON coord.lat) 
+    ]
 
-
+--- How weather observations marshal to JSON, including nested location coordinates
 instance ToJSON Weather where
-  toJSON Weather{loc, temp, desc, alert}
-    = Struct [ ("loc", toJSON loc)
-             , ("temp", toJSON temp)
-             , ("desc", toJSON desc)
-             , ("alert", toJSON $ fromMaybe "null" alert)
-             ]
+  toJSON Weather{loc, temp, desc, alert} = Struct 
+    [ ("loc",   toJSON loc)
+    , ("temp",  toJSON temp)
+    , ("desc",  toJSON desc)
+    , ("alert", toJSON $ fromMaybe "null" alert)
+    ]
 
+-- example use
 run = toJSON $ Weather location 98 "overcast clouds" (Just "Excessive heat")
   where
     location = Coordinate { lon = -122.09, lat = 37.39 }
