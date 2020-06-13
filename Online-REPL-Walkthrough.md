@@ -3,10 +3,6 @@ In the [online REPL](http://86.119.37.112:9999), you can use the editor pane on 
 You can then run it by clicking the 'Evaluate' button at the bottom or by pressing 'Ctrl + Enter'.
 
 This wiki page should provide you with some ideas that you may want to try in the Repl.
-
->  Please note that at the moment any printing to stdout does not lead to visible output.
->  Only the value of the last evaluated expression is visible.
-
 ## Using the REPL
 
 The Read-Evaluate-Print-Loop (REPL) reads one command at a time, evaluates it, prints the result, and then waits for the next input. For editing multi-line input, it is easier to use the editor in the left panel.
