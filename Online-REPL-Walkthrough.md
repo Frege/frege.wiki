@@ -201,6 +201,77 @@ Please note:
 - we can make an existing type monoidal without touching its definition! 
 - There is more to know about Monoids. They must obey [laws](https://wiki.haskell.org/Monoid).
 
+## Running a quick check
+
+Frege comes with an integrated testing facility called `QuickCheck`, which is modeled after
+the Haskell project of the same name. There is a [Paper by John Hughes](http://www.cse.chalmers.se/~rjmh/QuickCheck/) that nicely explains the concept.
+There is also Frege-specific information about QuickCheck in the [free FregeGoodness ebook](https://dierk.gitbooks.io/fregegoodness/src/docs/asciidoc/qc_property.html).
+
+Here is a short introduction on how to use QuickCheck in the online REPL. 
+
+First, import the module:
+```
+frege> import Test.QuickCheck
+3: H .fr:3: unused import of Test.QuickCheck as    QuickCheck
+```
+Now we can test so-called _properties_. Properties are expressions that we always expect to be true.
+We can check those with the `quickCheck` function:
+```
+frege> quickCheck true
+()
++++ OK, passed 1 tests.
+(0 tests)
+
+frege> quickCheck $ 45 / 9 == 5
+()
++++ OK, passed 1 tests.
+(0 tests)
+```
+This is nice for fixed values but QuickCheck can do much more! Our property can be based on
+_arbitrary_ values, in which case we use a function expression.
+
+Let's check our assumption that every integral square number `n` can be derived from `n-1`:
+```
+frege> quickCheck $ \n -> n * n == (n-1)*(n-1) + 2*(n-1) + 1
+()
++++ OK, passed 100 tests.
+```
+
+So far, so good. But what happens when we do it wrong?
+```
+frege> quickCheck $ \n -> n * n == n * n + 2 * n 
+()
+*** Failed! (after 2 tests and 1 shrink): Falsifiable 1
+(0 tests)         (1 test)        Falsifiable (after 2 tests)...   
+```
+QuickCheck tells us that it found a counter example `1` that falsifies our property.
+But `1` was not the first example that failed. Only after _shrinking_ (finding the "smallest" value
+that makes the property false) do we land at `1`.
+> Corollary: We did not shrink down to `0` from which we can conclude that the property holds for `0` 
+> but not for `1`. That is often a good indicator to find the error.
+
+Your might wonder how QuickCheck even knew that it had to produce numbers to feed into our 
+expression. Well, this is again a cool capability of type inference - in our case based on the fact
+that we use numerical operators.
+
+But QuickCheck can deal with much more complex types, for example list of characters.
+We should be able to `pack` them into Strings and have them `unpacked` to list of characters:
+```
+ frege> quickCheck $ \cs -> cs == unpacked(packed cs)
+()
++++ OK, passed 100 tests.
+```
+But if we add a _reverse_ we should see it fail, and it does:
+```
+frege> quickCheck $ \cs -> cs == reverse(unpacked(packed cs))
+()
+*** Failed! (after 3 tests and 2 shrinks): Falsifiable "ab"
+(0 tests)         (1 test)        (2 tests)         Falsifiable (after 3 tests)...                                                                
+```
+> Note how it fails with "ab", meaning it can not shrink down to "aa", "a", or "" since those pass.
+
+There is much more to say about QuickCheck but we save this for later time.
+
 ## Converting to JSON
 
 Here comes an arguably more real-life example from an every-day programmer's task list:
