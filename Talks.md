@@ -1,5 +1,6 @@
 ## Upcoming
-* JUG New York, July 2020 (details will follow)
+* JUG New York, online event, July 2020 (details will follow)
+* JUG London, online event, September 3rd, 7pm BST (details will follow)
 
 ## Historic
 * [ACGNJ, JUG New Jersey](https://www.meetup.com/Amateur-Computer-Group-of-New-Jersey-ACGNJ/events/rpdppqybchbqb/), online, 14 May 2020 [video recording](http://www.webwarren.com/ACGNJ-talks/Chime_Recordings/Meeting%20Recording%20-%20ACGNJ%20Java%20SIG-20200514.mp4)
