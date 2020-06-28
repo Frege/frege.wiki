@@ -13,10 +13,10 @@ This page describes how you can
 
 Make sure you have a recent version of IntellijIDEA. Any 13.x version or higher should be fine. The free community edition is totally sufficient. Some basic knowledge of this IDE is assumed below.
 
-Make sure you have a Java 1.8 SDK installed.
+Make sure you have a Java 1.8 SDK or higher installed.
 
 Install the following plugins from the JetBrains plugin site if you don't have them yet:
-* the Haskell plugin (for syntax highlighting)
+* a Haskell plugin like HaskForce (for syntax highlighting). You can disable it. The highlighting works anyway.
 * the File Watcher plugin (to get quick compiler messages)
 
 ### Jump Start
@@ -24,7 +24,7 @@ Install the following plugins from the JetBrains plugin site if you don't have t
 Register Frege files as having the Haskell file type such that the Haskell plugin will do the syntax highlighting.
 Go to Preferences -> Editor -> File Types and add *.fr to the list of Haskell file extensions.
 
-![FrAsHaskellFileType](http://people.canoo.com/mittie/frege/FrAsHaskellFileType.png)
+![FrAsHaskellFileType](http://www.frege-lang.org/frege-gradle-plugin/img/FileTypes.png)
 
 Next you need the Frege jar (and the REPL jars if you want to use it) as a library in IDEA. I recommend to create a "global" library such that you can share it between many projects. Note that you can point directly to your download locations of the jars, but you can also use IDEA's maven support to create libraries from maven (just select "maven", type "frege" when asked, and select your version of choice). 
 
