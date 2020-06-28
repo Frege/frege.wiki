@@ -13,11 +13,11 @@ This page describes how you can
 
 Make sure you have a recent version of IntellijIDEA. Any 13.x version or higher should be fine. The free community edition is totally sufficient. Some basic knowledge of this IDE is assumed below.
 
-Make sure you have a Java 1.7 SDK installed.
+Make sure you have a Java 1.8 SDK installed.
 
 Install the following plugins from the JetBrains plugin site if you don't have them yet:
-* the Haskell plugin
-* the File Watcher plugin
+* the Haskell plugin (for syntax highlighting)
+* the File Watcher plugin (to get quick compiler messages)
 
 ### Jump Start
 
