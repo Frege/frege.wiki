@@ -61,7 +61,7 @@ You can set those in the preferences as below:
 This will trigger frege to compile the currently edited file whenever you save it.
 _(Some prefer to also compile on automatic saves but I find this distracting)_
 
-File watchers are configured _per project_ and stored in `.ide/watcherTasks.xml`. You can copy past this file from [here](https://github.com/Dierk/HelloFrege/blob/5a9d6eef676e46a1cb6f051dd5bd16214da6c209/.idea/watcherTasks.xml) if you want.
+File watchers are configured _per project_ and stored in `.idea/watcherTasks.xml`. You can copy/paste this file from [here](https://github.com/Dierk/HelloFrege/blob/5a9d6eef676e46a1cb6f051dd5bd16214da6c209/.idea/watcherTasks.xml).
 
 Note that there also is an output filter that detects file names and lines in the output to allow clicking on compile errors
 and jumping directly to the respective line.
