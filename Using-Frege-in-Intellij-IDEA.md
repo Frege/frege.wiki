@@ -7,7 +7,7 @@ This page describes how you can
 * automatically compile Frege code whenever you change a .fr file
 * run Frege code
 * run QuickCheck
-* start the Frege REPL internally with your code on the classpath.
+* start the Frege REPL with your code on the classpath.
 
 ### Prerequites
 
@@ -19,50 +19,91 @@ Install the following plugins from the JetBrains plugin site if you don't have t
 * a Haskell plugin like HaskForce (for syntax highlighting). You can disable it. The highlighting works anyway.
 * the File Watcher plugin (to get quick compiler messages)
 
-### Jump Start
+### Setup
 
-Register Frege files as having the Haskell file type such that the Haskell plugin will do the syntax highlighting.
+#### Syntax Highlighting for *.fr files
+
+Register Frege files as having the Haskell file type such that the Haskell plugin will do the *syntax highlighting*.
 Go to Preferences -> Editor -> File Types and add *.fr to the list of Haskell file extensions.
 
 ![FrAsHaskellFileType](http://www.frege-lang.org/frege-gradle-plugin/img/FileTypes.png)
 
-Next you need the Frege jar (and the REPL jars if you want to use it) as a library in IDEA. I recommend to create a "global" library such that you can share it between many projects. Note that you can point directly to your download locations of the jars, but you can also use IDEA's maven support to create libraries from maven (just select "maven", type "frege" when asked, and select your version of choice). 
+#### Build Setup (with Gradle)
 
-Here is the naming that I have chosen:
+Strictly speaking, one does not need to have any kind of build automation with Frege.
+You can happily just call the compiler and use all the other tools (test, doc, repl) from the command line.
 
-![FregeLibsInIdea](http://people.canoo.com/mittie/frege/FregeLibsInIdea.png)
+But Frege is supposed to work with your Java projects and that means you are likely to
+have some build automation in place. There are many [options](https://github.com/Frege/frege/blob/master/README.md#related-projects) (Maven, Gradle, Bazel, Leinigen, SBT) and the likes but for our purpose here we assume that you use Gradle.
 
-Head over to https://github.com/Dierk/HelloFrege and download the project. (You can use your preferred method of either cloning, forking, or downloading as zip).
+For starters, you can just copy the [build.gradle](https://github.com/Dierk/HelloFrege/blob/a8721deddac79c771756417d44bf61de979503d5/build.gradle) file from the [HelloFrege](https://github.com/Dierk/HelloFrege) project. This provides the gradle tasks as visible in the Intellij Gradle tool
 
-You should now be able to open that project in IDEA. Most likely some of your local names are different from what the project expects, e.g. the name of the Java SDK and the names of the Frege and FregeRepl libraries. You need to adapt this in the project structure / module settings.
+![FrGradleTasks](http://www.frege-lang.org/frege-gradle-plugin/img/Frege_Gradle_Tasks.png)
 
-That being done, you can edit the Frege code with automatic compile, run all quickcheck tests and work with the REPL.
+You best have a look at the build.gradle file before you use it to get comfortable with its capabilities.
+Many lines are commented out such that you can see all options and easily change setting by changing the lines.
 
-Rename the application, adapt the git settings, and add off you go with your own project!
+You can specify the Frege release that you want to use. It even gets downloaded and installed if you
+run the `fregeInit` task - in this case please comment out line 53 which relies on Frege being already available.
 
-### How to use
+That's it. You can now compile, run, test, document, and repl your Frege code.
 
-We are working from two different modules:
-* the source module is holding the actual Frege code
-* the target module holds the *.class and *.java Files that Frege creates.
+There are some more options to make the experience more fluent, though.
 
-A file watcher is set on the source module to kick off the Frege compiler whenever it recognizes a change.
+#### Automatic compilation with the file watcher
 
-Running code, running tests, and starting the REPL is all done on the classpath of the _target_ module.
+IntellijIdea allows to watch for file changes and start tools whenever it detects such a change.
 
-When your Frege code has a main function (like HelloFrege.fr does) then after compiling a startable Java class appears under target/frege that you can start in the normal IDEA way (right-clicking and selecting "Run" or creating a Run Configuration). When using a Run Configuration you best remove the "Make before Run" option.
+You can set those in the preferences as below:
 
-When selecting QuickCheck All from the Run Configuration, this will test all code under target/frege. You can limit the scope by applying more restrictive arguments (see the QuickCheck docs for details).
+![FrCompileFileWatcher](http://www.frege-lang.org/frege-gradle-plugin/img/watcher_fregeCompile.png)
 
-Selecting the REPL from the Run Configuration will start it on the target module but it first does a cd into the source directory such that you can load additional Frege files into the REPL at runtime if you want.
+This will trigger frege to compile the currently edited file whenever you save it.
+_(Some prefer to also compile on automatic saves but I find this distracting)_
 
-Very useful commands in the REPL are "browse <modulename>" to see the types inside a Frege module or "help <modulename>" to jump directly to the documentation.
+File watchers are configured _per project_ and stored in `.ide/watcherTasks.xml`. You can copy past this file from [here](https://github.com/Dierk/HelloFrege/blob/5a9d6eef676e46a1cb6f051dd5bd16214da6c209/.idea/watcherTasks.xml) if you want.
 
-![FregeRepl](http://people.canoo.com/mittie/frege/FregeRepl.png)
+Note that there also is an output filter that detects file names and lines in the output to allow clicking on compile errors
+and jumping directly to the respective line.
 
-I usually find myself in one the following modes:
-* I have a startable module. In this case I have a Run Configuration for that I can start after any successful recompile with a keyboard shortcut.
-* I work through tests only. In that case my shortcut starts the QuickCheck Run Configuration.
+#### Selective Tasks as External Tools
+
+The Preferences of IntellijIdea also provide a way to register "External Tasks".
+We can use this feature to register Frege's Gradle tasks and make them more selective, for example running the current file.
+
+Set up like this:
+![FrRun](http://www.frege-lang.org/frege-gradle-plugin/img/external_tool_run.png)
+
+Now you can run the current Frege file (provided that it has a `main` function and a package) by selecting the 
+module name (including the package name), right click, choose `frege -> frege run <selected>` and the file will be compiled
+and started in the IntellijIdea Run view. 
+
+There it remains and can be re-started any time you want.
+
+In case you want to test a selected Frege QuickCheck test case, you can do the analogous setup like so:
+
+![FrTest](http://www.frege-lang.org/frege-gradle-plugin/img/external_tool_test.png)
+
+Finally, there is the Frege Repl that is really nice to work with interactively while programming.
+This as well, can be configured as an external tool:
+
+![FrFrepl](http://www.frege-lang.org/frege-gradle-plugin/img/external_tool_frepl.png)
+ 
+When started, it prints commands to the run window that you can copy (all three lines at once) and paste into
+the Terminal window. This triggers the Repl to start, load the current file, and browse the selected module.
+
+All project dependencies and project classes are properly on the
+classpath such that they are available to works with. Only the _current file_ is removed from the classpath. 
+This facilitates that you can change the code in the editor, reload in the repl via `:r`, and work with the changes.
+
+Note that the repl has a history of commands that you can cycle through with the arrow keys.
+
+Caveat: When working with the repl this way, you best disable the frege-compile file watcher for the time being
+or the compiled class can get in the way of the interactive reload.
+
+Loading a frege file in the Repl and using the `:type` and `:browse` commands along with just calling functions
+gives an interactive feeling that is almost as good as a proper IDE plugin.
+
 
 ### Tips & Tricks
 
@@ -82,7 +123,7 @@ All the typical text-editing goodies are available. I've since recently come the
 
 It is helpful to have the Frege project itself opened in a separate IDEA window - just for being able to search via Ctrl-Shift-F for module and function names in the prelude or in the examples.
 
-It goes without saying that you can add additional Java modules to that project and let them call into the Frege code (i.e. the generated Java classes in the target module). 
+It goes without saying that you can add additional Java modules to that project and let them call into the Frege code. 
 
 ----
 Have a lot of fun using Frege in IntelljIDEA!
