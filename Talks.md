@@ -1,6 +1,6 @@
 ## Upcoming
 * St. Louis JUG Foojay,  [meetup](https://www.meetup.com/de-DE/gatewayjug/events/287597030/), Sept 8th 2022
-* Public Master Thesis defense by Thibault Gagnaux, Sept. 19th, 2022 
+* Public Master Thesis defense by Thibault Gagnaux, Sept. 19th, 2022 at the [university of applied sciences and arts](http://fhnw.ch)
 
 ## Historic
 * Public event at the [karakun](https://www.karakun.com/) offices by Thibault Gagnaux showing the Frege Language Server
